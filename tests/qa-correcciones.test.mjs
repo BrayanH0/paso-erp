@@ -9,7 +9,8 @@ import * as domain from '../server/domain.mjs';
 import * as v from '../server/validation.mjs';
 
 // Lee el objeto FORM_RULES de public/app.js (el frontend no puede importar módulos del servidor).
-const appSource = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+// Se normalizan los finales de línea: en Windows, Git puede dejar el archivo con CRLF.
+const appSource = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 function formRules() {
   const start = appSource.indexOf('const FORM_RULES = ');
   const end = appSource.indexOf('// fin FORM_RULES');
