@@ -58,6 +58,10 @@ docs/             Guías de continuidad y presentación
 
 Desde v1.3.0 `sale_items` y `purchase_items` guardan una copia de SKU, marca, modelo, talla y color para que editar el catálogo no cambie el historial. `users.can_cash` indica si un vendedor opera la caja y `cash_sessions.close_note` guarda la explicación de una diferencia. Hay un índice único por marca, modelo, talla y color.
 
+Al migrar una base 1.2.0, la copia histórica se rellena con los datos que el producto tiene en ese momento: si se editó antes de migrar, el valor original ya no existe y no se puede recuperar. Si la base tiene variantes duplicadas, el índice único se reintenta en cada arranque y la consola indica qué SKU unificar.
+
+Una anulación de venta devuelve el stock como movimiento `adjustment` con `sale_id` y el efectivo como `expense`; ambos llevan el motivo "Anulación V-xxxx". `TRUST_PROXY=true` confía en la cabecera `X-Forwarded-For`, así que solo debe activarse cuando hay un proxy real delante.
+
 Los cambios de esquema se hacen con migraciones en `server/database.mjs` (`PRAGMA user_version`). Cada migración corre una sola vez al abrir la base.
 
 Importes enteros evitan errores de coma flotante en sumas. La API recibe importes en soles al crear productos, compras y movimientos; valida y convierte a céntimos. Las respuestas monetarias son en céntimos, formateados en frontend. Los IDs son enteros.

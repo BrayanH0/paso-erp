@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones según [SemVer](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [1.3.0] · en desarrollo, sin etiqueta todavía
 
 ### Seguridad
 - Modo demo: fuera de él no se crean cuentas de prueba y el login no las muestra. En producción el administrador se crea con `ADMIN_EMAIL` y `ADMIN_PASSWORD` (C1).
@@ -21,12 +21,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Las constancias y reportes ya no cambian al editar un producto vendido (C2).
 - Costo promedio ponderado al recibir compras (A1).
 - Variantes duplicadas rechazadas (A2).
-- Contraste WCAG AA en todas las pantallas (A3).
+- Contraste WCAG AA en todas las pantallas (A3, revisado a mano con axe-core).
+- Una compra anulada ya no cuenta como pendiente (R1).
+- El índice de variantes únicas se reintenta al abrir la base (R2).
+- Editar un usuario sin enviar el permiso de caja ya no se lo quita (R3).
+- Las contraseñas de prueba salieron de `public/app.js`; llegan desde `/api/config` solo en modo demo (R4).
 - Topes en caja y ajustes de inventario, motivo mínimo (A5, A6).
 - Validación de talla, documento, teléfono, SKU, color, nombre, precio y rango de reportes (M1 a M4, B1, B2).
 - Recibir una compra de un producto desactivado se rechaza (M4).
 ### Cambiado
-- Código de `public/`, `server/`, `tests/` y `scripts/` formateado con Prettier 3.3.3. `styles.css` pasa de 8 a 2,406 líneas legibles. En `app.js` quedan 10 líneas largas porque son plantillas HTML dentro de texto (hallazgo B4, parcial).
+- Código de `public/`, `server/`, `tests/` y `scripts/` formateado con Prettier 3.3.3. `styles.css` pasa de 8 a unas 2,400 líneas legibles. En `app.js` quedan 42 líneas de más de 200 caracteres porque son plantillas HTML dentro de texto (hallazgo B4, parcial).
 - Guías sin referencias a un sistema externo ni a rutas de la PC original (CC-02).
 - `docs/CONTEXTO.md` documenta el origen del proyecto y la continuación independiente.
 - `AGENTS.md` incorpora el método de trabajo con commits, pruebas y registros.
@@ -36,7 +40,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Plantilla de pull request con la Definition of Done.
 - Configuración de Prettier (`.prettierrc.json`).
 - Carpeta `registro/` con sprints, incidencias, cambios, casos de prueba y uso de IA.
-- `docs/PRUEBAS_DESTRUCTIVAS.md` y `scripts/ataque.mjs` (80 casos de ataque a la API).
+- `docs/PRUEBAS_DESTRUCTIVAS.md` y `scripts/ataque.mjs` (84 casos de ataque a la API).
 
 ## [1.2.0-base] · 30/10/2026
 Versión recibida en ZIP, sin modificaciones. Historial previo en `docs/AVANCE.md`.

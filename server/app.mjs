@@ -87,7 +87,18 @@ export function createApp(db, { secureCookie = false, trustProxy = false } = {})
       }
       if (req.method === 'GET' && path === '/api/health')
         return json({ ok: true, application: 'PASO ERP' });
-      if (req.method === 'GET' && path === '/api/config') return json({ demo: demoMode() });
+      if (req.method === 'GET' && path === '/api/config') {
+        // Revisión R4: las cuentas de prueba solo viajan desde el servidor y solo en modo demo.
+        if (!demoMode()) return json({ demo: false });
+        return json({
+          demo: true,
+          accounts: [
+            { role: 'admin', email: 'admin@paso.pe', password: 'Admin123!' },
+            { role: 'seller', email: 'ventas@paso.pe', password: 'Ventas123!' },
+            { role: 'warehouse', email: 'almacen@paso.pe', password: 'Almacen123!' },
+          ],
+        });
+      }
       if (!['GET', 'HEAD'].includes(req.method)) {
         const origin = req.headers.origin;
         if (

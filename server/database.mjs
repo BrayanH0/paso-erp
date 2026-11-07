@@ -29,6 +29,7 @@ export function openDatabase(path, { seed = true } = {}) {
   db.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;');
   db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
   migrate(db);
+  ensureVariantIndex(db);
   if (seed && !db.prepare('SELECT id FROM users LIMIT 1').get()) {
     if (demoMode()) seedDatabase(db);
     else seedProduction(db);
@@ -103,6 +104,26 @@ const migrations = [
       );
   },
 ];
+// Revisión R2: si la migración 4 no pudo crear el índice por variantes duplicadas,
+// se reintenta en cada apertura y se avisa en consola mientras sigan los duplicados.
+function ensureVariantIndex(db) {
+  if (db.prepare("SELECT 1 FROM sqlite_master WHERE type='index' AND name='unique_variant'").get())
+    return;
+  const dup = db
+    .prepare(
+      'SELECT lower(brand) AS b,lower(model) AS m,size,lower(color) AS c,group_concat(sku) AS skus FROM products GROUP BY 1,2,3,4 HAVING count(*)>1 LIMIT 5',
+    )
+    .all();
+  if (dup.length) {
+    console.warn(
+      `Aviso: hay variantes duplicadas (${dup.map(d => d.skus).join(' | ')}). Unifícalas para activar el índice de variantes únicas.`,
+    );
+    return;
+  }
+  db.exec(
+    'CREATE UNIQUE INDEX IF NOT EXISTS unique_variant ON products(lower(brand),lower(model),size,lower(color))',
+  );
+}
 function migrate(db) {
   const current = db.prepare('PRAGMA user_version').get().user_version;
   for (let v = current; v < migrations.length; v++) {

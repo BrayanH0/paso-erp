@@ -20,6 +20,11 @@ Los casos automáticos están en `tests/erp.test.mjs` (se ejecutan con `npm test
 | CP-14 | Migración | Abrir una base creada con v1.2.0 | Base con 32 ventas | Conserva datos, `user_version` 4, reapertura sin cambios | Correcto | Manual asistido | Claude (agente) | 07/11/2026 |
 | CP-15 | Interfaz | Flujos nuevos en navegador (Chromium) | Anular venta y compra, talla inválida, permiso de caja, cierre con nota, vendedor sin botón anular | Mensajes claros y sin errores de JavaScript | Correcto, capturas en `evidencias/` | Manual asistido | Claude (agente) | 07/11/2026 |
 | CP-16 | Seguridad | Pruebas destructivas `scripts/ataque.mjs` | 84 casos de API | Se comporta como debe | 81/84; los 3 restantes revisados: CC-04 (costo 0), A4 parcial y falso positivo de CSV | Automático | Claude (agente) | 07/11/2026 |
+| CP-17 | R1 | Anular compra y ver el panel de almacén | Compra pendiente de la siembra | El contador baja de 1 a 0 y la pestaña queda vacía | Correcto | Automático y navegador | Claude (agente) | 07/11/2026 |
+| CP-18 | R2 | Base con variante duplicada, limpiar y reabrir | Duplicado insertado por SQL | Índice ausente con duplicado; presente al reabrir sin él | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-19 | R3 | Editar vendedor sin enviar `can_cash` | PUT con nombre, correo, rol y estado | Conserva `can_cash = 1` | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-20 | R4 | Buscar contraseñas de prueba en `app.js` y pedir `/api/config` | Modo demo y `PASO_DEMO=false` | Ninguna en el código; cuentas solo en modo demo | Correcto; botones demo siguen llenando el login | Automático y navegador | Claude (agente) | 07/11/2026 |
+| CP-21 | Revisión | Auditoría independiente con Claude Code | Prompt de verificación sin modificar el repo | Reproduce pruebas y registros | Confirmó 33/33, 6/6, 13/13 fallan en la base, 81/84 del ataque; encontró R1 a R7 | Revisión asistida | Brayan Huamani con Claude Code | 07/11/2026 |
 
 Los casos los ejecutó el agente de IA. Falta la validación de una persona en el rol de QA: repetir CP-03, CP-04, CP-09 y CP-15 a mano y firmar en la columna "Ejecutado por".
 

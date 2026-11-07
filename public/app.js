@@ -1132,11 +1132,9 @@ document.addEventListener('click', async event => {
         input.type === 'password' ? 'Mostrar contraseña' : 'Ocultar contraseña',
       );
     } else if (action.startsWith('demo-')) {
-      const [email, password] = {
-        'demo-admin': ['admin@paso.pe', 'Admin123!'],
-        'demo-seller': ['ventas@paso.pe', 'Ventas123!'],
-        'demo-warehouse': ['almacen@paso.pe', 'Almacen123!'],
-      }[action];
+      const account = state.demoAccounts.find(a => a.role === action.slice(5));
+      if (!account) return;
+      const { email, password } = account;
       const form = document.querySelector('#login-form');
       form.elements.email.value = email;
       form.elements.password.value = password;
@@ -1243,8 +1241,10 @@ async function boot() {
     // C1: las cuentas de prueba solo se muestran en modo demostración.
     const config = await fetch('/api/config').then(r => r.json());
     state.demo = config.demo === true;
+    state.demoAccounts = Array.isArray(config.accounts) ? config.accounts : [];
   } catch {
     state.demo = false;
+    state.demoAccounts = [];
   }
   try {
     const result = await api('/auth/me');

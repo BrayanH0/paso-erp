@@ -512,7 +512,12 @@ export function saveUser(db, user, body, id) {
   const role = enumValue(body.role, Object.keys(roles), 'Rol');
   const active = intValue(body.active ?? 1, 'Estado', 0, 1);
   // Por defecto un vendedor nuevo NO opera caja; el administrador lo autoriza expresamente.
-  const canCash = intValue(body.can_cash ?? (role === 'seller' ? 0 : 1), 'Permiso de caja', 0, 1);
+  // Al editar sin enviar can_cash se conserva el valor actual (revisión R3).
+  const canCashInput =
+    body.can_cash ??
+    (id ? db.prepare('SELECT can_cash FROM users WHERE id=?').get(id)?.can_cash : undefined) ??
+    (role === 'seller' ? 0 : 1);
+  const canCash = intValue(canCashInput, 'Permiso de caja', 0, 1);
   let passwordHash;
   if (!id || body.password) passwordHash = hashPassword(passwordValue(body.password));
   return transaction(db, () => {
