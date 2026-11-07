@@ -182,4 +182,47 @@ describe('Correcciones de QA', () => {
       assert.equal(db.prepare('SELECT active FROM products WHERE id=?').get(id).active, 0);
     });
   });
+
+  it('QA-06: el mensaje de duplicado dice si es un SKU de producto o un correo de usuario', async () => {
+    const admin = await login();
+    const sku = await request('/products', { cookie: admin, body: product({ sku: 'NK-AF1-40-W' }) });
+    assert.equal(sku.status, 409);
+    assert.match(sku.body.error, /producto/i);
+    assert.match(sku.body.error, /NK-AF1-40-W/);
+    assert.doesNotMatch(sku.body.error, /correo/i);
+    const user = { name: 'Duplicado', email: 'ADMIN@paso.pe', password: 'Prueba123', role: 'seller', active: 1 };
+    const created = await request('/users', { cookie: admin, body: user });
+    assert.equal(created.status, 409);
+    assert.match(created.body.error, /usuario/i);
+    assert.match(created.body.error, /admin@paso\.pe/);
+    assert.doesNotMatch(created.body.error, /SKU/);
+    const edited = await request('/users/2', { cookie: admin, method: 'PUT', body: { ...user, name: 'Lucía Torres' } });
+    assert.equal(edited.status, 409);
+    assert.match(edited.body.error, /usuario/i);
+  });
+
+  it('QA-07: Reportes dice que el inventario se valoriza al costo promedio', () => {
+    const source = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+    assert.ok(!source.includes('último costo'));
+    assert.ok(source.includes('valorizado al costo promedio'));
+  });
+
+  it('A5-b: se puede editar un administrador inactivo sin chocar con la regla del último administrador', async () => {
+    const admin = await login();
+    const second = await request('/users', {
+      cookie: admin,
+      body: { name: 'Admin Dos', email: 'admin2@paso.pe', password: 'Admin2345', role: 'admin', active: 1 },
+    });
+    const admin2 = await login('admin2@paso.pe', 'Admin2345');
+    const first = { name: 'César Administrador', email: 'admin@paso.pe' };
+    const put = (cookie, id, body) => request(`/users/${id}`, { cookie, method: 'PUT', body });
+    assert.equal((await put(admin2, 1, { ...first, role: 'admin', active: 0 })).status, 200);
+    const rename = await put(admin2, 1, { ...first, name: 'César Admin', role: 'admin', active: 0 });
+    assert.equal(rename.status, 200, JSON.stringify(rename.body));
+    const demote = await put(admin2, 1, { ...first, role: 'seller', active: 0 });
+    assert.equal(demote.status, 200, JSON.stringify(demote.body));
+    // La protección sigue: el único administrador activo no puede desactivarse ni dejar de ser admin.
+    assert.equal((await put(admin2, second.body.id, { name: 'Admin Dos', email: 'admin2@paso.pe', role: 'admin', active: 0 })).status, 400);
+    assert.equal(db.prepare("SELECT count(*) AS n FROM users WHERE role='admin' AND active=1").get().n, 1);
+  });
 });

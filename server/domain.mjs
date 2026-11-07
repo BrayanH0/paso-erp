@@ -89,6 +89,9 @@ export function saveProduct(db, user, body, id) {
     throw new AppError('El precio de venta no puede ser menor que el costo.');
   const initial = id ? 0 : intValue(body.initial_stock ?? 0, 'Stock inicial', 0, 100000);
   return transaction(db, () => {
+    // QA-06: mensaje propio para un SKU repetido (la columna ya es UNIQUE sin distinguir mayúsculas).
+    if (db.prepare('SELECT 1 FROM products WHERE sku=? AND id<>?').get(values[0], id ? Number(id) : 0))
+      throw new AppError(`Ya existe un producto con el SKU ${values[0]}.`, 409);
     // A2: una sola variante por marca + modelo + talla + color.
     const twin = db
       .prepare(
@@ -536,12 +539,17 @@ export function saveUser(db, user, body, id) {
   let passwordHash;
   if (!id || body.password) passwordHash = hashPassword(passwordValue(body.password));
   return transaction(db, () => {
+    // QA-06: mensaje propio para un correo repetido (la columna ya es UNIQUE sin distinguir mayúsculas).
+    if (db.prepare('SELECT 1 FROM users WHERE email=? AND id<>?').get(email, id ? Number(id) : 0))
+      throw new AppError(`Ya existe un usuario con el correo ${email}.`, 409);
     if (id) {
       const old = row(db, 'users', id);
       if (old.id === user.id && (!active || role !== 'admin'))
         throw new AppError('No puedes desactivar tu cuenta ni quitarte el rol de administrador.');
+      // A5-b: solo cuenta si el usuario era un administrador ACTIVO; editar uno inactivo no reduce los activos.
       if (
         old.role === 'admin' &&
+        old.active === 1 &&
         (!active || role !== 'admin') &&
         db.prepare("SELECT count(*) AS n FROM users WHERE role='admin' AND active=1").get().n <= 1
       )
