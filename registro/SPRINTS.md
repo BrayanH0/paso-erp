@@ -1,0 +1,27 @@
+# Sprints
+
+Duración: 1 semana por sprint, por el tiempo que queda hasta la sustentación (06/12/2026).
+
+## Sprint 1 · 07/11/2026 a 13/11/2026
+
+**Objetivo:** dejar el sistema listo para publicarse: repositorio con historial, guías limpias y corrección de los hallazgos de las pruebas destructivas.
+
+| Tarea | Hallazgo | Estimado (h) | Real (h) | Estado | Commit |
+| --- | --- | --- | --- | --- | --- |
+| Repositorio Git con la base intacta | — | 0.5 | | Hecho | `v1.2.0-base` |
+| Limpieza de guías (referencias externas y rutas de otra PC) | — | 0.5 | | Hecho | |
+| Registros de seguimiento | — | 0.5 | | Hecho | |
+
+Nota sobre horas reales: el trabajo de esta sesión lo ejecutó un agente de IA bajo supervisión. La columna "Real" se completa con las horas que el equipo dedica a revisar y aprobar cada tarea; no se registra el tiempo de cómputo del agente como horas de persona.
+
+## Sprint 2 · 14/11/2026 a 20/11/2026
+
+Pendiente de planificar: publicación (hosting, dominio, SSL), validación con QA y con el representante de la tienda.
+
+## Sprint 3 · 21/11/2026 a 27/11/2026
+
+Pendiente de planificar.
+
+## Cierre · 28/11/2026 a 06/12/2026
+
+Video del sistema, capturas, acta de aceptación, informe y sustentación.

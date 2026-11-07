@@ -12,7 +12,7 @@ Servidor Node.js 22.14+ (node:http)
 SQLite (node:sqlite) → data/erp.sqlite
 ```
 
-No hay dependencias npm externas ni paso de compilación. La aplicación funciona sin conexión a internet después de disponer de Node. Los archivos de Delvet son referencias y no forman parte del runtime.
+No hay dependencias npm externas ni paso de compilación. La aplicación funciona sin conexión a internet después de disponer de Node.
 
 ## Estructura
 

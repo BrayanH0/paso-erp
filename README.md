@@ -4,9 +4,9 @@
 
 Sistema web local para una sola tienda. Incluye inicio de sesión, tres roles, productos por talla/color, inventario, clientes, proveedores, compras y recepción, ventas, constancias internas, caja y reportes CSV.
 
-Se tomó como referencia funcional Delvet V4 y como alcance el documento `TareaSemana4.docx`. Los proyectos Delvet no fueron modificados ni se copiaron sus datos o credenciales.
+El alcance proviene del documento académico `TareaSemana4.docx` (RF01–RF12). La versión 1.2.0 fue desarrollada por un integrante del equipo con apoyo de IA; desde el 07/11/2026 el proyecto continúa de forma independiente en este repositorio (ver `docs/CONTEXTO.md` y `CHANGELOG.md`).
 
-**¿Recibiste este proyecto en un ZIP?** Empieza por [LEEME_PRIMERO.md](LEEME_PRIMERO.md), abre [GUIA_RAPIDA.html](GUIA_RAPIDA.html) en tu navegador y consulta la [instalación en otra PC](docs/INSTALACION_OTRA_PC.md). El proyecto se puede extraer en cualquier carpeta propia; no depende de la unidad `D:`.
+**¿Recibiste este proyecto en un ZIP?** Empieza por [LEEME_PRIMERO.md](LEEME_PRIMERO.md), abre [GUIA_RAPIDA.html](GUIA_RAPIDA.html) en tu navegador y consulta la [instalación en otra PC](docs/INSTALACION_OTRA_PC.md). El proyecto se puede extraer en cualquier carpeta propia; no depende de una letra de disco concreta.
 
 ## Iniciar
 

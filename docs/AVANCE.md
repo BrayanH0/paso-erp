@@ -61,7 +61,7 @@ No se ha ejecutado en el equipo físico del destinatario ni se instaló Node por
 
 ## Entrega inicial — 29 de octubre de 2026 (Lima)
 
-Proyecto creado en `D:\adm proyectos Cesar`. Se revisó Delvet V4 y se extrajeron los requisitos del documento académico. Se mantuvo intacto el material original.
+Proyecto creado en la PC de un integrante del equipo. Se tomó como inspiración la estructura de módulos de un sistema de ventas previo y se extrajeron los requisitos del documento académico. Se mantuvo intacto el material original.
 
 ### Implementado
 

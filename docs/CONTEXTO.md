@@ -1,22 +1,27 @@
 # Contexto y decisiones del proyecto
 
-## Pedido del usuario
+## Origen del proyecto
 
-Crear un ERP sencillo para una tienda de zapatillas como proyecto académico del curso Administración de Proyectos. Tomar como referencia el ERP de Delvet trabajado previamente en su PC. El login es obligatorio. Dejar guías Markdown para conservar contexto y continuar sin empezar de cero.
+| Etapa | Fecha | Responsable | Detalle |
+| --- | --- | --- | --- |
+| Versión 1.0 a 1.2.0 | 29 y 30/10/2026 | Integrante del equipo (César), con el agente Codex | ERP completo con RF01–RF12, pruebas y guías. Entregado en ZIP. |
+| Continuación independiente | Desde 07/11/2026 | Brayan Huamani, con el agente Claude | Repositorio Git, correcciones de las pruebas destructivas, registros de seguimiento. |
 
-## Fuentes consultadas
+La base 1.2.0 se conserva intacta en el primer commit con la etiqueta `v1.2.0-base`. Todo cambio posterior queda en el historial de Git, en `CHANGELOG.md` y en `registro/`.
 
-- `D:\adm proyectos Cesar\TareaSemana4.docx`: alcance, RF01–RF12 y paquetes de trabajo de la EDT. Fue leído; se conserva intacto.
-- `D:\delvet sistemas web\SISTEMA-DE-VENTAS.V4\frontend\package.json` y `backend\package.json`: Angular/PrimeNG, Node/Express/PostgreSQL y servicios complementarios.
-- `D:\delvet sistemas web\SISTEMA-DE-VENTAS.V4\frontend\src\app\app.routes.ts`: separación por módulos, login, guardas y permisos.
-- Estructura y rutas de autenticación del backend V4.
-- `D:\delvet sistemas web\SISTEMA-DE-VENTAS-GAMARRA-V1\README.md`: referencia de división frontend/backend/datos.
+El pedido original fue crear un ERP sencillo para una tienda de zapatillas como proyecto académico del curso Administración de Proyectos de Software, con login obligatorio y guías Markdown para continuar sin empezar de cero. La estructura de módulos se inspiró en un sistema de ventas previo de un integrante del equipo; no se reutilizó su código, sus datos ni sus credenciales, y ese sistema no forma parte de este repositorio.
 
-Solo se consultaron archivos de código y documentación; no se reutilizaron bases empresariales, archivos `.env`, secretos ni información del negocio.
+## Fuentes
 
-## Adaptación de Delvet
+- `TareaSemana4.docx`: alcance, RF01–RF12 y paquetes de trabajo de la EDT. Se conserva intacto.
+- `docs/PRUEBAS_DESTRUCTIVAS.md`: hallazgos del 05/11/2026 que guían la continuación.
 
-Se conservaron los conceptos de módulos separados, acceso por rol y relación entre compras, inventario, ventas y caja. Se implementó una aplicación nueva y pequeña, evitando copiar el ERP completo y sus dependencias.
+## Decisiones vigentes (07/11/2026)
+
+- Se mantiene la base 1.2.0 y se mejora; no se reescribe.
+- Nombre comercial: **Paso Sneakers** (sistema **PASO**).
+- Base de datos: SQLite nativo de Node. Suficiente para una tienda con pocos usuarios simultáneos. PostgreSQL queda como mejora futura si hubiera varias sucursales.
+- Los módulos finales (RF13 de clientes y la terminología de la semana 11) se deciden más adelante con el equipo.
 
 Tecnología elegida: HTML/CSS/JavaScript modular y Node.js con SQLite nativo. Facilita que el equipo académico lo ejecute con un solo comando y entienda el código. El usuario no exigió conservar Angular ni PostgreSQL. Un cambio de stack es una ampliación técnica que debe evaluarse si el docente lo exige.
 

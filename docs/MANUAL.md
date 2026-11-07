@@ -64,7 +64,7 @@ Como administrador, crear/editar usuarios, asignar rol y activar/desactivar cuen
 
 ## Guion sugerido para exponer (8–10 minutos)
 
-1. Presentar objetivo, límites y referencia funcional Delvet (1 min).
+1. Presentar objetivo, alcance y límites del sistema (1 min).
 2. Entrar como administrador y mostrar dashboard (1 min).
 3. Mostrar SKU por talla/color y alerta de stock (1 min).
 4. Registrar o recibir una compra y revisar incremento de stock (1 min).
