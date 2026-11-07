@@ -62,10 +62,80 @@ export function dateRange(search) {
     )
       throw new AppError('El rango de fechas no es válido.');
   if (from > to) throw new AppError('La fecha inicial debe ser anterior o igual a la final.');
+  if ((Date.parse(to) - Date.parse(from)) / 86400000 > 1096)
+    throw new AppError('El rango de fechas no puede superar 3 años.');
   return {
     from,
     to,
     start: `${from}T05:00:00.000Z`,
     end: new Date(Date.parse(`${to}T05:00:00Z`) + 86400000).toISOString(),
   };
+}
+
+// ---- Validaciones de formato (hallazgos M1, M2, M5, B1 de las pruebas destructivas) ----
+export function reasonValue(value, label = 'Motivo') {
+  const text = textValue(value, label, { max: 250 });
+  if (text.replace(/[^\p{L}\p{N}]/gu, '').length < 5)
+    throw new AppError(`${label}: describe el motivo con al menos 5 letras o números.`);
+  return text;
+}
+export function skuValue(value) {
+  const sku = textValue(value, 'SKU', { max: 40 }).toUpperCase();
+  if (!/^[A-Z0-9][A-Z0-9._-]*$/.test(sku))
+    throw new AppError('SKU: usa solo letras, números, guion, punto o guion bajo, sin espacios.');
+  return sku;
+}
+export function sizeValue(value) {
+  const size = textValue(value, 'Talla', { max: 4 });
+  const n = Number(size);
+  if (!/^\d{2}(\.5)?$/.test(size) || n < 15 || n > 50)
+    throw new AppError(
+      'Talla: ingresa una talla entre 15 y 50 (se permiten medias tallas, ej. 40.5).',
+    );
+  return size;
+}
+export function colorValue(value) {
+  const color = textValue(value, 'Color', { max: 40 });
+  if (!/^[\p{L}][\p{L} /-]*$/u.test(color))
+    throw new AppError('Color: usa solo letras, espacios, "/" o "-" (ej. Blanco/Negro).');
+  return color;
+}
+export function personNameValue(value, label = 'Nombre', max = 120) {
+  const name = textValue(value, label, { max });
+  if (!/\p{L}/u.test(name)) throw new AppError(`${label}: debe contener letras.`);
+  return name;
+}
+export function documentValue(value, kind) {
+  const doc = textValue(value, 'Documento', { max: 20, optional: true }).toUpperCase();
+  if (!doc) return '';
+  if (kind === 'suppliers') {
+    if (!/^(10|15|17|20)\d{9}$/.test(doc))
+      throw new AppError('RUC: debe tener 11 dígitos y empezar con 10, 15, 17 o 20.');
+    return doc;
+  }
+  if (
+    /^\d{8}$/.test(doc) ||
+    /^(10|15|17|20)\d{9}$/.test(doc) ||
+    (/^[A-Z0-9]{9,12}$/.test(doc) && /[A-Z]/.test(doc)) ||
+    /^\d{9}$/.test(doc)
+  )
+    return doc;
+  throw new AppError(
+    'Documento: DNI de 8 dígitos, RUC de 11 dígitos o carné de extranjería de 9 a 12 caracteres.',
+  );
+}
+export function phoneValue(value) {
+  const phone = textValue(value, 'Teléfono', { max: 30, optional: true });
+  if (!phone) return '';
+  const digits = phone.replace(/\D/g, '');
+  if (!/^\+?[\d\s()-]+$/.test(phone) || digits.length < 7 || digits.length > 15)
+    throw new AppError('Teléfono: ingresa de 7 a 15 dígitos (se permiten +, espacios y guiones).');
+  return phone;
+}
+export function passwordValue(value) {
+  if (typeof value !== 'string' || value.length < 8 || value.length > 128)
+    throw new AppError('La contraseña debe tener entre 8 y 128 caracteres.');
+  if (!/\p{L}/u.test(value) || !/\d/.test(value))
+    throw new AppError('La contraseña debe incluir al menos una letra y un número.');
+  return value;
 }

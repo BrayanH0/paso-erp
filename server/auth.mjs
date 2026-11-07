@@ -40,6 +40,7 @@ export function publicUser(user) {
     role: user.role,
     roleLabel: roles[user.role],
     permissions: permissions[user.role],
+    can_cash: user.role === 'admin' || user.can_cash === 1,
   };
 }
 export function createSession(db, userId) {

@@ -1,7 +1,26 @@
 import { createHash } from 'node:crypto';
 import { transaction, now, businessDate } from './database.mjs';
-import { AppError, textValue, intValue, moneyValue, enumValue, emailValue } from './validation.mjs';
+import {
+  AppError,
+  textValue,
+  intValue,
+  moneyValue,
+  enumValue,
+  emailValue,
+  reasonValue,
+  skuValue,
+  sizeValue,
+  colorValue,
+  personNameValue,
+  documentValue,
+  phoneValue,
+  passwordValue,
+} from './validation.mjs';
 import { hashPassword, roles } from './auth.mjs';
+
+const MAX_PRICE = 2000000; // céntimos: S/ 20,000.00
+const ADJUST_LIMIT = { admin: 100000, warehouse: 200 };
+const CASH_MOVE_LIMIT = { admin: 1000000000, seller: 200000 }; // céntimos: sin tope práctico / S/ 2,000.00
 
 export function requireRole(user, ...allowed) {
   if (!allowed.includes(user.role))
@@ -44,7 +63,7 @@ export function listProducts(db, user) {
 export function saveProduct(db, user, body, id) {
   requireRole(user, 'admin');
   const values = [
-    textValue(body.sku, 'SKU', { max: 40 }).toUpperCase(),
+    skuValue(body.sku),
     textValue(body.brand, 'Marca', { max: 60 }),
     textValue(body.model, 'Modelo', { max: 100 }),
     enumValue(
@@ -52,13 +71,27 @@ export function saveProduct(db, user, body, id) {
       ['Urbanas', 'Running', 'Lifestyle', 'Basketball', 'Training'],
       'Categoría',
     ),
-    textValue(body.size, 'Talla', { max: 8 }),
-    textValue(body.color, 'Color', { max: 40 }),
+    sizeValue(body.size),
+    colorValue(body.color),
     moneyValue(body.cost, 'Costo', true),
     moneyValue(body.price, 'Precio'),
     intValue(body.min_stock, 'Stock mínimo', 0, 10000),
   ];
+  // M3: tope realista y sin vender a pérdida. El costo 0 se permite (muestras o regalos), ver CC-04.
+  if (values[7] > MAX_PRICE) throw new AppError('Precio: el máximo permitido es S/ 20,000.00.');
+  if (values[6] > MAX_PRICE) throw new AppError('Costo: el máximo permitido es S/ 20,000.00.');
+  if (values[7] < values[6])
+    throw new AppError('El precio de venta no puede ser menor que el costo.');
+  const initial = id ? 0 : intValue(body.initial_stock ?? 0, 'Stock inicial', 0, 100000);
   return transaction(db, () => {
+    // A2: una sola variante por marca + modelo + talla + color.
+    const twin = db
+      .prepare(
+        'SELECT sku FROM products WHERE lower(brand)=lower(?) AND lower(model)=lower(?) AND size=? AND lower(color)=lower(?) AND id<>?',
+      )
+      .get(values[1], values[2], values[4], values[5], id ? Number(id) : 0);
+    if (twin)
+      throw new AppError(`Esa variante ya existe con el SKU ${twin.sku}. Edita ese producto.`, 409);
     if (id) {
       const product = row(db, 'products', id);
       const active =
@@ -68,7 +101,6 @@ export function saveProduct(db, user, body, id) {
       ).run(...values, active, product.id);
       return { id: product.id };
     }
-    const initial = intValue(body.initial_stock ?? 0, 'Stock inicial', 0, 100000);
     const productId = Number(
       db
         .prepare(
@@ -88,7 +120,11 @@ export function adjustStock(db, user, body) {
   const productId = intValue(body.product_id, 'Producto', 1);
   const quantity = intValue(body.quantity, 'Cantidad', -100000, 100000);
   if (!quantity) throw new AppError('La cantidad debe ser distinta de cero.');
-  const reason = textValue(body.reason, 'Motivo', { max: 250 });
+  if (Math.abs(quantity) > ADJUST_LIMIT[user.role])
+    throw new AppError(
+      `Un ajuste de ${user.role === 'admin' ? 'administrador' : 'almacén'} no puede superar ${ADJUST_LIMIT[user.role]} pares. Para cantidades mayores registra una compra o pide a un administrador.`,
+    );
+  const reason = reasonValue(body.reason);
   return transaction(db, () => {
     const product = row(db, 'products', productId);
     if (!product.active) throw new AppError('El producto está inactivo.');
@@ -105,13 +141,20 @@ export function saveContact(db, user, kind, body, id) {
   if (kind === 'suppliers') requireRole(user, 'admin');
   else requireRole(user, 'admin', 'seller');
   const values = [
-    textValue(body.name, 'Nombre', { max: 120 }),
-    textValue(body.document, 'Documento', { max: 20, optional: true }),
-    textValue(body.phone, 'Teléfono', { max: 30, optional: true }),
+    personNameValue(body.name),
+    documentValue(body.document, kind),
+    phoneValue(body.phone),
     emailValue(body.email, true),
   ];
   if (kind === 'suppliers')
     values.push(textValue(body.contact, 'Contacto', { max: 100, optional: true }));
+  if (values[1]) {
+    const same = db
+      .prepare(`SELECT name FROM ${kind} WHERE document=? AND id<>?`)
+      .get(values[1], id ? Number(id) : 0);
+    if (same)
+      throw new AppError(`Ya existe un registro con el documento ${values[1]}: ${same.name}.`, 409);
+  }
   const fields =
     kind === 'suppliers' ? 'name,document,phone,email,contact' : 'name,document,phone,email';
   if (id) {
@@ -172,8 +215,8 @@ export function createPurchase(db, user, body) {
     );
     for (const i of items)
       db.prepare(
-        'INSERT INTO purchase_items(purchase_id,product_id,quantity,unit_cost) VALUES(?,?,?,?)',
-      ).run(id, i.product_id, i.quantity, i.unit_cost);
+        'INSERT INTO purchase_items(purchase_id,product_id,quantity,unit_cost,sku,brand,model,size,color) SELECT ?,?,?,?,sku,brand,model,size,color FROM products WHERE id=?',
+      ).run(id, i.product_id, i.quantity, i.unit_cost, i.product_id);
     return { id };
   });
 }
@@ -182,11 +225,25 @@ export function receivePurchase(db, user, id) {
   return transaction(db, () => {
     const p = row(db, 'purchases', id);
     if (p.status !== 'pending') throw new AppError('Esta compra ya fue recibida.', 409);
+    if (db.prepare('SELECT 1 FROM purchase_cancellations WHERE purchase_id=?').get(p.id))
+      throw new AppError('Esta compra fue anulada y no puede recibirse.', 409);
     const items = db.prepare('SELECT * FROM purchase_items WHERE purchase_id=?').all(p.id);
+    // M4: no sumar stock a productos desactivados después de registrar la compra.
+    for (const item of items)
+      if (!row(db, 'products', item.product_id).active)
+        throw new AppError(
+          `El producto ${item.sku || item.product_id} está inactivo. Reactívalo o anula la compra.`,
+        );
     for (const item of items) {
+      // A1: costo promedio ponderado en lugar de reemplazar el costo anterior.
+      const product = row(db, 'products', item.product_id);
+      const cost = Math.round(
+        (product.stock * product.cost + item.quantity * item.unit_cost) /
+          (product.stock + item.quantity),
+      );
       db.prepare('UPDATE products SET stock=stock+?,cost=? WHERE id=?').run(
         item.quantity,
-        item.unit_cost,
+        cost,
         item.product_id,
       );
       db.prepare(
@@ -210,9 +267,15 @@ export function purchaseDetail(db, user, id) {
   purchase.supplier_name = row(db, 'suppliers', purchase.supplier_id).name;
   purchase.items = db
     .prepare(
-      'SELECT i.product_id,i.quantity,i.unit_cost,p.sku,p.brand,p.model,p.size,p.color FROM purchase_items i JOIN products p ON p.id=i.product_id WHERE i.purchase_id=?',
+      'SELECT i.product_id,i.quantity,i.unit_cost,COALESCE(i.sku,p.sku) AS sku,COALESCE(i.brand,p.brand) AS brand,COALESCE(i.model,p.model) AS model,COALESCE(i.size,p.size) AS size,COALESCE(i.color,p.color) AS color FROM purchase_items i JOIN products p ON p.id=i.product_id WHERE i.purchase_id=?',
     )
     .all(purchase.id);
+  const cancel = db
+    .prepare(
+      'SELECT c.reason,c.created_at,u.name AS user_name FROM purchase_cancellations c JOIN users u ON u.id=c.user_id WHERE c.purchase_id=?',
+    )
+    .get(purchase.id);
+  purchase.cancellation = cancel || null;
   if (user.role !== 'admin') {
     delete purchase.total;
     for (const item of purchase.items) delete item.unit_cost;
@@ -254,7 +317,7 @@ export function createSale(db, user, body) {
           `Stock insuficiente para ${p.model}, talla ${p.size}. Disponible: ${p.active ? p.stock : 0}.`,
         );
       total += p.price * item.quantity;
-      return { ...item, unit_price: p.price, unit_cost: p.cost };
+      return { ...item, unit_price: p.price, unit_cost: p.cost, product: p };
     });
     if (!Number.isSafeInteger(total) || total <= 0 || total > 1000000000)
       throw new AppError('El total de la venta no es válido.');
@@ -269,8 +332,19 @@ export function createSale(db, user, body) {
     );
     for (const i of lines) {
       db.prepare(
-        'INSERT INTO sale_items(sale_id,product_id,quantity,unit_price,unit_cost) VALUES(?,?,?,?,?)',
-      ).run(id, i.product_id, i.quantity, i.unit_price, i.unit_cost);
+        'INSERT INTO sale_items(sale_id,product_id,quantity,unit_price,unit_cost,sku,brand,model,size,color) VALUES(?,?,?,?,?,?,?,?,?,?)',
+      ).run(
+        id,
+        i.product_id,
+        i.quantity,
+        i.unit_price,
+        i.unit_cost,
+        i.product.sku,
+        i.product.brand,
+        i.product.model,
+        i.product.size,
+        i.product.color,
+      );
       db.prepare('UPDATE products SET stock=stock-? WHERE id=?').run(i.quantity, i.product_id);
       db.prepare(
         "INSERT INTO stock_movements(product_id,user_id,type,quantity,reason,sale_id,created_at) VALUES(?,?,'sale',?,?,?,?)",
@@ -293,16 +367,89 @@ export function saleDetail(db, user, id) {
     .get(Number(id));
   delete sale.request_hash;
   delete sale.request_id;
+  // C2: se muestran los datos guardados al vender; el catálogo actual solo se usa en ventas antiguas sin copia.
   sale.items = db
     .prepare(
-      'SELECT si.quantity,si.unit_price,p.sku,p.brand,p.model,p.size,p.color FROM sale_items si JOIN products p ON p.id=si.product_id WHERE si.sale_id=?',
+      'SELECT si.quantity,si.unit_price,COALESCE(si.sku,p.sku) AS sku,COALESCE(si.brand,p.brand) AS brand,COALESCE(si.model,p.model) AS model,COALESCE(si.size,p.size) AS size,COALESCE(si.color,p.color) AS color FROM sale_items si JOIN products p ON p.id=si.product_id WHERE si.sale_id=?',
     )
     .all(Number(id));
+  sale.void =
+    db
+      .prepare(
+        'SELECT v.reason,v.created_at,u.name AS user_name FROM sale_voids v JOIN users u ON u.id=v.user_id WHERE v.sale_id=?',
+      )
+      .get(Number(id)) || null;
   return sale;
 }
-export function openCash(db, user, body) {
+
+// C3: anulación de una venta de la caja abierta. Revierte stock y efectivo y conserva el registro.
+export function voidSale(db, user, id, body) {
+  requireRole(user, 'admin');
+  const reason = reasonValue(body.reason, 'Motivo de anulación');
+  return transaction(db, () => {
+    const sale = row(db, 'sales', id);
+    if (db.prepare('SELECT 1 FROM sale_voids WHERE sale_id=?').get(sale.id))
+      throw new AppError('Esta venta ya fue anulada.', 409);
+    const cash = cashStatus(db);
+    if (!cash || cash.id !== sale.cash_session_id)
+      throw new AppError(
+        'Solo se pueden anular ventas de la caja abierta. Una venta de una caja cerrada requiere un proceso de devolución, fuera del alcance actual.',
+        409,
+      );
+    if (sale.payment_method === 'cash' && sale.total > cash.expected)
+      throw new AppError('No hay efectivo suficiente en caja para devolver esta venta.', 409);
+    const at = now();
+    const code = `V-${String(sale.id).padStart(4, '0')}`;
+    for (const item of db.prepare('SELECT * FROM sale_items WHERE sale_id=?').all(sale.id)) {
+      db.prepare('UPDATE products SET stock=stock+? WHERE id=?').run(
+        item.quantity,
+        item.product_id,
+      );
+      db.prepare(
+        "INSERT INTO stock_movements(product_id,user_id,type,quantity,reason,sale_id,created_at) VALUES(?,?,'adjustment',?,?,?,?)",
+      ).run(item.product_id, user.id, item.quantity, `Anulación ${code}: ${reason}`, sale.id, at);
+    }
+    if (sale.payment_method === 'cash')
+      db.prepare(
+        "INSERT INTO cash_movements(session_id,user_id,type,amount,reason,created_at) VALUES(?,?,'expense',?,?,?)",
+      ).run(cash.id, user.id, sale.total, `Anulación ${code}: ${reason}`, at);
+    db.prepare('INSERT INTO sale_voids(sale_id,user_id,reason,created_at) VALUES(?,?,?,?)').run(
+      sale.id,
+      user.id,
+      reason,
+      at,
+    );
+    return { id: sale.id };
+  });
+}
+
+// C3: anulación de una compra pendiente.
+export function cancelPurchase(db, user, id, body) {
+  requireRole(user, 'admin');
+  const reason = reasonValue(body.reason, 'Motivo de anulación');
+  return transaction(db, () => {
+    const purchase = row(db, 'purchases', id);
+    if (purchase.status !== 'pending')
+      throw new AppError('Solo se pueden anular compras pendientes de recepción.', 409);
+    if (db.prepare('SELECT 1 FROM purchase_cancellations WHERE purchase_id=?').get(purchase.id))
+      throw new AppError('Esta compra ya fue anulada.', 409);
+    db.prepare(
+      'INSERT INTO purchase_cancellations(purchase_id,user_id,reason,created_at) VALUES(?,?,?,?)',
+    ).run(purchase.id, user.id, reason, now());
+    return { id: purchase.id };
+  });
+}
+
+// A5 / RF11: el administrador siempre puede operar caja; un vendedor solo si está autorizado.
+function requireCash(user) {
   requireRole(user, 'admin', 'seller');
+  if (user.role === 'seller' && !user.can_cash)
+    throw new AppError('Tu usuario no está autorizado para operar la caja.', 403);
+}
+export function openCash(db, user, body) {
+  requireCash(user);
   const amount = moneyValue(body.opening_amount, 'Fondo inicial', true);
+  if (amount > 1000000) throw new AppError('Fondo inicial: el máximo es S/ 10,000.00.');
   return transaction(db, () => {
     if (cashStatus(db)) throw new AppError('Ya hay una caja abierta.', 409);
     const id = Number(
@@ -314,10 +461,14 @@ export function openCash(db, user, body) {
   });
 }
 export function moveCash(db, user, body) {
-  requireRole(user, 'admin', 'seller');
+  requireCash(user);
   const type = enumValue(body.type, ['income', 'expense'], 'Tipo de movimiento');
   const amount = moneyValue(body.amount);
-  const reason = textValue(body.reason, 'Motivo', { max: 250 });
+  if (amount > CASH_MOVE_LIMIT[user.role])
+    throw new AppError(
+      'El importe supera el máximo por movimiento para tu rol (S/ 2,000.00). Pide a un administrador que lo registre.',
+    );
+  const reason = reasonValue(body.reason);
   return transaction(db, () => {
     const cash = cashStatus(db);
     if (!cash) throw new AppError('Primero abre la caja.');
@@ -337,29 +488,33 @@ export function moveCash(db, user, body) {
   });
 }
 export function closeCash(db, user, body) {
-  requireRole(user, 'admin', 'seller');
+  requireCash(user);
   const counted = moneyValue(body.counted_amount, 'Efectivo contado', true);
   return transaction(db, () => {
     const cash = cashStatus(db);
     if (!cash) throw new AppError('No hay una caja abierta.');
+    if (user.role !== 'admin' && cash.opened_by !== user.id)
+      throw new AppError('Solo quien abrió la caja o un administrador puede cerrarla.', 403);
+    const difference = counted - cash.expected;
+    const note = difference
+      ? reasonValue(body.note, 'Explicación de la diferencia')
+      : textValue(body.note, 'Nota', { max: 250, optional: true });
     db.prepare(
-      'UPDATE cash_sessions SET closed_by=?,closed_at=?,counted_amount=?,expected_amount=?,difference=? WHERE id=?',
-    ).run(user.id, now(), counted, cash.expected, counted - cash.expected, cash.id);
-    return { id: cash.id, expected: cash.expected, counted, difference: counted - cash.expected };
+      'UPDATE cash_sessions SET closed_by=?,closed_at=?,counted_amount=?,expected_amount=?,difference=?,close_note=? WHERE id=?',
+    ).run(user.id, now(), counted, cash.expected, difference, note, cash.id);
+    return { id: cash.id, expected: cash.expected, counted, difference };
   });
 }
 export function saveUser(db, user, body, id) {
   requireRole(user, 'admin');
-  const name = textValue(body.name, 'Nombre', { max: 100 });
+  const name = personNameValue(body.name, 'Nombre', 100);
   const email = emailValue(body.email);
   const role = enumValue(body.role, Object.keys(roles), 'Rol');
   const active = intValue(body.active ?? 1, 'Estado', 0, 1);
+  // Por defecto un vendedor nuevo NO opera caja; el administrador lo autoriza expresamente.
+  const canCash = intValue(body.can_cash ?? (role === 'seller' ? 0 : 1), 'Permiso de caja', 0, 1);
   let passwordHash;
-  if (!id || body.password) {
-    if (typeof body.password !== 'string' || body.password.length < 8 || body.password.length > 128)
-      throw new AppError('La contraseña debe tener entre 8 y 128 caracteres.');
-    passwordHash = hashPassword(body.password);
-  }
+  if (!id || body.password) passwordHash = hashPassword(passwordValue(body.password));
   return transaction(db, () => {
     if (id) {
       const old = row(db, 'users', id);
@@ -371,15 +526,10 @@ export function saveUser(db, user, body, id) {
         db.prepare("SELECT count(*) AS n FROM users WHERE role='admin' AND active=1").get().n <= 1
       )
         throw new AppError('Debe existir al menos un administrador activo.');
-      db.prepare('UPDATE users SET name=?,email=?,role=?,active=?,password_hash=? WHERE id=?').run(
-        name,
-        email,
-        role,
-        active,
-        passwordHash ?? old.password_hash,
-        old.id,
-      );
-      if (passwordHash || old.role !== role || !active)
+      db.prepare(
+        'UPDATE users SET name=?,email=?,role=?,active=?,password_hash=?,can_cash=? WHERE id=?',
+      ).run(name, email, role, active, passwordHash ?? old.password_hash, canCash, old.id);
+      if (passwordHash || old.role !== role || !active || old.can_cash !== canCash)
         db.prepare('DELETE FROM sessions WHERE user_id=?').run(old.id);
       return { id: old.id };
     }
@@ -387,9 +537,9 @@ export function saveUser(db, user, body, id) {
       id: Number(
         db
           .prepare(
-            'INSERT INTO users(name,email,password_hash,role,active,created_at) VALUES(?,?,?,?,?,?)',
+            'INSERT INTO users(name,email,password_hash,role,active,can_cash,created_at) VALUES(?,?,?,?,?,?,?)',
           )
-          .run(name, email, passwordHash, role, active, now()).lastInsertRowid,
+          .run(name, email, passwordHash, role, active, canCash, now()).lastInsertRowid,
       ),
     };
   });

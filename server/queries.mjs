@@ -14,7 +14,7 @@ function presentMovement(movement) {
 export function listSales(db, range) {
   return db
     .prepare(
-      `SELECT s.id,s.created_at,s.total,s.payment_method,COALESCE(c.name,'Cliente general') AS customer_name,u.name AS seller_name,(SELECT SUM(quantity) FROM sale_items WHERE sale_id=s.id) AS quantity FROM sales s LEFT JOIN customers c ON c.id=s.customer_id JOIN users u ON u.id=s.user_id WHERE s.created_at>=? AND s.created_at<? ORDER BY s.id DESC`,
+      `SELECT s.id,s.created_at,s.total,s.payment_method,COALESCE(c.name,'Cliente general') AS customer_name,u.name AS seller_name,(SELECT SUM(quantity) FROM sale_items WHERE sale_id=s.id) AS quantity,EXISTS(SELECT 1 FROM sale_voids v WHERE v.sale_id=s.id) AS voided FROM sales s LEFT JOIN customers c ON c.id=s.customer_id JOIN users u ON u.id=s.user_id WHERE s.created_at>=? AND s.created_at<? ORDER BY s.id DESC`,
     )
     .all(range.start, range.end);
 }
@@ -23,17 +23,17 @@ export function report(db, user, range) {
   const sales = listSales(db, range);
   const top = db
     .prepare(
-      `SELECT p.id,p.brand,p.model,p.size,p.color,p.category,SUM(i.quantity) AS quantity,SUM(i.quantity*i.unit_price) AS revenue,SUM(i.quantity*(i.unit_price-i.unit_cost)) AS margin FROM sale_items i JOIN products p ON p.id=i.product_id JOIN sales s ON s.id=i.sale_id WHERE s.created_at>=? AND s.created_at<? GROUP BY p.id ORDER BY quantity DESC,revenue DESC`,
+      `SELECT p.id,MAX(COALESCE(i.brand,p.brand)) AS brand,MAX(COALESCE(i.model,p.model)) AS model,MAX(COALESCE(i.size,p.size)) AS size,MAX(COALESCE(i.color,p.color)) AS color,p.category,SUM(i.quantity) AS quantity,SUM(i.quantity*i.unit_price) AS revenue,SUM(i.quantity*(i.unit_price-i.unit_cost)) AS margin FROM sale_items i JOIN products p ON p.id=i.product_id JOIN sales s ON s.id=i.sale_id WHERE s.created_at>=? AND s.created_at<? AND s.id NOT IN (SELECT sale_id FROM sale_voids) GROUP BY p.id ORDER BY quantity DESC,revenue DESC`,
     )
     .all(range.start, range.end);
   const daily = db
     .prepare(
-      `SELECT date(created_at,'-5 hours') AS date,SUM(total) AS total,COUNT(*) AS count FROM sales WHERE created_at>=? AND created_at<? GROUP BY date(created_at,'-5 hours') ORDER BY date`,
+      `SELECT date(created_at,'-5 hours') AS date,SUM(total) AS total,COUNT(*) AS count FROM sales s WHERE created_at>=? AND created_at<? AND s.id NOT IN (SELECT sale_id FROM sale_voids) GROUP BY date(created_at,'-5 hours') ORDER BY date`,
     )
     .all(range.start, range.end);
   const payments = db
     .prepare(
-      'SELECT payment_method,SUM(total) AS total,COUNT(*) AS count FROM sales WHERE created_at>=? AND created_at<? GROUP BY payment_method',
+      'SELECT payment_method,SUM(total) AS total,COUNT(*) AS count FROM sales s WHERE created_at>=? AND created_at<? AND s.id NOT IN (SELECT sale_id FROM sale_voids) GROUP BY payment_method',
     )
     .all(range.start, range.end);
   const stock = db
@@ -54,8 +54,9 @@ export function report(db, user, range) {
     stock,
     movements,
     totals: {
-      sales: sales.reduce((s, i) => s + i.total, 0),
-      count: sales.length,
+      sales: sales.filter(i => !i.voided).reduce((s, i) => s + i.total, 0),
+      count: sales.filter(i => !i.voided).length,
+      voided: sales.filter(i => i.voided).length,
       margin: top.reduce((s, i) => s + i.margin, 0),
       units: top.reduce((s, i) => s + i.quantity, 0),
       stock: stock.reduce((s, i) => s + i.stock, 0),
@@ -67,7 +68,7 @@ export function report(db, user, range) {
 export function dashboard(db, user, range) {
   const totals = db
     .prepare(
-      'SELECT COALESCE(SUM(total),0) AS total,COUNT(*) AS count FROM sales WHERE created_at>=? AND created_at<?',
+      'SELECT COALESCE(SUM(total),0) AS total,COUNT(*) AS count FROM sales s WHERE created_at>=? AND created_at<? AND s.id NOT IN (SELECT sale_id FROM sale_voids)',
     )
     .get(range.start, range.end);
   const stock = db
@@ -77,12 +78,12 @@ export function dashboard(db, user, range) {
     .get();
   const daily = db
     .prepare(
-      `SELECT date(created_at,'-5 hours') AS date,SUM(total) AS total,COUNT(*) AS count FROM sales WHERE created_at>=? AND created_at<? GROUP BY date(created_at,'-5 hours') ORDER BY date`,
+      `SELECT date(created_at,'-5 hours') AS date,SUM(total) AS total,COUNT(*) AS count FROM sales s WHERE created_at>=? AND created_at<? AND s.id NOT IN (SELECT sale_id FROM sale_voids) GROUP BY date(created_at,'-5 hours') ORDER BY date`,
     )
     .all(range.start, range.end);
   const top = db
     .prepare(
-      `SELECT p.brand,p.model,p.category,MIN(p.id) AS id,SUM(i.quantity) AS quantity,SUM(i.quantity*i.unit_price) AS revenue FROM sale_items i JOIN products p ON p.id=i.product_id JOIN sales s ON s.id=i.sale_id WHERE s.created_at>=? AND s.created_at<? GROUP BY p.brand,p.model ORDER BY quantity DESC,revenue DESC LIMIT 4`,
+      `SELECT p.brand,p.model,p.category,MIN(p.id) AS id,SUM(i.quantity) AS quantity,SUM(i.quantity*i.unit_price) AS revenue FROM sale_items i JOIN products p ON p.id=i.product_id JOIN sales s ON s.id=i.sale_id WHERE s.created_at>=? AND s.created_at<? AND s.id NOT IN (SELECT sale_id FROM sale_voids) GROUP BY p.brand,p.model ORDER BY quantity DESC,revenue DESC LIMIT 4`,
     )
     .all(range.start, range.end);
   const lowStock = db
@@ -138,7 +139,7 @@ export function bootstrap(db, user, range) {
   if (user.role !== 'seller') {
     result.purchases = db
       .prepare(
-        'SELECT p.*,s.name AS supplier_name,u.name AS user_name,(SELECT SUM(quantity) FROM purchase_items WHERE purchase_id=p.id) AS quantity FROM purchases p JOIN suppliers s ON s.id=p.supplier_id JOIN users u ON u.id=p.user_id ORDER BY p.id DESC',
+        'SELECT p.*,s.name AS supplier_name,u.name AS user_name,(SELECT SUM(quantity) FROM purchase_items WHERE purchase_id=p.id) AS quantity,(SELECT reason FROM purchase_cancellations WHERE purchase_id=p.id) AS cancel_reason FROM purchases p JOIN suppliers s ON s.id=p.supplier_id JOIN users u ON u.id=p.user_id ORDER BY p.id DESC',
       )
       .all();
     if (user.role === 'warehouse') for (const p of result.purchases) delete p.total;
@@ -152,7 +153,7 @@ export function bootstrap(db, user, range) {
   if (user.role === 'admin') {
     result.suppliers = db.prepare('SELECT * FROM suppliers ORDER BY id DESC').all();
     result.users = db
-      .prepare('SELECT id,name,email,role,active,created_at FROM users ORDER BY id')
+      .prepare('SELECT id,name,email,role,active,can_cash,created_at FROM users ORDER BY id')
       .all();
   }
   return result;

@@ -200,7 +200,8 @@ describe('ERP académico: integración HTTP, permisos y operaciones', () => {
     assert.equal(receive.status, 201);
     const p = db.prepare('SELECT stock,cost FROM products WHERE id=3').get();
     assert.equal(p.stock, stock + 7);
-    assert.equal(p.cost, 23050);
+    // A1: costo promedio ponderado entre el stock previo (a S/ 220.00) y los 7 pares recibidos (a S/ 230.50).
+    assert.equal(p.cost, Math.round((stock * 22000 + 7 * 23050) / (stock + 7)));
     assert.equal(
       (await request(`/purchases/${purchase.body.id}/receive`, { cookie: warehouse, body: {} }))
         .status,
@@ -273,7 +274,8 @@ describe('ERP académico: integración HTTP, permisos y operaciones', () => {
     );
     const close = await request('/cash/close', {
       cookie,
-      body: { counted_amount: (before + 2500) / 100 },
+      // A5: un cierre con diferencia exige explicarla.
+      body: { counted_amount: (before + 2500) / 100, note: 'Sobrante por vuelto no entregado' },
     });
     assert.equal(close.body.difference, -500);
     assert.equal(close.body.expected, before + 3000);
@@ -357,7 +359,8 @@ describe('ERP académico: integración HTTP, permisos y operaciones', () => {
   });
   it('mantiene coherentes reportes y existencias y valida las fechas', async () => {
     const cookie = await login();
-    const result = await request('/reports?from=2000-01-01&to=2099-12-31', { cookie });
+    const day = d => new Date(Date.now() + d * 86400000).toISOString().slice(0, 10);
+    const result = await request(`/reports?from=${day(-1000)}&to=${day(1)}`, { cookie });
     assert.equal(result.status, 200);
     const r = result.body;
     assert.equal(
@@ -376,6 +379,8 @@ describe('ERP académico: integración HTTP, permisos y operaciones', () => {
       );
     assert.equal((await request('/reports?from=2026-02-30&to=2026-03-02', { cookie })).status, 400);
     assert.equal((await request('/reports?from=2026-10-31&to=2026-10-01', { cookie })).status, 400);
+    // B2: un rango mayor a 3 años se rechaza.
+    assert.equal((await request('/reports?from=2000-01-01&to=2099-12-31', { cookie })).status, 400);
   });
   it('presenta el historial anterior con conceptos de tienda y conserva los registros originales', async () => {
     const cookie = await login();
@@ -493,7 +498,7 @@ describe('ERP académico: integración HTTP, permisos y operaciones', () => {
   });
   it('conserva exactamente los caracteres de las contraseñas', async () => {
     const cookie = await login();
-    const password = ' Prueba con espacios! ';
+    const password = ' Prueba 2 con espacios! ';
     assert.equal(
       (
         await request('/users', {

@@ -14,6 +14,7 @@ import {
 import { AppError, textValue, dateRange } from './validation.mjs';
 import * as domain from './domain.mjs';
 import { bootstrap, dashboard, report } from './queries.mjs';
+import { demoMode } from './database.mjs';
 
 const publicDir = resolve(dirname(fileURLToPath(import.meta.url)), '../public');
 const files = new Set(['index.html', 'app.js', 'styles.css', 'icons.js', 'favicon.svg']);
@@ -26,7 +27,8 @@ const mime = {
 const dummyHash = hashPassword('dummy-password-never-a-user');
 
 async function readBody(req) {
-  if (!(req.headers['content-type'] || '').startsWith('application/json'))
+  // B3: solo application/json (con parámetros opcionales como charset).
+  if (!/^application\/json\s*(;|$)/i.test(req.headers['content-type'] || ''))
     throw new AppError('Envía los datos en formato JSON.', 415);
   let length = 0;
   const chunks = [];
@@ -43,7 +45,17 @@ async function readBody(req) {
     throw new AppError('El JSON de la solicitud no es válido.');
   }
 }
-export function createApp(db, { secureCookie = false } = {}) {
+// A4: detrás de un proxy (hosting), la IP real llega en X-Forwarded-For. Solo se confía en ella si TRUST_PROXY=true.
+function clientIp(req, trustProxy) {
+  if (trustProxy) {
+    const forwarded = String(req.headers['x-forwarded-for'] || '')
+      .split(',')[0]
+      .trim();
+    if (forwarded) return forwarded;
+  }
+  return req.socket.remoteAddress;
+}
+export function createApp(db, { secureCookie = false, trustProxy = false } = {}) {
   const attempts = new Map();
   const server = createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -75,6 +87,7 @@ export function createApp(db, { secureCookie = false } = {}) {
       }
       if (req.method === 'GET' && path === '/api/health')
         return json({ ok: true, application: 'PASO ERP' });
+      if (req.method === 'GET' && path === '/api/config') return json({ demo: demoMode() });
       if (!['GET', 'HEAD'].includes(req.method)) {
         const origin = req.headers.origin;
         if (
@@ -93,8 +106,8 @@ export function createApp(db, { secureCookie = false } = {}) {
         )
           throw new AppError('Ingresa una contraseña de hasta 128 caracteres.');
         const password = body.password;
-        const key = `${req.socket.remoteAddress}:${email}`;
-        const ipKey = `ip:${req.socket.remoteAddress}`;
+        const key = `${clientIp(req, trustProxy)}:${email}`;
+        const ipKey = `ip:${clientIp(req, trustProxy)}`;
         const time = Date.now();
         for (const [k, v] of attempts) if (v.until < time) attempts.delete(k);
         if ((attempts.get(key)?.count ?? 0) >= 8 || (attempts.get(ipKey)?.count ?? 0) >= 40)
@@ -148,6 +161,10 @@ export function createApp(db, { secureCookie = false } = {}) {
           result = domain.createPurchase(db, user, body);
         else if ((match = /^\/api\/purchases\/(\d+)\/receive$/.exec(path)) && req.method === 'POST')
           result = domain.receivePurchase(db, user, match[1]);
+        else if ((match = /^\/api\/purchases\/(\d+)\/cancel$/.exec(path)) && req.method === 'POST')
+          result = domain.cancelPurchase(db, user, match[1], body);
+        else if ((match = /^\/api\/sales\/(\d+)\/void$/.exec(path)) && req.method === 'POST')
+          result = domain.voidSale(db, user, match[1], body);
         else if (path === '/api/sales' && req.method === 'POST')
           result = domain.createSale(db, user, body);
         else if (path === '/api/cash/open' && req.method === 'POST')

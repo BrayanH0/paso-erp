@@ -28,8 +28,89 @@ export function openDatabase(path, { seed = true } = {}) {
   const db = new DatabaseSync(path);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;');
   db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
-  if (seed && !db.prepare('SELECT id FROM users LIMIT 1').get()) seedDatabase(db);
+  migrate(db);
+  if (seed && !db.prepare('SELECT id FROM users LIMIT 1').get()) {
+    if (demoMode()) seedDatabase(db);
+    else seedProduction(db);
+  }
   return db;
+}
+
+// Modo demostración: cuentas de prueba y datos ficticios. Activo salvo NODE_ENV=production o PASO_DEMO=false.
+export function demoMode() {
+  if (process.env.PASO_DEMO !== undefined) return process.env.PASO_DEMO === 'true';
+  return process.env.NODE_ENV !== 'production';
+}
+
+// Producción (hallazgo C1): solo un administrador definido por variables de entorno, sin datos ficticios.
+function seedProduction(db) {
+  const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD || '';
+  if (
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    password.length < 12 ||
+    !/\p{L}/u.test(password) ||
+    !/\d/.test(password)
+  )
+    throw new Error(
+      'Modo producción: define ADMIN_EMAIL y ADMIN_PASSWORD (mínimo 12 caracteres, con letras y números) para crear el primer administrador.',
+    );
+  db.prepare(
+    "INSERT INTO users(name,email,password_hash,role,created_at) VALUES('Administrador',?,?,'admin',?)",
+  ).run(email, hashPassword(password), now());
+}
+
+// Migraciones versionadas con PRAGMA user_version. Cada paso respeta los datos existentes.
+const migrations = [
+  // 1 · C2: copia de los datos del producto en cada línea, para que editar el catálogo no reescriba el historial.
+  db => {
+    for (const table of ['sale_items', 'purchase_items'])
+      for (const col of ['sku', 'brand', 'model', 'size', 'color']) {
+        db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} TEXT`);
+      }
+    for (const table of ['sale_items', 'purchase_items'])
+      db.exec(
+        `UPDATE ${table} SET sku=(SELECT sku FROM products p WHERE p.id=${table}.product_id),brand=(SELECT brand FROM products p WHERE p.id=${table}.product_id),model=(SELECT model FROM products p WHERE p.id=${table}.product_id),size=(SELECT size FROM products p WHERE p.id=${table}.product_id),color=(SELECT color FROM products p WHERE p.id=${table}.product_id)`,
+      );
+  },
+  // 2 · C3: anulación de ventas y compras sin borrar registros.
+  db => {
+    db.exec(`CREATE TABLE IF NOT EXISTS sale_voids (
+      sale_id INTEGER PRIMARY KEY REFERENCES sales(id), user_id INTEGER NOT NULL REFERENCES users(id),
+      reason TEXT NOT NULL, created_at TEXT NOT NULL)`);
+    db.exec(`CREATE TABLE IF NOT EXISTS purchase_cancellations (
+      purchase_id INTEGER PRIMARY KEY REFERENCES purchases(id), user_id INTEGER NOT NULL REFERENCES users(id),
+      reason TEXT NOT NULL, created_at TEXT NOT NULL)`);
+  },
+  // 3 · A5 / RF11: permiso de caja por usuario y nota obligatoria en cierres con diferencia.
+  db => {
+    db.exec(
+      'ALTER TABLE users ADD COLUMN can_cash INTEGER NOT NULL DEFAULT 1 CHECK(can_cash IN (0,1))',
+    );
+    db.exec("ALTER TABLE cash_sessions ADD COLUMN close_note TEXT NOT NULL DEFAULT ''");
+  },
+  // 4 · A2: una sola variante por marca + modelo + talla + color. Si una base antigua ya tiene duplicados,
+  // el índice no se crea y la validación del servidor evita nuevos duplicados.
+  db => {
+    const dup = db
+      .prepare(
+        'SELECT 1 FROM products GROUP BY lower(brand),lower(model),size,lower(color) HAVING COUNT(*)>1 LIMIT 1',
+      )
+      .get();
+    if (!dup)
+      db.exec(
+        'CREATE UNIQUE INDEX IF NOT EXISTS unique_variant ON products(lower(brand),lower(model),size,lower(color))',
+      );
+  },
+];
+function migrate(db) {
+  const current = db.prepare('PRAGMA user_version').get().user_version;
+  for (let v = current; v < migrations.length; v++) {
+    transaction(db, () => {
+      migrations[v](db);
+      db.exec(`PRAGMA user_version = ${v + 1}`);
+    });
+  }
 }
 
 function seedDatabase(db) {
@@ -136,8 +217,8 @@ function seedDatabase(db) {
           )
           .run((i % 5) + 1, cashId, method, p.price, at).lastInsertRowid;
         db.prepare(
-          'INSERT INTO sale_items(sale_id,product_id,quantity,unit_price,unit_cost) VALUES(?,?,1,?,?)',
-        ).run(saleId, productId, p.price, p.cost);
+          'INSERT INTO sale_items(sale_id,product_id,quantity,unit_price,unit_cost,sku,brand,model,size,color) VALUES(?,?,1,?,?,?,?,?,?,?)',
+        ).run(saleId, productId, p.price, p.cost, p.sku, p.brand, p.model, p.size, p.color);
         db.prepare('UPDATE products SET stock=stock-1 WHERE id=?').run(productId);
         db.prepare(
           "INSERT INTO stock_movements(product_id,user_id,type,quantity,reason,sale_id,created_at) VALUES(?,2,'sale',-1,'Venta de mercadería',?,?)",
@@ -160,7 +241,7 @@ function seedDatabase(db) {
       )
       .run(created).lastInsertRowid;
     db.prepare(
-      'INSERT INTO purchase_items(purchase_id,product_id,quantity,unit_cost) VALUES(?,3,10,22000)',
+      'INSERT INTO purchase_items(purchase_id,product_id,quantity,unit_cost,sku,brand,model,size,color) SELECT ?,id,10,22000,sku,brand,model,size,color FROM products WHERE id=3',
     ).run(purchaseId);
   });
 }

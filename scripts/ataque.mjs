@@ -217,7 +217,8 @@ results.push({
 const P = o => ({
   sku: 'T-' + Math.random().toString(36).slice(2, 8),
   brand: 'Nike',
-  model: 'Prueba',
+  // Modelo único: desde v1.3.0 el sistema rechaza variantes duplicadas.
+  model: 'Prueba ' + Math.random().toString(36).slice(2, 8),
   category: 'Urbanas',
   size: '40',
   color: 'Negro',
@@ -632,17 +633,40 @@ check(
 );
 check(
   'Compras',
-  'Anular una compra pendiente (¿existe la opción?)',
+  'Anular compra pendiente sin motivo',
   await call('admin', 'POST', `/api/purchases/1/cancel`, {}),
+  true,
+);
+check(
+  'Compras',
+  'Anular compra pendiente con motivo',
+  await call('admin', 'POST', `/api/purchases/1/cancel`, { reason: 'Pedido duplicado' }),
   false,
-  'No existe: las compras mal registradas quedan pendientes para siempre',
+);
+check(
+  'Compras',
+  'Recibir una compra ya anulada',
+  await call('admin', 'POST', `/api/purchases/1/receive`, {}),
+  true,
+);
+const ultimaVenta = (await call('admin', 'GET', '/api/bootstrap')).data.sales[0].id;
+check(
+  'Ventas',
+  'Vendedor intenta anular una venta',
+  await call('seller', 'POST', `/api/sales/${ultimaVenta}/void`, { reason: 'Error de registro' }),
+  true,
 );
 check(
   'Ventas',
-  'Anular una venta registrada por error (¿existe la opción?)',
-  await call('admin', 'POST', `/api/sales/1/cancel`, {}),
+  'Anular venta de la caja abierta con motivo',
+  await call('admin', 'POST', `/api/sales/${ultimaVenta}/void`, { reason: 'Error de registro' }),
   false,
-  'No existe: un error de venta no se puede revertir',
+);
+check(
+  'Ventas',
+  'Anular dos veces la misma venta',
+  await call('admin', 'POST', `/api/sales/${ultimaVenta}/void`, { reason: 'Error de registro' }),
+  true,
 );
 
 // Costo al recibir: ¿promedia o pisa?

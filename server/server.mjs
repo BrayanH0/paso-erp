@@ -1,6 +1,6 @@
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { openDatabase } from './database.mjs';
+import { openDatabase, demoMode } from './database.mjs';
 import { createApp } from './app.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -12,7 +12,14 @@ if (!Number.isInteger(port) || port < 0 || port > 65535) {
   process.exit(1);
 }
 const db = openDatabase(path);
-const app = createApp(db, { secureCookie: process.env.COOKIE_SECURE === 'true' });
+const app = createApp(db, {
+  secureCookie: process.env.COOKIE_SECURE === 'true',
+  trustProxy: process.env.TRUST_PROXY === 'true',
+});
+if (demoMode() && !['127.0.0.1', 'localhost', '::1'].includes(host))
+  console.warn(
+    'ADVERTENCIA: modo demostración activo con acceso desde la red. Las cuentas de prueba son públicas. Usa NODE_ENV=production o PASO_DEMO=false para publicar.',
+  );
 app.listen(port, host, () =>
   console.log(
     `PASO ERP disponible en http://${host}:${app.address().port}\nBase de datos: ${path}\nCtrl+C para detener.`,
