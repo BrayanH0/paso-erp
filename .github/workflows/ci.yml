@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verificar:
+    name: Sintaxis, pruebas y entrega
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Versión de Node
+        run: node --version
+      - name: Sintaxis
+        run: npm run check
+      - name: Pruebas de integración
+        run: npm test
+      - name: Prueba de entrega (servidor real, reinicio y persistencia)
+        run: npm run test:entrega
