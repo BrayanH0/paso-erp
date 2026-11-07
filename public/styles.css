@@ -5,7 +5,7 @@
   font-synthesis: none;
   --green: #194d3b;
   --green-dark: #123e30;
-  --muted: #869087;
+  --muted: #606961;
   --border: #e7ece5;
   --lime: #d9edbc;
   --text: #293e34;
@@ -71,7 +71,7 @@ textarea {
 }
 input::placeholder,
 textarea::placeholder {
-  color: #9aa39b;
+  color: #5f6960;
 }
 textarea {
   resize: vertical;
@@ -108,7 +108,7 @@ small {
   color: var(--muted);
 }
 .positive {
-  color: #3e8661;
+  color: #347152;
 }
 .negative {
   color: var(--danger);
@@ -151,7 +151,7 @@ small {
 .brand-sub {
   font-size: 10px;
   letter-spacing: 1.4px;
-  color: #8e9b91;
+  color: #5d6960;
   margin-top: 1px;
   text-transform: uppercase;
 }
@@ -213,7 +213,7 @@ small {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  color: #899388;
+  color: #5f685f;
 }
 .icon-btn:hover {
   background: #ecf2e8;
@@ -243,23 +243,23 @@ small {
   font-size: 10px;
   font-weight: 600;
   background: #eef5e9;
-  color: #5b8158;
+  color: #4d6d4b;
 }
 .badge.orange {
   background: #fdf1df;
-  color: #ac8034;
+  color: #816027;
 }
 .badge.red {
   background: #f9e8e5;
-  color: #b35b4c;
+  color: #9e5043;
 }
 .badge.gray {
   background: #f0f2ef;
-  color: #899087;
+  color: #626860;
 }
 .badge.blue {
   background: #eaf1f8;
-  color: #5980a8;
+  color: #49698b;
 }
 .badge .icon {
   width: 12px;
@@ -362,7 +362,7 @@ small {
 .login-foot {
   font-size: 10px;
   letter-spacing: 0.3px;
-  color: #9db6a5;
+  color: #506c59;
   display: flex;
   justify-content: space-between;
   position: relative;
@@ -427,7 +427,7 @@ small {
 }
 .form-error {
   font-size: 12px;
-  color: #ae4b3c;
+  color: #a8493a;
   line-height: 1.5;
   background: #fcf0ed;
   border-radius: 7px;
@@ -444,7 +444,7 @@ small {
 }
 .demo-box > p {
   font-size: 11px;
-  color: #899486;
+  color: #5f695d;
   margin-bottom: 12px;
 }
 .demo-buttons {
@@ -460,7 +460,7 @@ small {
 }
 .demo-note {
   font-size: 10px;
-  color: #9aa497;
+  color: #5f695c;
   line-height: 1.6;
   margin-top: 12px;
 }
@@ -469,7 +469,7 @@ small {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  color: #919c90;
+  color: #5e695d;
   font-size: 10px;
   margin-top: 30px;
 }
@@ -525,7 +525,7 @@ small {
 .store-chip .store-icon {
   background: #edf3e9;
   border-radius: 6px;
-  color: #65805c;
+  color: #566d4e;
   padding: 6px;
 }
 .store-chip strong {
@@ -547,7 +547,7 @@ small {
   font-size: 8px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  color: #a3aaa0;
+  color: #61685d;
   font-weight: 600;
   padding: 0 13px;
   margin-bottom: 11px;
@@ -560,7 +560,7 @@ small {
 .nav a {
   font-size: 11px;
   font-weight: 500;
-  color: #7b867a;
+  color: #60695f;
   display: flex;
   align-items: center;
   gap: 11px;
@@ -583,7 +583,7 @@ small {
 .nav .nav-count {
   margin-left: auto;
   background: #dce9d2;
-  color: #56744a;
+  color: #516e46;
   font-size: 9px;
   padding: 2px 5px;
   border-radius: 4px;
@@ -631,7 +631,7 @@ small {
 }
 .sidebar-version {
   font-size: 9px;
-  color: #a8afa4;
+  color: #60685c;
   padding: 17px 7px 0;
   display: flex;
   justify-content: space-between;
@@ -652,7 +652,7 @@ small {
 }
 .breadcrumb {
   font-size: 11px;
-  color: #9ba398;
+  color: #60685d;
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -684,7 +684,7 @@ small {
   top: 10px;
   width: 13px;
   height: 13px;
-  color: #a0a996;
+  color: #606956;
 }
 .bell-button {
   position: relative;
@@ -711,7 +711,7 @@ small {
   background: #e4eedb;
   display: grid;
   place-items: center;
-  color: #55783d;
+  color: #4e6e38;
   font-weight: 650;
   font-size: 11px;
   flex-shrink: 0;
@@ -722,7 +722,7 @@ small {
   color: #465640;
 }
 .profile small {
-  color: #9aa18f;
+  color: #626858;
   font-size: 9px;
   display: block;
   margin-top: 3px;
@@ -753,7 +753,7 @@ small {
   line-height: 1.3;
 }
 .page-heading p {
-  color: #939d8c;
+  color: #60695a;
   font-size: 11px;
   margin-top: 8px;
 }
@@ -765,7 +765,7 @@ small {
 }
 .date-pill {
   font-size: 10px;
-  color: #7d8975;
+  color: #60695a;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -797,7 +797,7 @@ small {
 .welcome .eyebrow {
   font-size: 8px;
   letter-spacing: 1.5px;
-  color: #7d8d62;
+  color: #5e6a4a;
   margin-bottom: 10px;
 }
 .welcome h2 {
@@ -808,7 +808,7 @@ small {
 }
 .welcome p {
   font-size: 10px;
-  color: #7d8c6e;
+  color: #5e6a53;
   margin-top: 9px;
   line-height: 1.7;
 }
@@ -885,7 +885,7 @@ small {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #8e9886;
+  color: #606959;
   font-size: 10px;
   gap: 7px;
 }
@@ -896,7 +896,7 @@ small {
   height: 28px;
   border-radius: 7px;
   background: #f1f5ea;
-  color: #789164;
+  color: #596b4a;
 }
 .stat-icon .icon {
   width: 15px;
@@ -914,12 +914,12 @@ small {
 .stat-value small {
   font-size: 15px;
   font-weight: 500;
-  color: #556e4e;
+  color: #546d4d;
   letter-spacing: 0;
 }
 .stat-caption {
   font-size: 9px;
-  color: #9ba28f;
+  color: #636957;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -957,7 +957,7 @@ small {
 }
 .panel-sub {
   font-size: 9px;
-  color: #9aa48f;
+  color: #5f6955;
   margin-top: 6px;
 }
 .panel-body {
@@ -965,7 +965,7 @@ small {
 }
 .legend {
   font-size: 9px;
-  color: #88967e;
+  color: #5e6a56;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -985,7 +985,7 @@ small {
   flex-direction: column;
   justify-content: space-between;
   font-size: 8px;
-  color: #aab29e;
+  color: #606953;
   padding: 0 0 24px;
   flex-shrink: 0;
 }
@@ -1040,7 +1040,7 @@ small {
 }
 .bar-label {
   font-size: 8px;
-  color: #98a18b;
+  color: #616955;
   height: 24px;
   padding-top: 11px;
   white-space: nowrap;
@@ -1082,7 +1082,7 @@ small {
 }
 .top-product p {
   font-size: 9px;
-  color: #9ea58f;
+  color: #626854;
   margin-top: 5px;
 }
 .top-product .product-total {
@@ -1095,7 +1095,7 @@ small {
   display: block;
   font-size: 8px;
   font-weight: 400;
-  color: #a3aa94;
+  color: #626953;
   margin-top: 5px;
 }
 .table-wrap {
@@ -1110,14 +1110,14 @@ small {
 .data-table th {
   font-size: 9px;
   font-weight: 500;
-  color: #9da68f;
+  color: #616954;
   border-bottom: 1px solid var(--border);
   padding: 14px 18px;
   background: #fafbf8;
 }
 .data-table td {
   font-size: 11px;
-  color: #65705f;
+  color: #5f6959;
   padding: 14px 18px;
   border-bottom: 1px solid #eff2ea;
   vertical-align: middle;
@@ -1135,7 +1135,7 @@ small {
 .data-table .cell-sub {
   display: block;
   font-size: 9px;
-  color: #a0a78f;
+  color: #626953;
   margin-top: 5px;
 }
 .data-table .amount {
@@ -1157,7 +1157,7 @@ small {
   align-items: center;
   gap: 12px;
   padding: 12px 20px;
-  color: #a1aa93;
+  color: #616a53;
   font-size: 9px;
 }
 .table-foot .link-btn {
@@ -1195,7 +1195,7 @@ small {
   height: 32px;
   border-radius: 8px;
   background: #fbf3e3;
-  color: #b29760;
+  color: #79643b;
   display: grid;
   place-items: center;
 }
@@ -1211,7 +1211,7 @@ small {
 }
 .stock-alert p {
   font-size: 9px;
-  color: #a0a88e;
+  color: #616950;
   margin-top: 4px;
 }
 .stock-alert .badge {
@@ -1230,14 +1230,14 @@ small {
   padding: 13px 20px;
   border-top: 1px solid var(--border);
   font-size: 9px;
-  color: #9aa38a;
+  color: #606852;
 }
 .page-footer {
   font-size: 9px;
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  color: #a4ad96;
+  color: #606952;
   margin-top: 24px;
   padding-bottom: 2px;
 }
@@ -1267,7 +1267,7 @@ small {
   border-radius: 6px;
   padding: 8px 11px;
   font-size: 11px;
-  color: #8b967d;
+  color: #5f6854;
 }
 .tab.active {
   background: #edf3e7;
@@ -1289,7 +1289,7 @@ small {
 .empty {
   padding: 45px 20px;
   text-align: center;
-  color: #9aa48d;
+  color: #616a54;
   font-size: 12px;
   line-height: 1.8;
 }
@@ -1302,7 +1302,7 @@ small {
 }
 .empty strong {
   display: block;
-  color: #5e7451;
+  color: #586c4c;
   margin-bottom: 5px;
 }
 .summary-strip {
@@ -1318,14 +1318,14 @@ small {
   color: #426335;
 }
 .summary-strip span {
-  color: #98a188;
+  color: #616953;
 }
 .inline-note {
   padding: 13px 16px;
   background: #f1f5e9;
   border: 1px solid #e7eeda;
   border-radius: 8px;
-  color: #809267;
+  color: #5e6b4c;
   font-size: 11px;
   line-height: 1.7;
   margin-bottom: 20px;
@@ -1336,7 +1336,7 @@ small {
 .inline-note.orange {
   background: #fcf5e9;
   border-color: #f0e5cc;
-  color: #ac884e;
+  color: #7b6138;
 }
 .inline-note .icon {
   width: 15px;
@@ -1414,7 +1414,7 @@ small {
   border-bottom: 1px solid var(--border);
   padding: 17px 0;
   font-size: 11px;
-  color: #96a082;
+  color: #616950;
 }
 .cash-line:last-child {
   border: 0;
@@ -1457,11 +1457,11 @@ small {
   border: 0;
 }
 .report-payment strong {
-  color: #4f7141;
+  color: #4e6f40;
 }
 .report-note {
   font-size: 10px;
-  color: #96a180;
+  color: #616a4e;
   margin-top: 18px;
   line-height: 1.7;
 }
@@ -1483,7 +1483,7 @@ small {
 }
 .help-card p,
 .help-card li {
-  color: #8c977c;
+  color: #616a54;
   font-size: 12px;
   line-height: 1.9;
 }
@@ -1493,13 +1493,13 @@ small {
 .help-card > .icon {
   width: 25px;
   height: 25px;
-  color: #73965c;
+  color: #536d43;
 }
 .help-card code {
   background: #f1f5e9;
   padding: 2px 5px;
   border-radius: 3px;
-  color: #587443;
+  color: #536e3f;
 }
 dialog {
   border: 1px solid var(--border);
@@ -1531,7 +1531,7 @@ dialog.wide-modal {
 }
 .modal-head p {
   font-size: 11px;
-  color: #94a086;
+  color: #606a53;
   margin-top: 6px;
 }
 .modal-body {
@@ -1626,7 +1626,7 @@ dialog.wide-modal {
 }
 .pos-product small {
   font-size: 9px;
-  color: #9aa68a;
+  color: #5f6a51;
 }
 .pos-product .pos-product-end {
   display: flex;
@@ -1677,7 +1677,7 @@ dialog.wide-modal {
 .cart-line small {
   display: block;
   font-size: 9px;
-  color: #9da88b;
+  color: #5f694f;
   margin-top: 4px;
 }
 .quantity-control {
@@ -1695,7 +1695,7 @@ dialog.wide-modal {
   height: 24px;
   display: grid;
   place-items: center;
-  color: #66864e;
+  color: #546e40;
 }
 .quantity-control .icon {
   width: 12px;
@@ -1744,12 +1744,12 @@ dialog.wide-modal {
   grid-template-columns: minmax(0, 1fr) 70px 90px 28px;
   gap: 8px;
   font-size: 10px;
-  color: #93a080;
+  color: #606a50;
   margin-bottom: 8px;
 }
 .purchase-total {
   text-align: right;
-  color: #6c8657;
+  color: #586d47;
   font-size: 13px;
   padding-top: 15px;
 }
@@ -1774,7 +1774,7 @@ dialog.wide-modal {
 }
 .receipt-brand p {
   font-size: 11px;
-  color: #8b9c76;
+  color: #5e6b4e;
   margin: 5px 0;
 }
 .receipt-meta {
@@ -1788,7 +1788,7 @@ dialog.wide-modal {
 .receipt-meta strong {
   display: block;
   font-size: 10px;
-  color: #9aa88b;
+  color: #5e6b50;
   font-weight: 400;
 }
 .receipt .data-table td,
@@ -1810,7 +1810,7 @@ dialog.wide-modal {
   text-align: center;
   font-size: 10px;
   line-height: 1.8;
-  color: #9aa887;
+  color: #5e6a4d;
   border-top: 1px dashed #dce4d1;
   padding-top: 20px;
 }
@@ -1821,7 +1821,7 @@ dialog.wide-modal {
 .close-result > .icon {
   width: 45px;
   height: 45px;
-  color: #7da064;
+  color: #546d43;
   margin-bottom: 15px;
 }
 .close-result h3 {
@@ -1831,7 +1831,7 @@ dialog.wide-modal {
 .close-result p {
   font-size: 12px;
   line-height: 2;
-  color: #91a17c;
+  color: #5e6b4c;
 }
 #toast {
   position: fixed;
@@ -1863,17 +1863,17 @@ dialog.wide-modal {
 }
 .no-results-search {
   padding: 10px 20px;
-  color: #8b9d77;
+  color: #5d6b4d;
   font-size: 11px;
 }
 .skeleton {
   padding: 60px;
   text-align: center;
-  color: #9baa89;
+  color: #5e6b4d;
   font-size: 13px;
 }
 .label-required {
-  color: #b0bb9b;
+  color: #5f6a48;
   font-weight: 400;
 }
 .filter-row {
@@ -2403,4 +2403,22 @@ dialog.wide-modal {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
+}
+
+/* Estados de anulación y permiso de caja (C3, A5) */
+.amount.voided {
+  text-decoration: line-through;
+  color: #6b4a46;
+}
+.danger-note {
+  margin-top: 14px;
+  background: #fbeceb;
+  color: #7a2e26;
+  border-radius: 0;
+  border-left: 3px solid #b4493c;
+}
+.cash-locked {
+  font-size: 13px;
+  color: #ffffff;
+  opacity: 0.9;
 }

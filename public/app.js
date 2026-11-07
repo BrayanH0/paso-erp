@@ -72,6 +72,7 @@ const state = {
   report: null,
   cart: [],
   cartRequest: null,
+  demo: false,
   busy: false,
 };
 const brand = () =>
@@ -178,7 +179,7 @@ async function navigate() {
 }
 function renderLogin() {
   document.title = 'Iniciar sesión · PASO ERP';
-  app.innerHTML = `<main class="login"><section class="login-story">${brand()}<div class="login-pitch"><div class="eyebrow">${icon('spark')} Un negocio. Muchas posibilidades.</div><h1>Tu próximo gran<br>paso <em>empieza aquí.</em></h1><p>Las zapatillas que vendes. El negocio que construyes. Todo conectado, en un solo lugar.</p></div><div class="hero-shoe">${sneaker('sage', true)}</div><div class="login-foot"><span>Hecho para tiendas que avanzan.</span><span>Paso Sneakers · 2026</span></div></section><section class="login-panel"><div class="login-form-wrap"><div class="login-tag">${badge('Tu tienda, bajo control', '', true)}</div><h2>Qué bueno tenerte aquí.</h2><p class="muted">Inicia sesión y da el siguiente paso con tu tienda.</p><form id="login-form" data-form="login"><label class="field"><span>Correo electrónico</span><input name="email" type="email" placeholder="tu@correo.com" required autocomplete="username" maxlength="120"></label><label class="field"><span>Contraseña</span><div class="password-wrap"><input id="login-password" name="password" type="password" placeholder="Ingresa tu contraseña" required autocomplete="current-password" maxlength="128"><button type="button" class="icon-btn" data-action="toggle-password" aria-label="Mostrar contraseña">${icon('eye')}</button></div></label><div class="form-error" role="alert"></div><button class="btn primary wide login-submit" type="submit">Entrar a mi tienda ${icon('arrow')}</button></form><div class="demo-box"><p>CUENTAS DE PRUEBA</p><div class="demo-buttons">${button('Administrador', 'demo-admin', 'shield', '')}${button('Vendedor', 'demo-seller', 'cart', '')}${button('Almacén', 'demo-warehouse', 'box', '')}</div><div class="demo-note" id="demo-note">Selecciona un rol para completar sus datos de acceso.</div></div><div class="login-security">${icon('lock')} Acceso con contraseña y permisos por rol</div></div></section></main>`;
+  app.innerHTML = `<main class="login"><section class="login-story">${brand()}<div class="login-pitch"><div class="eyebrow">${icon('spark')} Un negocio. Muchas posibilidades.</div><h1>Tu próximo gran<br>paso <em>empieza aquí.</em></h1><p>Las zapatillas que vendes. El negocio que construyes. Todo conectado, en un solo lugar.</p></div><div class="hero-shoe">${sneaker('sage', true)}</div><div class="login-foot"><span>Hecho para tiendas que avanzan.</span><span>Paso Sneakers · 2026</span></div></section><section class="login-panel"><div class="login-form-wrap"><div class="login-tag">${badge('Tu tienda, bajo control', '', true)}</div><h2>Qué bueno tenerte aquí.</h2><p class="muted">Inicia sesión y da el siguiente paso con tu tienda.</p><form id="login-form" data-form="login"><label class="field"><span>Correo electrónico</span><input name="email" type="email" placeholder="tu@correo.com" required autocomplete="username" maxlength="120"></label><label class="field"><span>Contraseña</span><div class="password-wrap"><input id="login-password" name="password" type="password" placeholder="Ingresa tu contraseña" required autocomplete="current-password" maxlength="128"><button type="button" class="icon-btn" data-action="toggle-password" aria-label="Mostrar contraseña">${icon('eye')}</button></div></label><div class="form-error" role="alert"></div><button class="btn primary wide login-submit" type="submit">Entrar a mi tienda ${icon('arrow')}</button></form>${state.demo ? `<div class="demo-box"><p>CUENTAS DE PRUEBA</p><div class="demo-buttons">${button('Administrador', 'demo-admin', 'shield', '')}${button('Vendedor', 'demo-seller', 'cart', '')}${button('Almacén', 'demo-warehouse', 'box', '')}</div><div class="demo-note" id="demo-note">Selecciona un rol para completar sus datos de acceso.</div></div>` : ''}<div class="login-security">${icon('lock')} Acceso con contraseña y permisos por rol</div></div></section></main>`;
 }
 function renderShell() {
   document.title = `${pages[state.route][0]} · PASO ERP`;
@@ -192,7 +193,7 @@ function renderShell() {
           `<a href="#/${key}" class="${state.route === key ? 'active' : ''}" ${state.route === key ? 'aria-current="page"' : ''}>${icon(pages[key][1])}<span>${pages[key][0]}</span>${key === 'inventory' && d.dashboard.stock.low ? `<span class="nav-count">${d.dashboard.stock.low}</span>` : ''}</a>`,
       )
       .join('');
-  app.innerHTML = `<div class="shell"><button type="button" class="sidebar-overlay" data-action="menu" aria-label="Cerrar menú"></button><aside class="sidebar">${brand()}<div class="store-chip"><span class="store-icon">${icon('shoe')}</span><div><strong>Paso Sneakers</strong><small>Tienda principal · Lima</small></div>${icon('down')}</div><p class="nav-label">Tu espacio de trabajo</p><nav class="nav" aria-label="Menú principal">${nav(['dashboard', 'products', 'inventory', 'sales', 'customers', 'purchases', 'suppliers'])}</nav><div class="nav-divider"></div><p class="nav-label">Administración</p><nav class="nav" aria-label="Administración">${nav(['cash', 'reports', 'users'])}</nav><div class="sidebar-bottom"><div class="sidebar-note">${icon('spark')}<strong>Cada paso cuenta.</strong><p>Menos tareas pendientes.<br>Más tiempo para tu negocio.</p><a href="#/help" class="link-btn">Conoce tu sistema ${icon('arrow')}</a></div><div class="sidebar-version"><span>Paso Sneakers</span><span>v1.2.0</span></div></div></aside><main class="main"><header class="topbar"><button type="button" class="icon-btn mobile-menu" data-action="menu" aria-label="Abrir menú">${icon('menu')}</button><div class="breadcrumb">Mi tienda <span>/</span> <strong>${pages[state.route][0]}</strong></div><div class="topbar-right"><label class="top-search">${icon('search')}<input id="global-search" placeholder="Buscar en esta sección…" aria-label="Buscar en esta sección" value="${e(state.search)}"></label><button type="button" class="icon-btn bell-button" data-action="alerts" aria-label="Ver alertas de stock">${icon('bell')}${d.dashboard.stock.low ? '<i class="dot"></i>' : ''}</button><div class="profile"><span class="avatar">${e(initials(user.name))}</span><div class="profile-text"><strong>${e(user.name.split(' ').slice(0, 2).join(' '))}</strong><small>${e(user.roleLabel)}</small></div><button type="button" class="icon-btn" data-action="logout" title="Cerrar sesión" aria-label="Cerrar sesión">${icon('logout')}</button></div></div></header><div id="page-view" class="page"></div></main></div>`;
+  app.innerHTML = `<div class="shell"><button type="button" class="sidebar-overlay" data-action="menu" aria-label="Cerrar menú"></button><aside class="sidebar">${brand()}<div class="store-chip"><span class="store-icon">${icon('shoe')}</span><div><strong>Paso Sneakers</strong><small>Tienda principal · Lima</small></div>${icon('down')}</div><p class="nav-label">Tu espacio de trabajo</p><nav class="nav" aria-label="Menú principal">${nav(['dashboard', 'products', 'inventory', 'sales', 'customers', 'purchases', 'suppliers'])}</nav><div class="nav-divider"></div><p class="nav-label">Administración</p><nav class="nav" aria-label="Administración">${nav(['cash', 'reports', 'users'])}</nav><div class="sidebar-bottom"><div class="sidebar-note">${icon('spark')}<strong>Cada paso cuenta.</strong><p>Menos tareas pendientes.<br>Más tiempo para tu negocio.</p><a href="#/help" class="link-btn">Conoce tu sistema ${icon('arrow')}</a></div><div class="sidebar-version"><span>Paso Sneakers</span><span>v1.3.0</span></div></div></aside><main class="main"><header class="topbar"><button type="button" class="icon-btn mobile-menu" data-action="menu" aria-label="Abrir menú">${icon('menu')}</button><div class="breadcrumb">Mi tienda <span>/</span> <strong>${pages[state.route][0]}</strong></div><div class="topbar-right"><label class="top-search">${icon('search')}<input id="global-search" placeholder="Buscar en esta sección…" aria-label="Buscar en esta sección" value="${e(state.search)}"></label><button type="button" class="icon-btn bell-button" data-action="alerts" aria-label="Ver alertas de stock">${icon('bell')}${d.dashboard.stock.low ? '<i class="dot"></i>' : ''}</button><div class="profile"><span class="avatar">${e(initials(user.name))}</span><div class="profile-text"><strong>${e(user.name.split(' ').slice(0, 2).join(' '))}</strong><small>${e(user.roleLabel)}</small></div><button type="button" class="icon-btn" data-action="logout" title="Cerrar sesión" aria-label="Cerrar sesión">${icon('logout')}</button></div></div></header><div id="page-view" class="page"></div></main></div>`;
   renderView();
   if (!['cash', 'reports', 'users'].some(allowed)) {
     const adminNav = app.querySelector('nav[aria-label="Administración"]');
@@ -289,7 +290,7 @@ function chart(data) {
 function salesTable(sales, recent = false) {
   if (!sales.length)
     return empty('Todavía no hay ventas', 'Las ventas del período aparecerán aquí.', 'receipt');
-  return `<div class="table-wrap"><table class="data-table"><thead><tr><th>Constancia</th><th>Cliente</th><th>${recent ? 'Hora / fecha' : 'Fecha'}</th><th>Pago</th><th>Importe</th><th><span class="muted">Detalle</span></th></tr></thead><tbody>${sales.map(s => `<tr><td class="strong">V-${String(s.id).padStart(4, '0')}</td><td>${e(s.customer_name)}</td><td>${dateLabel(s.created_at, true)}</td><td>${badge(paymentNames[s.payment_method], s.payment_method === 'card' ? 'blue' : s.payment_method === 'transfer' ? 'gray' : '')}</td><td class="amount">${money(s.total)}</td><td><button type="button" class="icon-btn" data-action="receipt" data-id="${s.id}" aria-label="Ver constancia V-${s.id}">${icon('arrow')}</button></td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-wrap"><table class="data-table"><thead><tr><th>Constancia</th><th>Cliente</th><th>${recent ? 'Hora / fecha' : 'Fecha'}</th><th>Pago</th><th>Importe</th><th><span class="muted">Detalle</span></th></tr></thead><tbody>${sales.map(s => `<tr><td class="strong">V-${String(s.id).padStart(4, '0')}</td><td>${e(s.customer_name)}</td><td>${dateLabel(s.created_at, true)}</td><td>${s.voided ? badge('Anulada', 'red') : badge(paymentNames[s.payment_method], s.payment_method === 'card' ? 'blue' : s.payment_method === 'transfer' ? 'gray' : '')}</td><td class="amount${s.voided ? ' voided' : ''}">${money(s.total)}</td><td><button type="button" class="icon-btn" data-action="receipt" data-id="${s.id}" aria-label="Ver constancia V-${s.id}">${icon('arrow')}</button></td></tr>`).join('')}</tbody></table></div>`;
 }
 function viewDashboard() {
   const d = state.data.dashboard,
@@ -421,7 +422,7 @@ function viewPurchases() {
       'Registra compras y recibe mercadería para reponer tu inventario.',
       admin() ? button('Nueva compra', 'new-purchase') : '',
     ) +
-    `<div class="inline-note">${icon('truck')} Las existencias aumentan al confirmar la recepción. Cada compra se recibe una sola vez.</div><section class="panel"><div class="toolbar"><div class="tabs">${tab('Todas', 'all')}${tab('Pendientes de recibir', 'pending')}${tab('Recibidas', 'received')}</div><span class="muted">${rows.length} compras</span></div>${rows.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Compra</th><th>Proveedor</th><th>Fecha</th><th>Pares</th>${admin() ? '<th>Importe</th>' : ''}<th>Estado</th><th>Acción</th></tr></thead><tbody>${rows.map(p => `<tr><td class="strong">C-${String(p.id).padStart(4, '0')}</td><td>${e(p.supplier_name)}<span class="cell-sub">${e(p.note)}</span></td><td>${dateLabel(p.created_at, true)}</td><td>${p.quantity}</td>${admin() ? `<td class="amount">${money(p.total)}</td>` : ''}<td>${badge(p.status === 'pending' ? 'Por recibir' : 'Recibida', p.status === 'pending' ? 'orange' : '')}</td><td>${p.status === 'pending' ? button('Recibir', 'receive-purchase', 'check', '', 'data-id="' + p.id + '"') : badge(dateLabel(p.received_at), 'gray')}</td></tr>`).join('')}</tbody></table></div>` : empty('No hay compras en esta vista', 'Las reposiciones aparecerán aquí.', 'truck')}</section>`
+    `<div class="inline-note">${icon('truck')} Las existencias aumentan al confirmar la recepción. Cada compra se recibe una sola vez.</div><section class="panel"><div class="toolbar"><div class="tabs">${tab('Todas', 'all')}${tab('Pendientes de recibir', 'pending')}${tab('Recibidas', 'received')}</div><span class="muted">${rows.length} compras</span></div>${rows.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Compra</th><th>Proveedor</th><th>Fecha</th><th>Pares</th>${admin() ? '<th>Importe</th>' : ''}<th>Estado</th><th>Acción</th></tr></thead><tbody>${rows.map(p => `<tr><td class="strong">C-${String(p.id).padStart(4, '0')}</td><td>${e(p.supplier_name)}<span class="cell-sub">${e(p.note)}</span></td><td>${dateLabel(p.created_at, true)}</td><td>${p.quantity}</td>${admin() ? `<td class="amount">${money(p.total)}</td>` : ''}<td>${p.cancel_reason ? badge('Anulada', 'red') : badge(p.status === 'pending' ? 'Por recibir' : 'Recibida', p.status === 'pending' ? 'orange' : '')}</td><td>${p.cancel_reason ? `<span class="cell-sub">${e(p.cancel_reason)}</span>` : p.status === 'pending' ? button('Recibir', 'receive-purchase', 'check', '', 'data-id="' + p.id + '"') + (admin() ? button('Anular', 'cancel-purchase', 'close', '', 'data-id="' + p.id + '"') : '') : badge(dateLabel(p.received_at), 'gray')}</td></tr>`).join('')}</tbody></table></div>` : empty('No hay compras en esta vista', 'Las reposiciones aparecerán aquí.', 'truck')}</section>`
   );
 }
 function viewCash() {
@@ -433,7 +434,7 @@ function viewCash() {
   );
   let html =
     head +
-    `<div class="cash-overview"><section class="cash-card"><div class="eyebrow">${current ? 'Efectivo esperado en caja' : 'La caja está cerrada'}</div><h2>${current ? money(current.expected) : 'Todo listo para abrir.'}</h2><p>${current ? `Abierta por ${e(current.opened_by_name)} · ${dateLabel(current.opened_at, true)}` : 'Registra tu fondo inicial para empezar a vender.'}</p><div class="cash-actions">${current ? button('Registrar movimiento', 'cash-move', 'plus', 'lime') + button('Cerrar caja', 'cash-close', 'lock', '') : button('Abrir caja', 'cash-open', 'wallet', 'lime')}</div></section><section class="panel cash-detail"><div class="cash-line"><span>Fondo de apertura</span><strong>${money(current?.opening_amount)}</strong></div><div class="cash-line"><span>Ventas en efectivo e ingresos</span><strong class="positive">+ ${money(current?.income)}</strong></div><div class="cash-line"><span>Egresos</span><strong class="negative">− ${money(current?.expense)}</strong></div></section></div><div class="inline-note">${icon('wallet')} La caja controla solo efectivo. Los pagos con tarjeta y transferencia aparecen en ventas y reportes.</div>`;
+    `<div class="cash-overview"><section class="cash-card"><div class="eyebrow">${current ? 'Efectivo esperado en caja' : 'La caja está cerrada'}</div><h2>${current ? money(current.expected) : 'Todo listo para abrir.'}</h2><p>${current ? `Abierta por ${e(current.opened_by_name)} · ${dateLabel(current.opened_at, true)}` : 'Registra tu fondo inicial para empezar a vender.'}</p><div class="cash-actions">${!state.user.can_cash ? '<span class="cash-locked">Tu usuario no está autorizado para operar la caja.</span>' : current ? button('Registrar movimiento', 'cash-move', 'plus', 'lime') + button('Cerrar caja', 'cash-close', 'lock', '') : button('Abrir caja', 'cash-open', 'wallet', 'lime')}</div></section><section class="panel cash-detail"><div class="cash-line"><span>Fondo de apertura</span><strong>${money(current?.opening_amount)}</strong></div><div class="cash-line"><span>Ventas en efectivo e ingresos</span><strong class="positive">+ ${money(current?.income)}</strong></div><div class="cash-line"><span>Egresos</span><strong class="negative">− ${money(current?.expense)}</strong></div></section></div><div class="inline-note">${icon('wallet')} La caja controla solo efectivo. Los pagos con tarjeta y transferencia aparecen en ventas y reportes.</div>`;
   if (current && day(new Date(current.opened_at)) !== day())
     html += `<div class="inline-note orange">${icon('warning')} Esta caja corresponde a una fecha anterior. Ciérrala y abre la caja de hoy para continuar vendiendo.</div>`;
   const movements = cash.movements.filter(m => match(m.reason, m.user_name, movementNames[m.type]));
@@ -598,14 +599,24 @@ function userEditor(id) {
           optional: !!id,
           wide: true,
           hint: id
-            ? 'Déjala vacía para conservar la actual. Mínimo 8 caracteres.'
-            : 'Mínimo 8 caracteres.',
+            ? 'Déjala vacía para conservar la actual. Mínimo 8 caracteres, con letras y números.'
+            : 'Mínimo 8 caracteres, con letras y números.',
         }) +
         selectField('Rol', 'role', u.role, Object.entries(roleNames)) +
         selectField('Estado', 'active', u.active, [
           [1, 'Activo'],
           [0, 'Inactivo'],
-        ]),
+        ]) +
+        selectField(
+          'Opera la caja (solo vendedores)',
+          'can_cash',
+          u.can_cash ?? 0,
+          [
+            [1, 'Sí, puede abrir, mover y cerrar caja'],
+            [0, 'No'],
+          ],
+          true,
+        ),
     ),
     cancelButton() + saveButton(),
   );
@@ -666,17 +677,28 @@ function cashEditor(kind) {
         true,
       ) +
       field('Importe (S/)', 'amount', '', 'number', { wide: true, min: 0.01, step: '.01' }) +
-      field('Motivo', 'reason', '', 'text', { wide: true, maxLength: 250 });
+      field('Motivo', 'reason', '', 'text', {
+        wide: true,
+        maxLength: 250,
+        hint: 'Al menos 5 letras o números. Un vendedor puede registrar hasta S/ 2,000.00 por movimiento.',
+      });
     submit = 'Registrar movimiento';
   }
   if (kind === 'close') {
     title = 'Cerrar caja';
     desc = `Efectivo esperado: ${money(state.data.cash.current.expected)}. Cuenta el dinero físico.`;
-    fields = field('Efectivo contado (S/)', 'counted_amount', '', 'number', {
-      wide: true,
-      step: '.01',
-      hint: 'Se registrará la diferencia entre lo contado y lo esperado.',
-    });
+    fields =
+      field('Efectivo contado (S/)', 'counted_amount', '', 'number', {
+        wide: true,
+        step: '.01',
+        hint: 'Se registrará la diferencia entre lo contado y lo esperado.',
+      }) +
+      field('Explicación de la diferencia', 'note', '', 'text', {
+        wide: true,
+        optional: true,
+        maxLength: 250,
+        hint: 'Obligatoria si lo contado no coincide con lo esperado.',
+      });
     submit = 'Confirmar cierre';
   }
   openModal(
@@ -712,6 +734,27 @@ function purchaseTotal() {
   );
   const element = modal.querySelector('#purchase-total');
   if (element) element.textContent = money(Math.round(total * 100));
+}
+// C3: anular una compra pendiente o una venta de la caja abierta, con motivo obligatorio.
+function reasonEditor(kind, id) {
+  const code =
+    kind === 'void-sale' ? `V-${String(id).padStart(4, '0')}` : `C-${String(id).padStart(4, '0')}`;
+  openModal(
+    kind === 'void-sale' ? `Anular venta ${code}` : `Anular compra ${code}`,
+    kind === 'void-sale'
+      ? 'Devuelve los pares al inventario y, si fue en efectivo, registra la salida del dinero de la caja. El registro se conserva como anulado.'
+      : 'La compra queda anulada y ya no podrá recibirse. El registro se conserva.',
+    editorForm(
+      kind,
+      id,
+      field('Motivo de la anulación', 'reason', '', 'text', {
+        wide: true,
+        maxLength: 250,
+        hint: 'Obligatorio. Describe el motivo con al menos 5 letras o números.',
+      }),
+    ),
+    cancelButton() + saveButton(kind === 'void-sale' ? 'Anular venta' : 'Anular compra'),
+  );
 }
 async function confirmReceive(id) {
   const p = await api(`/purchases/${id}`);
@@ -799,8 +842,11 @@ async function showReceipt(id) {
   openModal(
     'Constancia de venta',
     'Documento de uso interno de la tienda.',
-    `<div class="modal-body"><article class="receipt"><header class="receipt-brand">${brand()}<p>Paso Sneakers · Tienda principal, Lima</p><p><strong>CONSTANCIA INTERNA V-${String(sale.id).padStart(4, '0')}</strong></p></header><div class="receipt-meta"><div><strong>Cliente</strong>${e(sale.customer_name)}${sale.customer_document ? `<br>${e(sale.customer_document)}` : ''}</div><div><strong>Fecha / hora</strong>${dateLabel(sale.created_at, true)} · Lima</div><div><strong>Atendido por</strong>${e(sale.seller_name)}</div><div><strong>Medio de pago</strong>${paymentNames[sale.payment_method]}</div></div><table class="data-table"><thead><tr><th>Detalle</th><th>Cant.</th><th>P. unit.</th><th>Importe</th></tr></thead><tbody>${sale.items.map(i => `<tr><td class="strong">${e(i.brand)} ${e(i.model)}<span class="cell-sub">Talla ${e(i.size)} · ${e(i.color)}</span></td><td>${i.quantity}</td><td>${money(i.unit_price)}</td><td>${money(i.unit_price * i.quantity)}</td></tr>`).join('')}</tbody></table><div class="receipt-total">Total pagado<strong>${money(sale.total)}</strong></div><p class="receipt-disclaimer">Gracias por dar tu siguiente paso con nosotros.<br>Constancia interna sin valor de comprobante tributario.<br>Moneda: soles (PEN)</p></article></div>`,
+    `<div class="modal-body"><article class="receipt"><header class="receipt-brand">${brand()}<p>Paso Sneakers · Tienda principal, Lima</p><p><strong>CONSTANCIA INTERNA V-${String(sale.id).padStart(4, '0')}</strong></p></header><div class="receipt-meta"><div><strong>Cliente</strong>${e(sale.customer_name)}${sale.customer_document ? `<br>${e(sale.customer_document)}` : ''}</div><div><strong>Fecha / hora</strong>${dateLabel(sale.created_at, true)} · Lima</div><div><strong>Atendido por</strong>${e(sale.seller_name)}</div><div><strong>Medio de pago</strong>${paymentNames[sale.payment_method]}</div></div><table class="data-table"><thead><tr><th>Detalle</th><th>Cant.</th><th>P. unit.</th><th>Importe</th></tr></thead><tbody>${sale.items.map(i => `<tr><td class="strong">${e(i.brand)} ${e(i.model)}<span class="cell-sub">Talla ${e(i.size)} · ${e(i.color)}</span></td><td>${i.quantity}</td><td>${money(i.unit_price)}</td><td>${money(i.unit_price * i.quantity)}</td></tr>`).join('')}</tbody></table><div class="receipt-total">Total pagado<strong>${money(sale.total)}</strong></div>${sale.void ? `<div class="inline-note danger-note" role="note">${icon('close')} <span><strong>VENTA ANULADA</strong> el ${dateLabel(sale.void.created_at, true)} por ${e(sale.void.user_name)}. Motivo: ${e(sale.void.reason)}</span></div>` : ''}<p class="receipt-disclaimer">Gracias por dar tu siguiente paso con nosotros.<br>Constancia interna sin valor de comprobante tributario.<br>Moneda: soles (PEN)</p></article></div>`,
     button('Cerrar', 'close-modal', 'close', '') +
+      (admin() && !sale.void
+        ? button('Anular venta', 'void-sale', 'close', '', `data-id="${sale.id}"`)
+        : '') +
       button('Imprimir / guardar PDF', 'print', 'print', 'primary'),
     true,
   );
@@ -958,6 +1004,7 @@ document.addEventListener('submit', async event => {
       );
     else if (type === 'user') {
       values.active = Number(values.active);
+      values.can_cash = Number(values.can_cash);
       await saveAndRefresh(
         id ? `/users/${id}` : '/users',
         values,
@@ -987,7 +1034,21 @@ document.addEventListener('submit', async event => {
         'POST',
         'Compra registrada. Pendiente de recepción.',
       );
-    } else if (type === 'receive')
+    } else if (type === 'void-sale')
+      await saveAndRefresh(
+        `/sales/${id}/void`,
+        { reason: values.reason },
+        'POST',
+        'Venta anulada.',
+      );
+    else if (type === 'cancel-purchase')
+      await saveAndRefresh(
+        `/purchases/${id}/cancel`,
+        { reason: values.reason },
+        'POST',
+        'Compra anulada.',
+      );
+    else if (type === 'receive')
       await saveAndRefresh(
         `/purchases/${id}/receive`,
         {},
@@ -1011,7 +1072,7 @@ document.addEventListener('submit', async event => {
     else if (type === 'cash-close') {
       const result = await saveAndRefresh(
         '/cash/close',
-        { counted_amount: Number(values.counted_amount) },
+        { counted_amount: Number(values.counted_amount), note: values.note },
         'POST',
         'Caja cerrada.',
       );
@@ -1121,6 +1182,7 @@ document.addEventListener('click', async event => {
         purchaseTotal();
       } else toast('La compra necesita al menos un producto.');
     } else if (action === 'receive-purchase') await confirmReceive(id);
+    else if (action === 'cancel-purchase' || action === 'void-sale') reasonEditor(action, id);
     else if (action === 'new-sale') startSale();
     else if (action === 'add-cart') changeCart(id, 1);
     else if (action === 'cart-minus') changeCart(id, -1);
@@ -1177,6 +1239,13 @@ window.addEventListener('keydown', event => {
   }
 });
 async function boot() {
+  try {
+    // C1: las cuentas de prueba solo se muestran en modo demostración.
+    const config = await fetch('/api/config').then(r => r.json());
+    state.demo = config.demo === true;
+  } catch {
+    state.demo = false;
+  }
   try {
     const result = await api('/auth/me');
     state.user = result.user;
