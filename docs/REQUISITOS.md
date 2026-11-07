@@ -28,11 +28,11 @@ Fuente: sección 1.4 de `TareaSemana4.docx`. Implementación inicial para demost
 | Clientes y ventas | Sí | Sí | No |
 | Proveedores y crear compras | Sí | No | No |
 | Consultar/recibir compras | Sí | No | Sí |
-| Apertura, movimientos y cierre de caja | Sí | Sí | No |
+| Apertura, movimientos y cierre de caja | Sí | Sí, con permiso de caja | No |
 | Reportes y exportaciones | Sí | No | No |
 | Administrar usuarios | Sí | No | No |
 
-En esta versión, el rol vendedor incluye autorización de caja. Si se requiere distinguir vendedores autorizados, agregar un permiso independiente y su validación en backend.
+Desde v1.3.0 un vendedor opera la caja solo si el administrador le activa el permiso "Opera la caja" (`users.can_cash`). Los vendedores nuevos se crean sin ese permiso. El servidor lo verifica en `openCash`, `moveCash` y `closeCash` (RF11).
 
 ## Reglas de aceptación transversales
 

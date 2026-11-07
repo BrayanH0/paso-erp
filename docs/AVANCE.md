@@ -9,6 +9,7 @@ Versión 1.3.0 en desarrollo (aún no se publica una etiqueta). Continuación a 
 - Migración probada con una base creada por v1.2.0: se conservaron las 32 ventas y la base quedó en la versión de esquema 4.
 - Capturas en `evidencias/`.
 - Revisión independiente con Claude Code el mismo día: confirmó las cifras y encontró 4 defectos (R1 a R4), ya corregidos con 5 pruebas nuevas; `npm test` queda en 38 de 38. Una segunda revisión encontró R8 a R10, ya atendidos; `npm test` queda en 40 de 40. Detalle en `registro/INCIDENCIAS.md`.
+- Auditoría de QA (`registro/QA_INFORME.md`, rama `qa/auditoria-1`): se volvieron a verificar los hallazgos antes de corregirlos y se cerraron QA-01 a QA-07, A5-b y DOC-1 a DOC-3 en la rama `fix/qa-1`, con `tests/qa-correcciones.test.mjs`. Detalle en `registro/INCIDENCIAS.md`.
 - No verificado todavía: revisión de una persona en el rol de QA, publicación en un hosting y prueba con el representante de la tienda.
 
 
