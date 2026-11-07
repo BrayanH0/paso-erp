@@ -29,6 +29,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - El detalle de una compra anulada también devuelve `cancelled` (R8).
 - Las cuentas de prueba se definen una sola vez, en `DEMO_ACCOUNTS` (R9).
 - Aviso en consola al arrancar en modo demo (R10).
+- Los scripts de ataque y de entrega toman las cuentas de `DEMO_ACCOUNTS` (R11).
 - Topes en caja y ajustes de inventario, motivo mínimo (A5, A6).
 - Validación de talla, documento, teléfono, SKU, color, nombre, precio y rango de reportes (M1 a M4, B1, B2).
 - Recibir una compra de un producto desactivado se rechaza (M4).

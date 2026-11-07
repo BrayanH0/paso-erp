@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
+import { DEMO_ACCOUNTS } from '../server/database.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const temp = mkdtempSync(join(tmpdir(), 'PASO ERP - PC de prueba '));
@@ -85,11 +86,8 @@ async function request(path, { body, cookie, method, status = 200 } = {}) {
   return { body: value, cookie: response.headers.get('set-cookie')?.split(';')[0] };
 }
 async function login(role) {
-  const credentials = {
-    admin: ['admin@paso.pe', 'Admin123!'],
-    seller: ['ventas@paso.pe', 'Ventas123!'],
-    warehouse: ['almacen@paso.pe', 'Almacen123!'],
-  }[role];
+  const account = DEMO_ACCOUNTS.find(a => a.role === role);
+  const credentials = [account.email, account.password];
   return (
     await request('/auth/login', { body: { email: credentials[0], password: credentials[1] } })
   ).cookie;

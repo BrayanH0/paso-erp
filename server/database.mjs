@@ -37,7 +37,6 @@ export function openDatabase(path, { seed = true } = {}) {
   return db;
 }
 
-// Modo demostración: cuentas de prueba y datos ficticios. Activo salvo NODE_ENV=production o PASO_DEMO=false.
 // Cuentas de prueba del modo demo. Única fuente: la usan la siembra y GET /api/config.
 export const DEMO_ACCOUNTS = Object.freeze([
   { role: 'admin', name: 'César Administrador', email: 'admin@paso.pe', password: 'Admin123!' },
@@ -45,6 +44,7 @@ export const DEMO_ACCOUNTS = Object.freeze([
   { role: 'warehouse', name: 'Diego Almacén', email: 'almacen@paso.pe', password: 'Almacen123!' },
 ]);
 
+// Modo demostración: cuentas de prueba y datos ficticios. Activo salvo NODE_ENV=production o PASO_DEMO=false.
 export function demoMode() {
   if (process.env.PASO_DEMO !== undefined) return process.env.PASO_DEMO === 'true';
   return process.env.NODE_ENV !== 'production';

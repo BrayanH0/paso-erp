@@ -9,3 +9,5 @@
 | CC-05 | 07/11/2026 | Equipo | Modo demo y admin por variables de entorno en producción | Hallazgo C1 | Para publicar hay que definir `ADMIN_EMAIL` y `ADMIN_PASSWORD` | Propuesto | Pendiente: Brayan Huamani |
 
 Los montos de CC-04 son una propuesta técnica. Conviene confirmarlos con el representante de la tienda antes de publicar; cambiarlos es editar las constantes al inicio de `server/domain.mjs`.
+
+| CC-06 | 07/11/2026 | Revisión con Claude Code | Tipo propio para anulaciones en caja e inventario, y guardar `cancelled` en `purchases.status` (hoy se calcula en el listado y el detalle) | R6 y tercera revisión | Migración que reconstruye `purchases`, `cash_movements` y `stock_movements` | Propuesto | Pendiente: equipo |

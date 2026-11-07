@@ -35,6 +35,7 @@ Origen de los hallazgos IDs C*, A*, M* y B*: `docs/PRUEBAS_DESTRUCTIVAS.md` (05/
 | R9 | 07/11/2026 | Baja | Las cuentas de prueba estaban escritas en dos lugares (siembra y `/api/config`). | Duplicación introducida en R4. | Constante única `DEMO_ACCOUNTS` en `server/database.mjs`. | R9 (control: cada cuenta de `/api/config` inicia sesión) | Cerrada | 07/11/2026 |
 | R10 | 07/11/2026 | Baja | Si no se define `NODE_ENV`, el modo demo queda activo sin que nadie lo note. | Comportamiento acordado para conservar las cuentas de prueba. | Aviso en consola al arrancar siempre que el modo demo esté activo. | Arranque verificado a mano | Aceptada con aviso | 07/11/2026 |
 | P2 | 07/11/2026 | Proceso | El mensaje del commit `e6b1f92` dice "5 pruebas que fallaban antes", pero fallaban 4; la quinta es de control. | Error de redacción. | No se reescribe un commit publicado; se corrige aquí y en el CHANGELOG. | — | Cerrada | 07/11/2026 |
+| R11 | 07/11/2026 | Baja | Las contraseñas demo seguían repetidas en `scripts/ataque.mjs` y `scripts/smoke-distribution.mjs`, y el comentario de `demoMode()` quedó fuera de lugar. | Pendientes de R9. | Ambos scripts importan `DEMO_ACCOUNTS`; comentario reubicado. Las contraseñas quedan solo en `server/database.mjs`. | `test:entrega` 6/6 y ataque 81/84 usando la constante | Cerrada | 07/11/2026 |
 
 Notas:
 

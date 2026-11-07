@@ -1,4 +1,6 @@
 // Pruebas destructivas contra PASO ERP (copia aislada, base temporal)
+import { DEMO_ACCOUNTS } from '../server/database.mjs';
+const A = Object.fromEntries(DEMO_ACCOUNTS.map(a => [a.role, a]));
 const BASE = process.env.BASE || 'http://127.0.0.1:3188';
 const results = [];
 const jar = {};
@@ -46,9 +48,9 @@ function check(area, caso, r, debeRechazar, nota = '') {
 const login = (who, email, password) => call(who, 'POST', '/api/auth/login', { email, password });
 
 // ---------------------------------------------------------------- AUTENTICACIÓN
-await login('admin', 'admin@paso.pe', 'Admin123!');
-await login('seller', 'ventas@paso.pe', 'Ventas123!');
-await login('wh', 'almacen@paso.pe', 'Almacen123!');
+await login('admin', A.admin.email, A.admin.password);
+await login('seller', A.seller.email, A.seller.password);
+await login('wh', A.warehouse.email, A.warehouse.password);
 
 check(
   'Auth',
@@ -59,7 +61,7 @@ check(
 check(
   'Auth',
   'Correo en mayúsculas ADMIN@PASO.PE (debe funcionar)',
-  await login('x2', 'ADMIN@PASO.PE', 'Admin123!'),
+  await login('x2', A.admin.email.toUpperCase(), A.admin.password),
   false,
 );
 check(
@@ -140,7 +142,7 @@ check('Auth', 'Leer schema.sql desde la web', await call('x', 'GET', '/server/sc
 
 // Bloqueo por intentos: ¿un atacante puede bloquear la cuenta del admin legítimo?
 for (let i = 0; i < 8; i++) await login('lock', 'ventas@paso.pe', 'mala' + i);
-const tras = await login('seller2', 'ventas@paso.pe', 'Ventas123!');
+const tras = await login('seller2', A.seller.email, A.seller.password);
 check(
   'Auth',
   'Tras 8 intentos fallidos, el dueño legítimo con la clave correcta queda bloqueado 15 min',
