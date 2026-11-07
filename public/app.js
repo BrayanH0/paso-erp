@@ -320,6 +320,8 @@ function lowStockPanel() {
   return `<section class="panel"><div class="panel-head"><h2>Un ojo en tu inventario</h2>${badge(`${state.data.dashboard.stock.low} alertas`, 'orange')}</div><div class="alert-list">${alerts.map(p => `<div class="stock-alert"><span class="alert-icon">${icon('box')}</span><div><strong>${e(p.brand)} ${e(p.model)}</strong><p>Talla ${e(p.size)} · ${e(p.color)}</p></div>${badge(`${p.stock} ${p.stock === 1 ? 'par' : 'pares'}`, 'orange')}</div>`).join('') || empty('Todo a buen nivel', 'Tu stock está por encima de los mínimos.', 'check')}</div><a class="alert-footer" href="#/inventory"><span>Anticípate a tu próxima reposición</span>${icon('arrow')}</a></section>`;
 }
 function stockBadge(p) {
+  // QA-01: el costo solo llega al administrador; marca las variantes que se venden bajo su costo.
+  if (p.cost !== undefined && p.price < p.cost) return badge('Precio bajo costo', 'red');
   return p.stock === 0
     ? badge('Agotado', 'red')
     : p.stock <= p.min_stock
@@ -1048,13 +1050,22 @@ document.addEventListener('submit', async event => {
         'POST',
         'Compra anulada.',
       );
-    else if (type === 'receive')
-      await saveAndRefresh(
+    else if (type === 'receive') {
+      const result = await saveAndRefresh(
         `/purchases/${id}/receive`,
         {},
         'POST',
         'Mercadería recibida. Inventario actualizado.',
       );
+      // QA-01: la recepción avisa si una variante quedó con el costo promedio sobre el precio.
+      if (result.warnings?.length)
+        openModal(
+          'Mercadería recibida con avisos',
+          'El inventario se actualizó, pero estas variantes quedaron vendiéndose bajo su costo.',
+          `<div class="modal-body"><ul class="warning-list">${result.warnings.map(w => `<li>${e(w)}</li>`).join('')}</ul></div>`,
+          button('Entendido', 'close-modal', 'check', 'primary'),
+        );
+    }
     else if (type === 'cash-open')
       await saveAndRefresh(
         '/cash/open',

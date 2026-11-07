@@ -80,7 +80,9 @@ export function saveProduct(db, user, body, id) {
   // M3: tope realista y sin vender a pérdida. El costo 0 se permite (muestras o regalos), ver CC-04.
   if (values[7] > MAX_PRICE) throw new AppError('Precio: el máximo permitido es S/ 20,000.00.');
   if (values[6] > MAX_PRICE) throw new AppError('Costo: el máximo permitido es S/ 20,000.00.');
-  if (values[7] < values[6])
+  // QA-01: un producto con precio bajo el costo (por el costo promedio de una compra) se puede desactivar.
+  const deactivating = id && body.active !== undefined && intValue(body.active, 'Estado', 0, 1) === 0;
+  if (values[7] < values[6] && !deactivating)
     throw new AppError('El precio de venta no puede ser menor que el costo.');
   const initial = id ? 0 : intValue(body.initial_stock ?? 0, 'Stock inicial', 0, 100000);
   return transaction(db, () => {
@@ -197,6 +199,9 @@ export function createPurchase(db, user, body) {
   requireRole(user, 'admin');
   const supplierId = intValue(body.supplier_id, 'Proveedor', 1);
   const items = parseItems(body, 'purchase');
+  // QA-01: el costo unitario de compra respeta el mismo tope que el costo del producto (CC-04).
+  if (items.some(i => i.unit_cost > MAX_PRICE))
+    throw new AppError('Costo unitario: el máximo permitido es S/ 20,000.00.');
   const note = textValue(body.note, 'Observación', { max: 250, optional: true });
   return transaction(db, () => {
     row(db, 'suppliers', supplierId);
@@ -234,6 +239,7 @@ export function receivePurchase(db, user, id) {
         throw new AppError(
           `El producto ${item.sku || item.product_id} está inactivo. Reactívalo o anula la compra.`,
         );
+    const warnings = [];
     for (const item of items) {
       // A1: costo promedio ponderado en lugar de reemplazar el costo anterior.
       const product = row(db, 'products', item.product_id);
@@ -241,6 +247,11 @@ export function receivePurchase(db, user, id) {
         (product.stock * product.cost + item.quantity * item.unit_cost) /
           (product.stock + item.quantity),
       );
+      // QA-01: la recepción no se bloquea, pero avisa si la variante quedaría vendiéndose a pérdida.
+      if (cost > product.price)
+        warnings.push(
+          `${product.sku}: el costo promedio (S/ ${(cost / 100).toFixed(2)}) supera el precio de venta (S/ ${(product.price / 100).toFixed(2)}). Revisa el precio en Productos.`,
+        );
       db.prepare('UPDATE products SET stock=stock+?,cost=? WHERE id=?').run(
         item.quantity,
         cost,
@@ -258,7 +269,7 @@ export function receivePurchase(db, user, id) {
       );
     }
     db.prepare("UPDATE purchases SET status='received',received_at=? WHERE id=?").run(now(), p.id);
-    return { id: p.id };
+    return { id: p.id, warnings };
   });
 }
 export function purchaseDetail(db, user, id) {
