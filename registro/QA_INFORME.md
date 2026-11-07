@@ -116,7 +116,7 @@ La capa API y la de interfaz se probaron por separado. Las filas "solo UI" son l
 | Productos | cost | Hasta 2 decimales | 0.001 | 400 "Costo: ingresa un importe válido con hasta dos decimales." | — | OK |
 | Productos | cost | Tipo número | "100" (texto) | 400 "Costo: ingresa un importe válido con hasta dos decimales." | — | OK |
 | Productos | cost | Máximo S/ 20,000 | 20000 (con precio 20000) | 201 | — | OK |
-| Productos | cost | Máximo S/ 20,000 | 20000.01 | 400 "Precio: el máximo permitido es S/ 20,000.00." | — | OK |
+| Productos | cost | Máximo S/ 20,000 | 20000.01 (nota A4) | 400 "Precio: el máximo permitido es S/ 20,000.00." | — | OK |
 | Productos | cost | Número finito | 1e400 (Infinity) | 400 "Costo: ingresa un importe válido con hasta dos decimales." | — | OK |
 | Productos | cost | Número finito | NaN (null en JSON) | 400 "Costo: ingresa un importe válido con hasta dos decimales." | — | OK |
 | Productos | price | Precio ≥ costo | precio = costo | 201 | — | OK |
@@ -364,6 +364,10 @@ La capa API y la de interfaz se probaron por separado. Las filas "solo UI" son l
 **Compatibilidad:**
 - Chromium 130, Firefox 131 y WebKit 18: venta completa con constancia y sin errores de JavaScript.
 - 390×844: ninguna vista con desplazamiento horizontal para los 3 roles, y el menú se abre.
+
+## Nota A4 sobre la matriz (07/11/2026)
+
+La fila "Productos · cost · 20000.01" envió también el **precio** en 20000.01, fuera de rango. Por eso el mensaje habla de "Precio": el servidor revisa el precio antes que el costo. Al repetirla con un precio válido (20000 o 150), el mensaje es "Costo: el máximo permitido es S/ 20,000.00.". No hay defecto en el código; la fila probó una combinación distinta de la que indica su nombre. Verificado antes de las correcciones de la rama `fix/qa-1`.
 
 ## Riesgos observados (no son defectos comprobados)
 
