@@ -11,6 +11,17 @@ Duración: 1 semana por sprint, por el tiempo que queda hasta la sustentación (
 | Repositorio Git con la base intacta | — | 0.5 | | Hecho | `v1.2.0-base` |
 | Limpieza de guías (referencias externas y rutas de otra PC) | — | 0.5 | | Hecho | |
 | Registros de seguimiento | — | 0.5 | | Hecho | |
+| Formato del código y pipeline de CI | B4 | 1 | | Hecho (B4 parcial) | `cc0094f` |
+| Anulación de ventas y compras | C3 | 3 | | Hecho | |
+| Copia histórica en líneas de venta y compra | C2 | 2 | | Hecho | |
+| Modo demo y admin por entorno | C1 | 1 | | Hecho | |
+| Costo promedio y variantes únicas | A1, A2 | 1.5 | | Hecho | |
+| Contraste WCAG AA | A3 | 1.5 | | Hecho | |
+| IP real detrás de proxy | A4 | 1 | | Parcial | |
+| Controles de caja e inventario | A5, A6 | 2 | | Hecho | |
+| Validaciones de formato | M1–M5, B1–B3 | 2 | | Hecho | |
+| Pruebas de regresión de hallazgos | Todos | 2 | | Hecho | |
+| Revisión humana en Claude Code y QA manual | Todos | 2 | | Pendiente | |
 
 Nota sobre horas reales: el trabajo de esta sesión lo ejecutó un agente de IA bajo supervisión. La columna "Real" se completa con las horas que el equipo dedica a revisar y aprobar cada tarea; no se registra el tiempo de cómputo del agente como horas de persona.
 

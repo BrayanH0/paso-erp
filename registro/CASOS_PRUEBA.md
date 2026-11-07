@@ -4,3 +4,23 @@ Los casos automáticos están en `tests/erp.test.mjs` (se ejecutan con `npm test
 
 | ID | Requisito / hallazgo | Caso | Entrada | Resultado esperado | Resultado obtenido | Tipo | Ejecutado por | Fecha |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CP-01 | C1 | Login en modo producción | `NODE_ENV=production` sin `PASO_DEMO` | No se crean cuentas demo; el login no las muestra | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-02 | C2 | Editar producto vendido y abrir la constancia | Cambiar modelo y talla | La constancia conserva los datos originales | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-03 | C3 | Anular venta de la caja abierta | Motivo "Error de registro" | Stock y efectivo vuelven; la venta queda marcada | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-04 | C3 | Anular compra pendiente y luego recibirla | Motivo "Pedido duplicado" | Se anula; recibirla responde 409 | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-05 | A1 | Recibir 1 par a S/ 10 con 10 pares a S/ 100 | Compra de 1 unidad | Costo S/ 91.82 | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-06 | A2 | Crear la misma variante con otro SKU | Nike, mismo modelo, talla y color | 409 | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-07 | A3 | Auditoría de contraste | axe-core 4.10.2, WCAG 2.1 AA, 12 pantallas | 0 elementos con problemas | 0 en las 12 | Manual asistido | Claude (agente) | 07/11/2026 |
+| CP-08 | A4 | 8 fallos desde una IP y entrada desde otra | `TRUST_PROXY=true`, `X-Forwarded-For` | Primera IP 429; segunda 200 | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-09 | A5 | Vendedor registra S/ 9,999,999; cierre con diferencia sin nota | Montos y nota vacía | 400 en ambos | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-10 | A6 | Almacén ajusta 100,000 pares con motivo "x" | Ajuste | 400 | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-11 | M1–M5, B1–B3 | Validaciones de formato | Talla "abc", DNI "123", clave "12345678", rango de 100 años, `application/json-falso` | 400 en todos | Correcto | Automático | Claude (agente) | 07/11/2026 |
+| CP-12 | RF01–RF12 | Suite original | `npm test` (20 casos) | Todo pasa | 20/20 | Automático | Claude (agente) | 07/11/2026 |
+| CP-13 | Entrega | Prueba de distribución | `npm run test:entrega` | 6 comprobaciones OK | 6/6 | Automático | Claude (agente) | 07/11/2026 |
+| CP-14 | Migración | Abrir una base creada con v1.2.0 | Base con 32 ventas | Conserva datos, `user_version` 4, reapertura sin cambios | Correcto | Manual asistido | Claude (agente) | 07/11/2026 |
+| CP-15 | Interfaz | Flujos nuevos en navegador (Chromium) | Anular venta y compra, talla inválida, permiso de caja, cierre con nota, vendedor sin botón anular | Mensajes claros y sin errores de JavaScript | Correcto, capturas en `evidencias/` | Manual asistido | Claude (agente) | 07/11/2026 |
+| CP-16 | Seguridad | Pruebas destructivas `scripts/ataque.mjs` | 84 casos de API | Se comporta como debe | 81/84; los 3 restantes revisados: CC-04 (costo 0), A4 parcial y falso positivo de CSV | Automático | Claude (agente) | 07/11/2026 |
+
+Los casos los ejecutó el agente de IA. Falta la validación de una persona en el rol de QA: repetir CP-03, CP-04, CP-09 y CP-15 a mano y firmar en la columna "Ejecutado por".
+
+Sobre CP-16: el caso "Nombre que empieza con =" se marca como aceptado porque la API guarda el texto tal cual, pero el exportador CSV (`csvCell` en `public/app.js`) le antepone un apóstrofo, así que Excel no lo ejecuta como fórmula.

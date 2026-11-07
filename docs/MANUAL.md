@@ -26,6 +26,9 @@ Como administrador, abrir **Productos → Nuevo producto**. Registrar SKU, marca
 4. Guardar. La compra queda **Por recibir** y el stock no cambia.
 5. Administrador o almacén pulsa **Recibir**. Revisar cantidades y confirmar la recepción completa.
 6. Consultar el nuevo stock y los movimientos. La misma compra no puede recibirse dos veces.
+7. Si una compra pendiente se registró por error, el administrador pulsa **Anular**, escribe el motivo y confirma. La compra queda marcada como anulada y ya no puede recibirse.
+
+Al recibir, el costo del producto pasa a ser el promedio entre el stock que había y lo que llega.
 
 La compra no representa un pago de efectivo. Los pagos a proveedores/cuentas por pagar no forman parte de esta versión. Si se quiere demostrar un egreso físico, registrarlo expresamente en Caja con su motivo.
 
@@ -42,13 +45,17 @@ El sistema valida las existencias en el servidor, descuenta el inventario y regi
 
 Para consultar una venta anterior, abrir **Ventas** y pulsar la flecha de su fila. Las constancias no son comprobantes tributarios.
 
+**Anular una venta:** el administrador abre la constancia y pulsa **Anular venta**, escribe el motivo (5 letras o números como mínimo) y confirma. Los pares vuelven al inventario y, si fue en efectivo, el importe sale de la caja. Solo se anulan ventas de la caja abierta. La venta queda en la lista con la etiqueta "Anulada" y no cuenta en los reportes.
+
 ## 6. Caja
 
 **Abrir caja:** ingresar el fondo inicial. Solo puede existir una caja abierta para la tienda.
 
 **Registrar movimiento:** elegir ingreso o egreso, importe y motivo. No registrar otra vez el efectivo de una venta: se registra automáticamente.
 
-**Cerrar caja:** contar el efectivo real e ingresar ese importe. El sistema guarda esperado, contado y diferencia; el historial conserva el resultado. Diferencia positiva significa sobrante y negativa significa faltante.
+**Cerrar caja:** contar el efectivo real e ingresar ese importe. El sistema guarda esperado, contado y diferencia; el historial conserva el resultado. Diferencia positiva significa sobrante y negativa significa faltante. Si hay diferencia, el sistema pide una explicación antes de cerrar.
+
+Solo el administrador o el vendedor que abrió la caja pueden cerrarla. Un vendedor necesita el permiso **Opera la caja**, que el administrador activa en **Usuarios**; los vendedores nuevos lo tienen desactivado. Un vendedor puede registrar movimientos de hasta S/ 2,000.
 
 ## 7. Reportes
 

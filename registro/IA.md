@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 29–30/10/2026 | Codex (OpenAI) | César | Desarrollo de la versión 1.0 a 1.2.0: código, pruebas y guías, a partir de `TareaSemana4.docx`. | Revisión de pantallas y recorrido en navegador según `docs/AVANCE.md`. | Se aceptó como base del proyecto (decisión del equipo, 06/11/2026). |
 | 05/11/2026 | Claude (Anthropic) | Brayan Huamani | Revisión de las entregas de las semanas 3 a 11 y del ZIP; pruebas destructivas (80 casos de API, accesibilidad, navegador). | Brayan revisó el informe `docs/PRUEBAS_DESTRUCTIVAS.md` y priorizó los hallazgos. | Corregir hallazgos críticos y altos antes de publicar. |
-| 07/11/2026 | Claude (Anthropic) | Brayan Huamani | Creación del repositorio, limpieza de guías, correcciones de los hallazgos con sus pruebas y registros de seguimiento. | Pendiente: revisión de Brayan en Claude Code y de un integrante en el rol de QA (ver `CASOS_PRUEBA.md`). | En curso. |
+| 07/11/2026 | Claude (Anthropic) | Brayan Huamani | Creación del repositorio, limpieza de guías, correcciones de los hallazgos con sus pruebas y registros de seguimiento. | Pendiente: revisión de Brayan en Claude Code y de un integrante en el rol de QA (ver `CASOS_PRUEBA.md`). | Cambios entregados en commits separados; quedan como propuesta hasta esa revisión. |
 
 Reglas vigentes:
 

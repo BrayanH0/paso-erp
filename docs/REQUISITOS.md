@@ -14,7 +14,7 @@ Fuente: sección 1.4 de `TareaSemana4.docx`. Implementación inicial para demost
 | RF08 | Ventas, importe y medio de pago | Se selecciona variante/cantidad/cliente y efectivo, tarjeta o transferencia; total se calcula en servidor. | Ventas, `createSale` |
 | RF09 | Validación y descuento de stock | Sin stock suficiente falla la venta completa; confirmaciones repetidas con igual ID no duplican operación. | Transacción de `createSale` |
 | RF10 | Constancia interna | Venta confirmada genera detalle consultable e imprimible, claramente sin valor tributario. | `saleDetail`, modal de constancia |
-| RF11 | Apertura, ingresos/egresos y cierre | Fondo + ventas en efectivo + otros ingresos − egresos = esperado; se guarda contado y diferencia. | Caja, `openCash`, `moveCash`, `closeCash` |
+| RF11 | Apertura, ingresos/egresos y cierre | Fondo + ventas en efectivo + otros ingresos − egresos = esperado; se guarda contado y diferencia. Solo opera la caja el administrador o un vendedor con permiso de caja (desde v1.3.0). | Caja, `openCash`, `moveCash`, `closeCash`, `users.can_cash` |
 | RF12 | Reportes | Fechas inclusivas de Lima filtran ventas, productos más vendidos y caja; existencias/mínimos muestran stock actual; CSV exporta vistas. | Reportes, `queries.mjs` |
 
 ## Matriz de acceso

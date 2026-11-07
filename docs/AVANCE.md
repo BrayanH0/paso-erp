@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Correcciones de hallazgos: 7 de noviembre de 2026 (Lima)
+
+Versión 1.3.0 en desarrollo (aún no se publica una etiqueta). Continuación a cargo de Brayan Huamani con apoyo de Claude.
+
+- Se corrigieron los hallazgos de `docs/PRUEBAS_DESTRUCTIVAS.md`: C1 a C3, A1 a A3, A5, A6, M1 a M5 y B1 a B3. Quedan parciales A4 y B4. El detalle está en `registro/INCIDENCIAS.md`.
+- Verificado el 07/11/2026: `npm test` con 33 pruebas aprobadas y 0 fallos (20 originales y 13 nuevas), `npm run test:entrega` con 6 comprobaciones correctas, pruebas destructivas con 81 de 84 casos como se espera (los otros 3 están explicados en `registro/CASOS_PRUEBA.md`), axe-core sin problemas de contraste en 12 pantallas y recorrido de los flujos nuevos en Chromium sin errores de JavaScript.
+- Migración probada con una base creada por v1.2.0: se conservaron las 32 ventas y la base quedó en la versión de esquema 4.
+- Capturas en `evidencias/`.
+- No verificado todavía: revisión de una persona en el rol de QA, publicación en un hosting y prueba con el representante de la tienda.
+
+
 ## Código fuente y consola — 30 de octubre de 2026 (Lima)
 
 Versión **1.2.0**. El usuario pidió una entrega editable para colaborar y ejecutar por comandos de consola.

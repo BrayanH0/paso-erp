@@ -54,6 +54,11 @@ docs/             Guías de continuidad y presentación
 | `stock_movements` | Variación de stock y motivo; referencia a compra o venta cuando corresponda. |
 | `cash_sessions` | Fondo, apertura, cierre, esperado, contado y diferencia. Índice asegura una sola abierta. |
 | `cash_movements` | Ventas en efectivo, otros ingresos y egresos de la caja. |
+| `sale_voids` / `purchase_cancellations` | Anulación con usuario, motivo y fecha. La venta o compra no se borra. |
+
+Desde v1.3.0 `sale_items` y `purchase_items` guardan una copia de SKU, marca, modelo, talla y color para que editar el catálogo no cambie el historial. `users.can_cash` indica si un vendedor opera la caja y `cash_sessions.close_note` guarda la explicación de una diferencia. Hay un índice único por marca, modelo, talla y color.
+
+Los cambios de esquema se hacen con migraciones en `server/database.mjs` (`PRAGMA user_version`). Cada migración corre una sola vez al abrir la base.
 
 Importes enteros evitan errores de coma flotante en sumas. La API recibe importes en soles al crear productos, compras y movimientos; valida y convierte a céntimos. Las respuestas monetarias son en céntimos, formateados en frontend. Los IDs son enteros.
 
@@ -102,10 +107,13 @@ Timestamps guardados en ISO UTC. Consultas de negocio y pantallas usan America/L
 | GET / POST | `/api/purchases/:id` / `/api/purchases/:id/receive` | Detalle/recepción. |
 | POST / GET | `/api/sales` / `/api/sales/:id` | Venta/detalle. |
 | POST | `/api/cash/open`, `/api/cash/movements`, `/api/cash/close` | Operaciones de caja. |
+| POST | `/api/sales/:id/void` | Anular venta (admin, motivo, caja abierta). |
+| POST | `/api/purchases/:id/cancel` | Anular compra pendiente (admin, motivo). |
+| GET | `/api/config` | Indica si el sistema está en modo demo. |
 
 ## Configuración y publicación
 
-`HOST`, `PORT`, `DB_PATH`, `COOKIE_SECURE` son variables de proceso. `.env.example` es orientativo; `npm start` no carga `.env` automáticamente. Si se usa archivo: `node --env-file=.env server/server.mjs`.
+`HOST`, `PORT`, `DB_PATH`, `COOKIE_SECURE`, `PASO_DEMO`, `NODE_ENV`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` y `TRUST_PROXY` son variables de proceso. `.env.example` es orientativo; `npm start` no carga `.env` automáticamente. Si se usa archivo: `node --env-file=.env server/server.mjs`.
 
 Entrega local en esta PC. No se creó un Site alojado ni se publicaron bases o credenciales. Una publicación futura requerirá un host compatible con Node y disco persistente, HTTPS y sustituir las cuentas de demostración. Cloudflare Workers no ejecuta este servidor Node/SQLite local directamente; requeriría adaptación.
 

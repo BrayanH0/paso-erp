@@ -36,6 +36,19 @@ El diagnóstico comprueba runtime, módulo SQLite, archivos, escritura y puerto.
 19. Persistencia y ausencia de nueva siembra al reabrir la base.
 20. Presentación neutral de conceptos del historial inicial de versiones anteriores, sin alterar sus registros ni motivos personalizados.
 
+### Regresión de hallazgos (`tests/hallazgos.test.mjs`, desde 07/11/2026)
+
+Una prueba por hallazgo de `docs/PRUEBAS_DESTRUCTIVAS.md`: C1, C2, C3 (venta y compra), A1, A2, A4, A5, A6, M1/M3/M4/B1, M2, M5 y B2/B3. Las 13 fallan en `v1.2.0-base` y pasan en la versión actual.
+
+Cuatro pruebas de `erp.test.mjs` se ajustaron porque el comportamiento cambió a propósito, sin quitar comprobaciones:
+
+- Reportes: el rango usa fechas relativas a hoy y se agregó que un rango de 100 años se rechace (B2).
+- Recepción de compra: se espera el costo promedio en lugar del último costo (A1).
+- Contraseña con espacios: ahora incluye letras y números (M5).
+- Cierre con diferencia: envía la nota que ahora es obligatoria (A5).
+
+Las pruebas destructivas se repiten con `scripts/ataque.mjs` (ver `docs/PRUEBAS_DESTRUCTIVAS.md`). Resultados y fechas en `registro/CASOS_PRUEBA.md`.
+
 Los resultados de la última ejecución y la revisión visual se conservan en `AVANCE.md`.
 
 ## Lista manual de aceptación

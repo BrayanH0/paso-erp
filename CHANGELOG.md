@@ -4,13 +4,34 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ## [Sin publicar]
 
+### Seguridad
+- Modo demo: fuera de él no se crean cuentas de prueba y el login no las muestra. En producción el administrador se crea con `ADMIN_EMAIL` y `ADMIN_PASSWORD` (C1).
+- `TRUST_PROXY` para contar los intentos de login por la IP real detrás de un proxy (A4, parcial).
+- Contraseñas con al menos una letra y un número (M5). `Content-Type` exacto (B3).
+
+### Agregado
+- Anulación de ventas (solo admin, dentro de la caja abierta, devuelve stock y efectivo) y de compras pendientes, con motivo obligatorio (C3).
+- Permiso "Opera la caja" por usuario, según RF11 (A5).
+- Nota obligatoria al cerrar la caja con diferencia (A5).
+- Migraciones con `PRAGMA user_version` (4 migraciones). Una base de v1.2.0 se actualiza al abrirla.
+- `GET /api/config`, `POST /api/sales/:id/void`, `POST /api/purchases/:id/cancel`.
+- `tests/hallazgos.test.mjs`: 13 pruebas de regresión, una por hallazgo.
+
+### Corregido
+- Las constancias y reportes ya no cambian al editar un producto vendido (C2).
+- Costo promedio ponderado al recibir compras (A1).
+- Variantes duplicadas rechazadas (A2).
+- Contraste WCAG AA en todas las pantallas (A3).
+- Topes en caja y ajustes de inventario, motivo mínimo (A5, A6).
+- Validación de talla, documento, teléfono, SKU, color, nombre, precio y rango de reportes (M1 a M4, B1, B2).
+- Recibir una compra de un producto desactivado se rechaza (M4).
 ### Cambiado
 - Código de `public/`, `server/`, `tests/` y `scripts/` formateado con Prettier 3.3.3. `styles.css` pasa de 8 a 2,406 líneas legibles. En `app.js` quedan 10 líneas largas porque son plantillas HTML dentro de texto (hallazgo B4, parcial).
 - Guías sin referencias a un sistema externo ni a rutas de la PC original (CC-02).
 - `docs/CONTEXTO.md` documenta el origen del proyecto y la continuación independiente.
 - `AGENTS.md` incorpora el método de trabajo con commits, pruebas y registros.
 
-### Agregado
+### Agregado (organización)
 - Pipeline de GitHub Actions: sintaxis, pruebas y prueba de entrega en cada push y pull request.
 - Plantilla de pull request con la Definition of Done.
 - Configuración de Prettier (`.prettierrc.json`).

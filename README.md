@@ -40,6 +40,8 @@ Si PowerShell bloquea `npm.ps1`, puedes iniciar directamente con `node server/se
 
 Los botones de demostración del login completan los campos. Luego se debe pulsar **Entrar a mi tienda**. Son cuentas ficticias para la presentación local.
 
+Estas cuentas solo existen en modo demo. Para publicar el sistema se usa `NODE_ENV=production` (o `PASO_DEMO=false`) con `ADMIN_EMAIL` y `ADMIN_PASSWORD`; así se crea únicamente ese administrador y el login no muestra cuentas. Las variables están explicadas en `.env.example`.
+
 ## Qué puedes demostrar
 
 - Autenticación real con contraseñas derivadas mediante scrypt y sesión en cookie HttpOnly.
