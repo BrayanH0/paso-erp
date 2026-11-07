@@ -2,8 +2,82 @@
 // Cada prueba falla en 01511c9 y pasa con la corrección.
 import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { openDatabase } from '../server/database.mjs';
 import { createApp } from '../server/app.mjs';
+import * as domain from '../server/domain.mjs';
+import * as v from '../server/validation.mjs';
+
+// Lee el objeto FORM_RULES de public/app.js (el frontend no puede importar módulos del servidor).
+const appSource = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+function formRules() {
+  const start = appSource.indexOf('const FORM_RULES = ');
+  const end = appSource.indexOf('// fin FORM_RULES');
+  assert.ok(start >= 0 && end > start, 'public/app.js debe definir FORM_RULES');
+  const text = appSource.slice(start + 'const FORM_RULES = '.length, end).trim().replace(/;$/, '');
+  return new Function(`return ${text}`)();
+}
+// El navegador compila pattern con la bandera v y lo ancla a todo el valor.
+const html = pattern => new RegExp(`^(?:${pattern})$`, 'v');
+const accepts = fn => value => {
+  try {
+    fn(value);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+describe('QA-02 a QA-05: los formularios aplican las mismas reglas que el servidor', () => {
+  it('QA-02 y QA-03: maxlength y max del HTML coinciden con los límites del servidor', () => {
+    const r = formRules();
+    assert.equal(r.price * 100, domain.LIMITS.price, 'precio y costo');
+    assert.equal(r.opening * 100, domain.LIMITS.opening, 'fondo de caja');
+    assert.equal(r.model, domain.LIMITS.model, 'modelo');
+    assert.equal(r.contact, domain.LIMITS.contact, 'contacto');
+    assert.equal(r.sizeLength, 4, 'talla: "40.5" es lo más largo que acepta el servidor');
+    assert.ok(accepts(v.sizeValue)('40.5') && !accepts(v.sizeValue)('40.55'));
+    for (const usage of [
+      "field('Modelo', 'model', p.model, 'text', { maxLength: FORM_RULES.model",
+      "field('Talla', 'size', p.size, 'text', {\n          maxLength: FORM_RULES.sizeLength",
+      "field('Persona de contacto', 'contact', c.contact, 'text', {\n              optional: true,\n              maxLength: FORM_RULES.contact",
+      "field('Costo unitario (S/)', 'cost', p.cost / 100, 'number', {\n          step: '.01',\n          max: FORM_RULES.price",
+      "max: FORM_RULES.price,\n          step: '.01'",
+      'max: FORM_RULES.opening',
+      'max="${FORM_RULES.price}"',
+    ])
+      assert.ok(appSource.includes(usage), `public/app.js debe usar: ${usage.split('\n')[0]}`);
+  });
+
+  it('QA-04: cada pattern tiene title en español y acepta lo mismo que el servidor', () => {
+    const r = formRules();
+    const cases = {
+      size: [v.sizeValue, ['15', '50', '40.5', '14.5', '50.5', '40.55', 'abc', '4', '-5', '1e1']],
+      sku: [v.skuValue, ['NK-AF1.40_B', 'nk1', 'NK AF1', '-NK', 'NK/1', 'Ñ1', '<b>']],
+      color: [v.colorValue, ['Blanco/Negro', 'Azul marino', 'Rojo-Vino', 'Rojo1', '🔥', '/Rojo', 'Ñandú']],
+      customerDocument: [x => v.documentValue(x, 'customers'), ['12345678', '123456789', '20123456789', 'CE1234567', 'ce1234567', '1234567', 'ABCDEFGH', '30123456789', '1234567890123']],
+      supplierDocument: [x => v.documentValue(x, 'suppliers'), ['20123456789', '10123456789', '30123456789', '12345678', '2012345678']],
+      phone: [v.phoneValue, ['1234567', '+51 999 111 222', '(01) 234-5678', '123456', '1234567890123456', '99a111222', '+']],
+      email: [v.emailValue, ['a@b.pe', 'nombre.apellido@correo.com', 'a@b', 'a b@c.pe', '@c.pe']],
+    };
+    for (const [key, [validator, samples]] of Object.entries(cases)) {
+      const rule = r[key];
+      assert.ok(rule?.pattern, `${key}: falta pattern`);
+      assert.match(rule.title, /[a-záéíóúñ]{4,}/i, `${key}: falta title en español`);
+      const re = html(rule.pattern);
+      for (const sample of samples)
+        assert.equal(re.test(sample), accepts(validator)(sample), `${key} "${sample}": navegador y servidor no coinciden`);
+    }
+    for (const usage of ['rule(FORM_RULES.size)', 'rule(FORM_RULES.sku)', 'rule(FORM_RULES.color)', 'rule(FORM_RULES.phone)', 'rule(FORM_RULES.email)'])
+      assert.ok(appSource.includes(usage), `public/app.js debe usar ${usage}`);
+    assert.ok(appSource.includes("supplier ? FORM_RULES.supplierDocument : FORM_RULES.customerDocument"));
+  });
+
+  it('QA-05: una talla con formato inválido recibe el mensaje de talla, no el de longitud', () => {
+    for (const size of ['40.555', '123456', 'abcdefghijk'])
+      assert.throws(() => v.sizeValue(size), /entre 15 y 50/, size);
+  });
+});
 
 describe('Correcciones de QA', () => {
   let db, server, base;

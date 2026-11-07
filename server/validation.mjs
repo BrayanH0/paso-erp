@@ -86,7 +86,8 @@ export function skuValue(value) {
   return sku;
 }
 export function sizeValue(value) {
-  const size = textValue(value, 'Talla', { max: 4 });
+  // QA-05: se valida el formato antes que la longitud, para que el mensaje hable de tallas.
+  const size = typeof value === 'string' ? value.trim() : '';
   const n = Number(size);
   if (!/^\d{2}(\.5)?$/.test(size) || n < 15 || n > 50)
     throw new AppError(

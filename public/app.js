@@ -37,6 +37,40 @@ const initials = name =>
     .map(w => w[0])
     .join('')
     .toUpperCase();
+// Reglas de los formularios (QA-02 a QA-04). Repiten las del servidor: LIMITS en server/domain.mjs y los
+// validadores de server/validation.mjs. tests/qa-correcciones.test.mjs comprueba que coincidan.
+// Los pattern se escriben para la bandera v que usa el navegador.
+const FORM_RULES = {
+  price: 20000,
+  opening: 10000,
+  model: 100,
+  contact: 100,
+  sizeLength: 4,
+  size: {
+    pattern: '(1[5-9]|[2-4][0-9])(\\.5)?|50',
+    title: 'Talla de 15 a 50; las medias tallas terminan en .5 (ej. 40.5).',
+  },
+  sku: {
+    pattern: '[A-Za-z0-9][A-Za-z0-9._\\-]*',
+    title: 'Solo letras, números, guion, punto o guion bajo, sin espacios.',
+  },
+  color: { pattern: '\\p{L}[\\p{L} \\/\\-]*', title: 'Solo letras, espacios, "/" o "-" (ej. Blanco/Negro).' },
+  customerDocument: {
+    pattern: '\\d{8,9}|(10|15|17|20)\\d{9}|(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{9,12}',
+    title: 'DNI de 8 dígitos, RUC de 11 dígitos o carné de extranjería de 9 a 12 caracteres.',
+  },
+  supplierDocument: {
+    pattern: '(10|15|17|20)\\d{9}',
+    title: 'RUC de 11 dígitos que empieza con 10, 15, 17 o 20.',
+  },
+  phone: {
+    pattern: '\\+?(?:[\\s\\(\\)\\-]*\\d){7,15}[\\s\\(\\)\\-]*',
+    title: 'De 7 a 15 dígitos; se permiten +, espacios, paréntesis y guiones.',
+  },
+  email: { pattern: '[^\\s@]+@[^\\s@]+\\.[^\\s@]+', title: 'Correo electrónico con usuario, @ y dominio (ej. nombre@correo.pe).' },
+};
+// fin FORM_RULES
+const rule = r => `pattern="${r.pattern}" title="${e(r.title)}"`;
 const paymentNames = { cash: 'Efectivo', card: 'Tarjeta', transfer: 'Transferencia' };
 const roleNames = { admin: 'Administrador', seller: 'Vendedor', warehouse: 'Almacén' };
 const movementNames = {
@@ -538,20 +572,27 @@ function productEditor(id) {
     editorForm(
       'product',
       id,
-      field('SKU', 'sku', p.sku, 'text', { maxLength: 40 }) +
+      field('SKU', 'sku', p.sku, 'text', { maxLength: 40, extra: rule(FORM_RULES.sku) }) +
         field('Marca', 'brand', p.brand, 'text', { maxLength: 60 }) +
-        field('Modelo', 'model', p.model) +
+        field('Modelo', 'model', p.model, 'text', { maxLength: FORM_RULES.model }) +
         selectField(
           'Categoría',
           'category',
           p.category,
           ['Urbanas', 'Running', 'Lifestyle', 'Basketball', 'Training'].map(v => [v, v]),
         ) +
-        field('Talla', 'size', p.size, 'text', { maxLength: 8 }) +
-        field('Color', 'color', p.color, 'text', { maxLength: 40 }) +
-        field('Costo unitario (S/)', 'cost', p.cost / 100, 'number', { step: '.01' }) +
+        field('Talla', 'size', p.size, 'text', {
+          maxLength: FORM_RULES.sizeLength,
+          extra: rule(FORM_RULES.size),
+        }) +
+        field('Color', 'color', p.color, 'text', { maxLength: 40, extra: rule(FORM_RULES.color) }) +
+        field('Costo unitario (S/)', 'cost', p.cost / 100, 'number', {
+          step: '.01',
+          max: FORM_RULES.price,
+        }) +
         field('Precio de venta (S/)', 'price', p.price / 100, 'number', {
           min: 0.01,
+          max: FORM_RULES.price,
           step: '.01',
         }) +
         field('Stock mínimo', 'min_stock', p.min_stock, 'number', { max: 10000 }) +
@@ -577,11 +618,26 @@ function contactEditor(kind, id) {
       field(supplier ? 'Razón social / nombre' : 'Nombre completo', 'name', c.name, 'text', {
         wide: true,
       }) +
-        field('Documento', 'document', c.document, 'text', { optional: true, maxLength: 20 }) +
-        field('Teléfono', 'phone', c.phone, 'text', { optional: true, maxLength: 30 }) +
-        field('Correo', 'email', c.email, 'email', { optional: true, wide: !supplier }) +
+        field('Documento', 'document', c.document, 'text', {
+          optional: true,
+          maxLength: 20,
+          extra: rule(supplier ? FORM_RULES.supplierDocument : FORM_RULES.customerDocument),
+        }) +
+        field('Teléfono', 'phone', c.phone, 'text', {
+          optional: true,
+          maxLength: 30,
+          extra: rule(FORM_RULES.phone),
+        }) +
+        field('Correo', 'email', c.email, 'email', {
+          optional: true,
+          wide: !supplier,
+          extra: rule(FORM_RULES.email),
+        }) +
         (supplier
-          ? field('Persona de contacto', 'contact', c.contact, 'text', { optional: true })
+          ? field('Persona de contacto', 'contact', c.contact, 'text', {
+              optional: true,
+              maxLength: FORM_RULES.contact,
+            })
           : ''),
     ),
     cancelButton() + saveButton(),
@@ -596,7 +652,10 @@ function userEditor(id) {
       'user',
       id,
       field('Nombre completo', 'name', u.name, 'text', { wide: true, maxLength: 100 }) +
-        field('Correo de acceso', 'email', u.email, 'email', { wide: true }) +
+        field('Correo de acceso', 'email', u.email, 'email', {
+          wide: true,
+          extra: rule(FORM_RULES.email),
+        }) +
         field(id ? 'Nueva contraseña' : 'Contraseña', 'password', '', 'password', {
           optional: !!id,
           wide: true,
@@ -661,6 +720,7 @@ function cashEditor(kind) {
     fields = field('Fondo inicial (S/)', 'opening_amount', 0, 'number', {
       wide: true,
       step: '.01',
+      max: FORM_RULES.opening,
     });
     submit = 'Confirmar apertura';
   }
@@ -712,7 +772,7 @@ function cashEditor(kind) {
 }
 function purchaseLine() {
   const products = state.data.products.filter(p => p.active);
-  return `<div class="purchase-line"><select name="product_id" data-purchase-product required aria-label="Producto"><option value="">Selecciona una variante</option>${products.map(p => `<option value="${p.id}">${e(p.brand)} ${e(p.model)} · ${e(p.size)} / ${e(p.color)}</option>`).join('')}</select><input name="quantity" type="number" min="1" max="10000" step="1" value="1" required aria-label="Cantidad"><input name="unit_cost" type="number" min="0.01" max="10000000" step=".01" value="0" required aria-label="Costo unitario en soles"><button class="icon-btn" type="button" data-action="remove-purchase-line" aria-label="Eliminar línea">${icon('close')}</button></div>`;
+  return `<div class="purchase-line"><select name="product_id" data-purchase-product required aria-label="Producto"><option value="">Selecciona una variante</option>${products.map(p => `<option value="${p.id}">${e(p.brand)} ${e(p.model)} · ${e(p.size)} / ${e(p.color)}</option>`).join('')}</select><input name="quantity" type="number" min="1" max="10000" step="1" value="1" required aria-label="Cantidad"><input name="unit_cost" type="number" min="0.01" max="${FORM_RULES.price}" step=".01" value="0" required aria-label="Costo unitario en soles"><button class="icon-btn" type="button" data-action="remove-purchase-line" aria-label="Eliminar línea">${icon('close')}</button></div>`;
 }
 function purchaseEditor() {
   if (!state.data.suppliers.length)

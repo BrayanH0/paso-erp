@@ -19,6 +19,9 @@ import {
 import { hashPassword, roles } from './auth.mjs';
 
 const MAX_PRICE = 2000000; // céntimos: S/ 20,000.00
+const MAX_OPENING = 1000000; // céntimos: S/ 10,000.00
+// Límites que el frontend repite en FORM_RULES (public/app.js); tests/qa-correcciones.test.mjs los compara.
+export const LIMITS = Object.freeze({ price: MAX_PRICE, opening: MAX_OPENING, model: 100, contact: 100 });
 const ADJUST_LIMIT = { admin: 100000, warehouse: 200 };
 const CASH_MOVE_LIMIT = { admin: 1000000000, seller: 200000 }; // céntimos: sin tope práctico / S/ 2,000.00
 
@@ -65,7 +68,7 @@ export function saveProduct(db, user, body, id) {
   const values = [
     skuValue(body.sku),
     textValue(body.brand, 'Marca', { max: 60 }),
-    textValue(body.model, 'Modelo', { max: 100 }),
+    textValue(body.model, 'Modelo', { max: LIMITS.model }),
     enumValue(
       body.category,
       ['Urbanas', 'Running', 'Lifestyle', 'Basketball', 'Training'],
@@ -149,7 +152,7 @@ export function saveContact(db, user, kind, body, id) {
     emailValue(body.email, true),
   ];
   if (kind === 'suppliers')
-    values.push(textValue(body.contact, 'Contacto', { max: 100, optional: true }));
+    values.push(textValue(body.contact, 'Contacto', { max: LIMITS.contact, optional: true }));
   if (values[1]) {
     const same = db
       .prepare(`SELECT name FROM ${kind} WHERE document=? AND id<>?`)
@@ -461,7 +464,7 @@ function requireCash(user) {
 export function openCash(db, user, body) {
   requireCash(user);
   const amount = moneyValue(body.opening_amount, 'Fondo inicial', true);
-  if (amount > 1000000) throw new AppError('Fondo inicial: el máximo es S/ 10,000.00.');
+  if (amount > MAX_OPENING) throw new AppError('Fondo inicial: el máximo es S/ 10,000.00.');
   return transaction(db, () => {
     if (cashStatus(db)) throw new AppError('Ya hay una caja abierta.', 409);
     const id = Number(
