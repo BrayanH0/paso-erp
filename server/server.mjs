@@ -16,6 +16,10 @@ const app = createApp(db, {
   secureCookie: process.env.COOKIE_SECURE === 'true',
   trustProxy: process.env.TRUST_PROXY === 'true',
 });
+if (demoMode())
+  console.warn(
+    'Modo demostración: se crean cuentas de prueba y el login las muestra. Para publicar usa NODE_ENV=production con ADMIN_EMAIL y ADMIN_PASSWORD.',
+  );
 if (demoMode() && !['127.0.0.1', 'localhost', '::1'].includes(host))
   console.warn(
     'ADVERTENCIA: modo demostración activo con acceso desde la red. Las cuentas de prueba son públicas. Usa NODE_ENV=production o PASO_DEMO=false para publicar.',

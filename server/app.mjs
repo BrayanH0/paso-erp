@@ -14,7 +14,7 @@ import {
 import { AppError, textValue, dateRange } from './validation.mjs';
 import * as domain from './domain.mjs';
 import { bootstrap, dashboard, report } from './queries.mjs';
-import { demoMode } from './database.mjs';
+import { DEMO_ACCOUNTS, demoMode } from './database.mjs';
 
 const publicDir = resolve(dirname(fileURLToPath(import.meta.url)), '../public');
 const files = new Set(['index.html', 'app.js', 'styles.css', 'icons.js', 'favicon.svg']);
@@ -92,11 +92,7 @@ export function createApp(db, { secureCookie = false, trustProxy = false } = {})
         if (!demoMode()) return json({ demo: false });
         return json({
           demo: true,
-          accounts: [
-            { role: 'admin', email: 'admin@paso.pe', password: 'Admin123!' },
-            { role: 'seller', email: 'ventas@paso.pe', password: 'Ventas123!' },
-            { role: 'warehouse', email: 'almacen@paso.pe', password: 'Almacen123!' },
-          ],
+          accounts: DEMO_ACCOUNTS.map(({ role, email, password }) => ({ role, email, password })),
         });
       }
       if (!['GET', 'HEAD'].includes(req.method)) {

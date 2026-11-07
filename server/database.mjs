@@ -38,6 +38,13 @@ export function openDatabase(path, { seed = true } = {}) {
 }
 
 // Modo demostración: cuentas de prueba y datos ficticios. Activo salvo NODE_ENV=production o PASO_DEMO=false.
+// Cuentas de prueba del modo demo. Única fuente: la usan la siembra y GET /api/config.
+export const DEMO_ACCOUNTS = Object.freeze([
+  { role: 'admin', name: 'César Administrador', email: 'admin@paso.pe', password: 'Admin123!' },
+  { role: 'seller', name: 'Lucía Torres', email: 'ventas@paso.pe', password: 'Ventas123!' },
+  { role: 'warehouse', name: 'Diego Almacén', email: 'almacen@paso.pe', password: 'Almacen123!' },
+]);
+
 export function demoMode() {
   if (process.env.PASO_DEMO !== undefined) return process.env.PASO_DEMO === 'true';
   return process.env.NODE_ENV !== 'production';
@@ -141,21 +148,8 @@ function seedDatabase(db) {
     const insertUser = db.prepare(
       'INSERT INTO users(name,email,password_hash,role,created_at) VALUES(?,?,?,?,?)',
     );
-    insertUser.run(
-      'César Administrador',
-      'admin@paso.pe',
-      hashPassword('Admin123!'),
-      'admin',
-      created,
-    );
-    insertUser.run('Lucía Torres', 'ventas@paso.pe', hashPassword('Ventas123!'), 'seller', created);
-    insertUser.run(
-      'Diego Almacén',
-      'almacen@paso.pe',
-      hashPassword('Almacen123!'),
-      'warehouse',
-      created,
-    );
+    for (const u of DEMO_ACCOUNTS)
+      insertUser.run(u.name, u.email, hashPassword(u.password), u.role, created);
     const suppliers = [
       [
         'Distribuidora Urban Sport',

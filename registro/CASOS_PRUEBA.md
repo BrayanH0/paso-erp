@@ -25,6 +25,10 @@ Los casos automáticos están en `tests/erp.test.mjs` (se ejecutan con `npm test
 | CP-19 | R3 | Editar vendedor sin enviar `can_cash` | PUT con nombre, correo, rol y estado | Conserva `can_cash = 1` | Correcto | Automático | Claude (agente) | 07/11/2026 |
 | CP-20 | R4 | Buscar contraseñas de prueba en `app.js` y pedir `/api/config` | Modo demo y `PASO_DEMO=false` | Ninguna en el código; cuentas solo en modo demo | Correcto; botones demo siguen llenando el login | Automático y navegador | Claude (agente) | 07/11/2026 |
 | CP-21 | Revisión | Auditoría independiente con Claude Code | Prompt de verificación sin modificar el repo | Reproduce pruebas y registros | Confirmó 33/33, 6/6, 13/13 fallan en la base, 81/84 del ataque; encontró R1 a R7 | Revisión asistida | Brayan Huamani con Claude Code | 07/11/2026 |
+| CP-22 | R8 | Detalle de una compra anulada | GET `/api/purchases/:id` | `status = cancelled` y motivo | Correcto (antes: `pending`) | Automático | Claude (agente) | 07/11/2026 |
+| CP-23 | R9 | Iniciar sesión con cada cuenta de `/api/config` | 3 cuentas demo | Las 3 entran | Correcto; botones del login verificados en navegador | Automático y navegador | Claude (agente) | 07/11/2026 |
+| CP-24 | Regresión | Suite, entrega y ataque tras R8 a R10 | `npm test`, `test:entrega`, `ataque.mjs` | Sin retrocesos | 40/40, 6/6, 81/84 (los mismos 3 de CP-16) | Automático | Claude (agente) | 07/11/2026 |
+| CP-25 | Revisión | Segunda auditoría con Claude Code sobre `e6b1f92` | Mismo prompt | Confirma R1 a R4 | Confirmó R1 a R4, 38/38 y 81/84; encontró R8 a R10 y P2 | Revisión asistida | Brayan Huamani con Claude Code | 07/11/2026 |
 
 Los casos los ejecutó el agente de IA. Falta la validación de una persona en el rol de QA: repetir CP-03, CP-04, CP-09 y CP-15 a mano y firmar en la columna "Ejecutado por".
 

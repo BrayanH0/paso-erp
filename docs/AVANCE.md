@@ -8,7 +8,7 @@ Versión 1.3.0 en desarrollo (aún no se publica una etiqueta). Continuación a 
 - Verificado el 07/11/2026: `npm test` con 33 pruebas aprobadas y 0 fallos (20 originales y 13 nuevas), `npm run test:entrega` con 6 comprobaciones correctas, pruebas destructivas con 81 de 84 casos como se espera (los otros 3 están explicados en `registro/CASOS_PRUEBA.md`), axe-core sin problemas de contraste en 12 pantallas y recorrido de los flujos nuevos en Chromium sin errores de JavaScript.
 - Migración probada con una base creada por v1.2.0: se conservaron las 32 ventas y la base quedó en la versión de esquema 4.
 - Capturas en `evidencias/`.
-- Revisión independiente con Claude Code el mismo día: confirmó las cifras y encontró 4 defectos (R1 a R4), ya corregidos con 5 pruebas nuevas; `npm test` queda en 38 de 38. Detalle en `registro/INCIDENCIAS.md`.
+- Revisión independiente con Claude Code el mismo día: confirmó las cifras y encontró 4 defectos (R1 a R4), ya corregidos con 5 pruebas nuevas; `npm test` queda en 38 de 38. Una segunda revisión encontró R8 a R10, ya atendidos; `npm test` queda en 40 de 40. Detalle en `registro/INCIDENCIAS.md`.
 - No verificado todavía: revisión de una persona en el rol de QA, publicación en un hosting y prueba con el representante de la tienda.
 
 

@@ -93,6 +93,25 @@ describe('Revisión de Claude Code', () => {
     assert.equal(config.accounts.length, 3);
   });
 
+  it('R8: el detalle de una compra anulada también dice cancelled', async () => {
+    const admin = await login();
+    const pending = (await request('/bootstrap', { cookie: admin })).body.purchases.find(
+      p => p.status === 'pending',
+    );
+    await request(`/purchases/${pending.id}/cancel`, {
+      cookie: admin,
+      body: { reason: 'Pedido duplicado' },
+    });
+    const detail = (await request(`/purchases/${pending.id}`, { cookie: admin })).body;
+    assert.equal(detail.status, 'cancelled');
+    assert.equal(detail.cancellation.reason, 'Pedido duplicado');
+  });
+
+  it('R9: cada cuenta que entrega /api/config puede iniciar sesión', async () => {
+    const { accounts } = (await request('/config')).body;
+    for (const a of accounts) await login(a.email, a.password);
+  });
+
   it('R4: fuera del modo demo /api/config no entrega cuentas', async () => {
     const previous = process.env.PASO_DEMO;
     process.env.PASO_DEMO = 'false';

@@ -276,6 +276,7 @@ export function purchaseDetail(db, user, id) {
     )
     .get(purchase.id);
   purchase.cancellation = cancel || null;
+  if (cancel) purchase.status = 'cancelled'; // R8: mismo estado que el listado
   if (user.role !== 'admin') {
     delete purchase.total;
     for (const item of purchase.items) delete item.unit_cost;

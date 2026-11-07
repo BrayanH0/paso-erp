@@ -25,7 +25,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Una compra anulada ya no cuenta como pendiente (R1).
 - El índice de variantes únicas se reintenta al abrir la base (R2).
 - Editar un usuario sin enviar el permiso de caja ya no se lo quita (R3).
-- Las contraseñas de prueba salieron de `public/app.js`; llegan desde `/api/config` solo en modo demo (R4).
+- Las contraseñas de prueba salieron de `public/app.js`; llegan desde `/api/config` solo en modo demo (R4). Corrección: en el commit `e6b1f92` fallaban 4 de las 5 pruebas nuevas, no 5; la quinta es de control.
+- El detalle de una compra anulada también devuelve `cancelled` (R8).
+- Las cuentas de prueba se definen una sola vez, en `DEMO_ACCOUNTS` (R9).
+- Aviso en consola al arrancar en modo demo (R10).
 - Topes en caja y ajustes de inventario, motivo mínimo (A5, A6).
 - Validación de talla, documento, teléfono, SKU, color, nombre, precio y rango de reportes (M1 a M4, B1, B2).
 - Recibir una compra de un producto desactivado se rechaza (M4).

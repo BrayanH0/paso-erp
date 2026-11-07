@@ -139,7 +139,7 @@ export function bootstrap(db, user, range) {
   if (user.role !== 'seller') {
     result.purchases = db
       .prepare(
-        "SELECT p.*,CASE WHEN EXISTS(SELECT 1 FROM purchase_cancellations WHERE purchase_id=p.id) THEN 'cancelled' ELSE p.status END AS status,s.name AS supplier_name,u.name AS user_name,(SELECT SUM(quantity) FROM purchase_items WHERE purchase_id=p.id) AS quantity,(SELECT reason FROM purchase_cancellations WHERE purchase_id=p.id) AS cancel_reason FROM purchases p JOIN suppliers s ON s.id=p.supplier_id JOIN users u ON u.id=p.user_id ORDER BY p.id DESC",
+        "SELECT p.id,p.supplier_id,p.user_id,p.total,p.note,p.created_at,p.received_at,CASE WHEN EXISTS(SELECT 1 FROM purchase_cancellations WHERE purchase_id=p.id) THEN 'cancelled' ELSE p.status END AS status,s.name AS supplier_name,u.name AS user_name,(SELECT SUM(quantity) FROM purchase_items WHERE purchase_id=p.id) AS quantity,(SELECT reason FROM purchase_cancellations WHERE purchase_id=p.id) AS cancel_reason FROM purchases p JOIN suppliers s ON s.id=p.supplier_id JOIN users u ON u.id=p.user_id ORDER BY p.id DESC",
       )
       .all();
     if (user.role === 'warehouse') for (const p of result.purchases) delete p.total;

@@ -49,7 +49,7 @@ Cuatro pruebas de `erp.test.mjs` se ajustaron porque el comportamiento cambió a
 
 ### Revisión (`tests/revision.test.mjs`, desde 07/11/2026)
 
-5 pruebas para los defectos R1 a R4 encontrados en la revisión con Claude Code. Fallaron antes de la corrección (las de R1, R2, R3 y la primera de R4) y pasan ahora. En total `npm test` ejecuta 38 pruebas.
+7 pruebas para los defectos R1 a R4, R8 y R9 encontrados en la revisión con Claude Code. Fallaron antes de la corrección (las de R1, R2, R3 y la primera de R4) y pasan ahora. Después se agregaron R8 (falló antes de corregir) y R9 (de control). En total `npm test` ejecuta 40 pruebas.
 
 Las pruebas destructivas se repiten con `scripts/ataque.mjs` (ver `docs/PRUEBAS_DESTRUCTIVAS.md`). Resultados y fechas en `registro/CASOS_PRUEBA.md`.
 
