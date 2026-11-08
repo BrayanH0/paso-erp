@@ -369,6 +369,10 @@ La capa API y la de interfaz se probaron por separado. Las filas "solo UI" son l
 
 La fila "Productos · cost · 20000.01" envió también el **precio** en 20000.01, fuera de rango. Por eso el mensaje habla de "Precio": el servidor revisa el precio antes que el costo. Al repetirla con un precio válido (20000 o 150), el mensaje es "Costo: el máximo permitido es S/ 20,000.00.". No hay defecto en el código; la fila probó una combinación distinta de la que indica su nombre. Verificado antes de las correcciones de la rama `fix/qa-1`.
 
+## Nota sobre maxlength en qa/ui.mjs (07/11/2026)
+
+Desde las correcciones de QA-02 (rama `fix/qa-1`), el navegador no deja escribir más allá del límite: "40.555" queda en "40.5" y los textos de 101 caracteres quedan en 100. `qa/ui.mjs` ahora detecta ese recorte y lo cuenta como bloqueo del navegador, en lugar de marcarlo como DEFECTO porque el valor recortado (válido) se guarda. Contra el código de `fix/qa-1`: campos 44/44, E2E 22/22 y axe sin violaciones. Los resultados de `qa/resultados/` siguen siendo los de la auditoría original, sobre `01511c9`.
+
 ## Riesgos observados (no son defectos comprobados)
 
 - **`saveContact` no usa transacción y no hay índice único en el documento de clientes y proveedores.** La prueba de dos altas simultáneas con el mismo DNI pasó, pero porque `node:sqlite` serializa todo en un solo proceso. Con más de un proceso sobre la misma base podría guardarse un duplicado. No verificado: el proyecto corre como un solo proceso.

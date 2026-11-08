@@ -195,13 +195,22 @@ async function runFieldCases(browser) {
     const values = base();
     if (field && !input.startsWith('(')) values[field] = input.replace(/ \(duplicado\)$/, '');
     for (const [k, v] of Object.entries(values)) await setField(p, k, v);
+    // Si maxlength no deja escribir todo el texto, el navegador ya bloqueó la entrada inválida: lo que queda
+    // es un valor recortado (ej. "40.555" → "40.5") que el servidor puede aceptar. Cuenta como bloqueo.
+    let truncated = null;
+    if (field && !input.startsWith('(')) {
+      const typed = await p.locator(`#modal [name="${field}"]`).first().evaluate(e => ({ value: e.value, max: e.maxLength }));
+      if (typed.max > 0 && typed.value.length < values[field].length) truncated = typed;
+    }
     const r = await submitModal(p);
-    const blocked = !r.valid;
+    if (truncated) r.message = `maxlength ${truncated.max}: el navegador recorta la entrada a "${truncated.value.length > 20 ? `${truncated.value.slice(0, 20)}…` : truncated.value}"`;
+    const blocked = !r.valid || !!truncated;
     const rejected = blocked || !!r.error || (r.status && r.status >= 400);
     // Tras cerrar la caja se abre a propósito un modal con el resultado; basta con que el servidor acepte.
     const resultModal = action === 'cash-close' && r.open && /Cierre de caja registrado/.test(await p.locator('#modal[open]').innerText());
     let estado;
-    if (where === 'ok') estado = !rejected && (!r.open || resultModal) ? 'OK' : 'DEFECTO';
+    if (truncated) estado = 'OK';
+    else if (where === 'ok') estado = !rejected && (!r.open || resultModal) ? 'OK' : 'DEFECTO';
     else if (!rejected) estado = 'DEFECTO';
     else if (where === 'nav' && !blocked) estado = 'DIFERENCIA';
     else estado = 'OK';
