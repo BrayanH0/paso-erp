@@ -1,0 +1,21 @@
+{
+  "ventas": 5000,
+  "insercion_ms": 63,
+  "reporte_3_anios_ms": [
+    1124,
+    1139,
+    1066
+  ],
+  "panel_ms": [
+    48,
+    49,
+    48
+  ],
+  "bootstrap_ms": [
+    94,
+    95,
+    111
+  ],
+  "bootstrap_ventas_enviadas": 212,
+  "bootstrap_kb": 59
+}
