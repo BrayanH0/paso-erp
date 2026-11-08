@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones según [SemVer](https://semver.org/lang/es/).
 
-## [1.3.0] · en desarrollo, sin etiqueta todavía
+## [1.3.0] · 07/11/2026
 
 ### Seguridad
 - Modo demo: fuera de él no se crean cuentas de prueba y el login no las muestra. En producción el administrador se crea con `ADMIN_EMAIL` y `ADMIN_PASSWORD` (C1).
@@ -33,7 +33,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Topes en caja y ajustes de inventario, motivo mínimo (A5, A6).
 - Validación de talla, documento, teléfono, SKU, color, nombre, precio y rango de reportes (M1 a M4, B1, B2).
 - Recibir una compra de un producto desactivado se rechaza (M4).
+- Una compra con costo unitario mayor a S/ 20,000 se rechaza. Si al recibirla el costo promedio supera el precio, la recepción avisa sin bloquearse; Productos marca "Precio bajo costo" y ese producto se puede desactivar (QA-01).
+- Los formularios aplican los mismos límites y formatos que el servidor: maxlength, max y pattern con title, definidos en `FORM_RULES` y comprobados contra el servidor por una prueba (QA-02 a QA-04).
+- El mensaje de una talla con formato inválido habla de tallas y no de longitud de texto (QA-05).
+- Mensajes de duplicado propios: "Ya existe un producto con el SKU …" y "Ya existe un usuario con el correo …" (QA-06).
+- Reportes indica que el inventario se valoriza al costo promedio (QA-07).
+- Se puede editar un administrador inactivo sin que lo bloquee la regla del último administrador (A5-b).
+- Las tablas y el carrito de venta con desplazamiento se recorren con el teclado y tienen nombre accesible (QA-08, WCAG 2.1 AA).
 ### Cambiado
+- `docs/REQUISITOS.md` describe el permiso de caja del vendedor (DOC-1). `registro/CAMBIOS.md`: CC-06 dentro de la tabla y CC-04 con el tope de costo (DOC-2, DOC-3).
 - Código de `public/`, `server/`, `tests/` y `scripts/` formateado con Prettier 3.3.3. `styles.css` pasa de 8 a unas 2,400 líneas legibles. En `app.js` quedan 42 líneas de más de 200 caracteres porque son plantillas HTML dentro de texto (hallazgo B4, parcial).
 - Guías sin referencias a un sistema externo ni a rutas de la PC original (CC-02).
 - `docs/CONTEXTO.md` documenta el origen del proyecto y la continuación independiente.

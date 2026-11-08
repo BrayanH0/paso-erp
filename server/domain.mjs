@@ -19,6 +19,9 @@ import {
 import { hashPassword, roles } from './auth.mjs';
 
 const MAX_PRICE = 2000000; // céntimos: S/ 20,000.00
+const MAX_OPENING = 1000000; // céntimos: S/ 10,000.00
+// Límites que el frontend repite en FORM_RULES (public/app.js); tests/qa-correcciones.test.mjs los compara.
+export const LIMITS = Object.freeze({ price: MAX_PRICE, opening: MAX_OPENING, model: 100, contact: 100 });
 const ADJUST_LIMIT = { admin: 100000, warehouse: 200 };
 const CASH_MOVE_LIMIT = { admin: 1000000000, seller: 200000 }; // céntimos: sin tope práctico / S/ 2,000.00
 
@@ -65,7 +68,7 @@ export function saveProduct(db, user, body, id) {
   const values = [
     skuValue(body.sku),
     textValue(body.brand, 'Marca', { max: 60 }),
-    textValue(body.model, 'Modelo', { max: 100 }),
+    textValue(body.model, 'Modelo', { max: LIMITS.model }),
     enumValue(
       body.category,
       ['Urbanas', 'Running', 'Lifestyle', 'Basketball', 'Training'],
@@ -80,10 +83,15 @@ export function saveProduct(db, user, body, id) {
   // M3: tope realista y sin vender a pérdida. El costo 0 se permite (muestras o regalos), ver CC-04.
   if (values[7] > MAX_PRICE) throw new AppError('Precio: el máximo permitido es S/ 20,000.00.');
   if (values[6] > MAX_PRICE) throw new AppError('Costo: el máximo permitido es S/ 20,000.00.');
-  if (values[7] < values[6])
+  // QA-01: un producto con precio bajo el costo (por el costo promedio de una compra) se puede desactivar.
+  const deactivating = id && body.active !== undefined && intValue(body.active, 'Estado', 0, 1) === 0;
+  if (values[7] < values[6] && !deactivating)
     throw new AppError('El precio de venta no puede ser menor que el costo.');
   const initial = id ? 0 : intValue(body.initial_stock ?? 0, 'Stock inicial', 0, 100000);
   return transaction(db, () => {
+    // QA-06: mensaje propio para un SKU repetido (la columna ya es UNIQUE sin distinguir mayúsculas).
+    if (db.prepare('SELECT 1 FROM products WHERE sku=? AND id<>?').get(values[0], id ? Number(id) : 0))
+      throw new AppError(`Ya existe un producto con el SKU ${values[0]}.`, 409);
     // A2: una sola variante por marca + modelo + talla + color.
     const twin = db
       .prepare(
@@ -147,7 +155,7 @@ export function saveContact(db, user, kind, body, id) {
     emailValue(body.email, true),
   ];
   if (kind === 'suppliers')
-    values.push(textValue(body.contact, 'Contacto', { max: 100, optional: true }));
+    values.push(textValue(body.contact, 'Contacto', { max: LIMITS.contact, optional: true }));
   if (values[1]) {
     const same = db
       .prepare(`SELECT name FROM ${kind} WHERE document=? AND id<>?`)
@@ -197,6 +205,9 @@ export function createPurchase(db, user, body) {
   requireRole(user, 'admin');
   const supplierId = intValue(body.supplier_id, 'Proveedor', 1);
   const items = parseItems(body, 'purchase');
+  // QA-01: el costo unitario de compra respeta el mismo tope que el costo del producto (CC-04).
+  if (items.some(i => i.unit_cost > MAX_PRICE))
+    throw new AppError('Costo unitario: el máximo permitido es S/ 20,000.00.');
   const note = textValue(body.note, 'Observación', { max: 250, optional: true });
   return transaction(db, () => {
     row(db, 'suppliers', supplierId);
@@ -234,6 +245,7 @@ export function receivePurchase(db, user, id) {
         throw new AppError(
           `El producto ${item.sku || item.product_id} está inactivo. Reactívalo o anula la compra.`,
         );
+    const warnings = [];
     for (const item of items) {
       // A1: costo promedio ponderado en lugar de reemplazar el costo anterior.
       const product = row(db, 'products', item.product_id);
@@ -241,6 +253,11 @@ export function receivePurchase(db, user, id) {
         (product.stock * product.cost + item.quantity * item.unit_cost) /
           (product.stock + item.quantity),
       );
+      // QA-01: la recepción no se bloquea, pero avisa si la variante quedaría vendiéndose a pérdida.
+      if (cost > product.price)
+        warnings.push(
+          `${product.sku}: el costo promedio (S/ ${(cost / 100).toFixed(2)}) supera el precio de venta (S/ ${(product.price / 100).toFixed(2)}). Revisa el precio en Productos.`,
+        );
       db.prepare('UPDATE products SET stock=stock+?,cost=? WHERE id=?').run(
         item.quantity,
         cost,
@@ -258,7 +275,7 @@ export function receivePurchase(db, user, id) {
       );
     }
     db.prepare("UPDATE purchases SET status='received',received_at=? WHERE id=?").run(now(), p.id);
-    return { id: p.id };
+    return { id: p.id, warnings };
   });
 }
 export function purchaseDetail(db, user, id) {
@@ -450,7 +467,7 @@ function requireCash(user) {
 export function openCash(db, user, body) {
   requireCash(user);
   const amount = moneyValue(body.opening_amount, 'Fondo inicial', true);
-  if (amount > 1000000) throw new AppError('Fondo inicial: el máximo es S/ 10,000.00.');
+  if (amount > MAX_OPENING) throw new AppError('Fondo inicial: el máximo es S/ 10,000.00.');
   return transaction(db, () => {
     if (cashStatus(db)) throw new AppError('Ya hay una caja abierta.', 409);
     const id = Number(
@@ -522,12 +539,17 @@ export function saveUser(db, user, body, id) {
   let passwordHash;
   if (!id || body.password) passwordHash = hashPassword(passwordValue(body.password));
   return transaction(db, () => {
+    // QA-06: mensaje propio para un correo repetido (la columna ya es UNIQUE sin distinguir mayúsculas).
+    if (db.prepare('SELECT 1 FROM users WHERE email=? AND id<>?').get(email, id ? Number(id) : 0))
+      throw new AppError(`Ya existe un usuario con el correo ${email}.`, 409);
     if (id) {
       const old = row(db, 'users', id);
       if (old.id === user.id && (!active || role !== 'admin'))
         throw new AppError('No puedes desactivar tu cuenta ni quitarte el rol de administrador.');
+      // A5-b: solo cuenta si el usuario era un administrador ACTIVO; editar uno inactivo no reduce los activos.
       if (
         old.role === 'admin' &&
+        old.active === 1 &&
         (!active || role !== 'admin') &&
         db.prepare("SELECT count(*) AS n FROM users WHERE role='admin' AND active=1").get().n <= 1
       )

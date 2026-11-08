@@ -37,6 +37,40 @@ const initials = name =>
     .map(w => w[0])
     .join('')
     .toUpperCase();
+// Reglas de los formularios (QA-02 a QA-04). Repiten las del servidor: LIMITS en server/domain.mjs y los
+// validadores de server/validation.mjs. tests/qa-correcciones.test.mjs comprueba que coincidan.
+// Los pattern se escriben para la bandera v que usa el navegador.
+const FORM_RULES = {
+  price: 20000,
+  opening: 10000,
+  model: 100,
+  contact: 100,
+  sizeLength: 4,
+  size: {
+    pattern: '(1[5-9]|[2-4][0-9])(\\.5)?|50',
+    title: 'Talla de 15 a 50; las medias tallas terminan en .5 (ej. 40.5).',
+  },
+  sku: {
+    pattern: '[A-Za-z0-9][A-Za-z0-9._\\-]*',
+    title: 'Solo letras, números, guion, punto o guion bajo, sin espacios.',
+  },
+  color: { pattern: '\\p{L}[\\p{L} \\/\\-]*', title: 'Solo letras, espacios, "/" o "-" (ej. Blanco/Negro).' },
+  customerDocument: {
+    pattern: '\\d{8,9}|(10|15|17|20)\\d{9}|(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{9,12}',
+    title: 'DNI de 8 dígitos, RUC de 11 dígitos o carné de extranjería de 9 a 12 caracteres.',
+  },
+  supplierDocument: {
+    pattern: '(10|15|17|20)\\d{9}',
+    title: 'RUC de 11 dígitos que empieza con 10, 15, 17 o 20.',
+  },
+  phone: {
+    pattern: '\\+?(?:[\\s\\(\\)\\-]*\\d){7,15}[\\s\\(\\)\\-]*',
+    title: 'De 7 a 15 dígitos; se permiten +, espacios, paréntesis y guiones.',
+  },
+  email: { pattern: '[^\\s@]+@[^\\s@]+\\.[^\\s@]+', title: 'Correo electrónico con usuario, @ y dominio (ej. nombre@correo.pe).' },
+};
+// fin FORM_RULES
+const rule = r => `pattern="${r.pattern}" title="${e(r.title)}"`;
 const paymentNames = { cash: 'Efectivo', card: 'Tarjeta', transfer: 'Transferencia' };
 const roleNames = { admin: 'Administrador', seller: 'Vendedor', warehouse: 'Almacén' };
 const movementNames = {
@@ -290,7 +324,7 @@ function chart(data) {
 function salesTable(sales, recent = false) {
   if (!sales.length)
     return empty('Todavía no hay ventas', 'Las ventas del período aparecerán aquí.', 'receipt');
-  return `<div class="table-wrap"><table class="data-table"><thead><tr><th>Constancia</th><th>Cliente</th><th>${recent ? 'Hora / fecha' : 'Fecha'}</th><th>Pago</th><th>Importe</th><th><span class="muted">Detalle</span></th></tr></thead><tbody>${sales.map(s => `<tr><td class="strong">V-${String(s.id).padStart(4, '0')}</td><td>${e(s.customer_name)}</td><td>${dateLabel(s.created_at, true)}</td><td>${s.voided ? badge('Anulada', 'red') : badge(paymentNames[s.payment_method], s.payment_method === 'card' ? 'blue' : s.payment_method === 'transfer' ? 'gray' : '')}</td><td class="amount${s.voided ? ' voided' : ''}">${money(s.total)}</td><td><button type="button" class="icon-btn" data-action="receipt" data-id="${s.id}" aria-label="Ver constancia V-${s.id}">${icon('arrow')}</button></td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table class="data-table"><thead><tr><th>Constancia</th><th>Cliente</th><th>${recent ? 'Hora / fecha' : 'Fecha'}</th><th>Pago</th><th>Importe</th><th><span class="muted">Detalle</span></th></tr></thead><tbody>${sales.map(s => `<tr><td class="strong">V-${String(s.id).padStart(4, '0')}</td><td>${e(s.customer_name)}</td><td>${dateLabel(s.created_at, true)}</td><td>${s.voided ? badge('Anulada', 'red') : badge(paymentNames[s.payment_method], s.payment_method === 'card' ? 'blue' : s.payment_method === 'transfer' ? 'gray' : '')}</td><td class="amount${s.voided ? ' voided' : ''}">${money(s.total)}</td><td><button type="button" class="icon-btn" data-action="receipt" data-id="${s.id}" aria-label="Ver constancia V-${s.id}">${icon('arrow')}</button></td></tr>`).join('')}</tbody></table></div>`;
 }
 function viewDashboard() {
   const d = state.data.dashboard,
@@ -320,6 +354,8 @@ function lowStockPanel() {
   return `<section class="panel"><div class="panel-head"><h2>Un ojo en tu inventario</h2>${badge(`${state.data.dashboard.stock.low} alertas`, 'orange')}</div><div class="alert-list">${alerts.map(p => `<div class="stock-alert"><span class="alert-icon">${icon('box')}</span><div><strong>${e(p.brand)} ${e(p.model)}</strong><p>Talla ${e(p.size)} · ${e(p.color)}</p></div>${badge(`${p.stock} ${p.stock === 1 ? 'par' : 'pares'}`, 'orange')}</div>`).join('') || empty('Todo a buen nivel', 'Tu stock está por encima de los mínimos.', 'check')}</div><a class="alert-footer" href="#/inventory"><span>Anticípate a tu próxima reposición</span>${icon('arrow')}</a></section>`;
 }
 function stockBadge(p) {
+  // QA-01: el costo solo llega al administrador; marca las variantes que se venden bajo su costo.
+  if (p.cost !== undefined && p.price < p.cost) return badge('Precio bajo costo', 'red');
   return p.stock === 0
     ? badge('Agotado', 'red')
     : p.stock <= p.min_stock
@@ -338,7 +374,7 @@ function filteredProducts() {
 function productTable(products, inventory = false) {
   if (!products.length)
     return empty('Sin coincidencias', 'Prueba con otra búsqueda o registra un producto.', 'shoe');
-  return `<div class="table-wrap"><table class="data-table"><thead><tr><th>Producto</th><th>SKU</th><th>Talla / color</th>${inventory ? '<th>Stock mínimo</th>' : `<th>Categoría</th>${admin() ? '<th>Costo</th>' : ''}<th>Precio</th>`}<th>Existencias</th><th>Estado</th>${admin() ? '<th>Editar</th>' : ''}</tr></thead><tbody>${products.map(p => `<tr><td><div class="product-cell">${productArt(p)}<div><span class="strong">${e(p.brand)} ${e(p.model)}</span><span class="cell-sub">${e(p.category)}</span></div></div></td><td>${e(p.sku)}</td><td>${e(p.size)} <span class="muted">/ ${e(p.color)}</span></td>${inventory ? `<td>${p.min_stock} pares</td>` : `<td>${e(p.category)}</td>${admin() ? `<td>${money(p.cost)}</td>` : ''}<td class="amount">${money(p.price)}</td>`}<td class="strong">${p.stock} pares</td><td>${p.active ? stockBadge(p) : badge('Inactivo', 'gray')}</td>${admin() ? `<td><button class="icon-btn" type="button" data-action="edit-product" data-id="${p.id}" aria-label="Editar ${e(p.model)} talla ${e(p.size)}">${icon('edit')}</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table class="data-table"><thead><tr><th>Producto</th><th>SKU</th><th>Talla / color</th>${inventory ? '<th>Stock mínimo</th>' : `<th>Categoría</th>${admin() ? '<th>Costo</th>' : ''}<th>Precio</th>`}<th>Existencias</th><th>Estado</th>${admin() ? '<th>Editar</th>' : ''}</tr></thead><tbody>${products.map(p => `<tr><td><div class="product-cell">${productArt(p)}<div><span class="strong">${e(p.brand)} ${e(p.model)}</span><span class="cell-sub">${e(p.category)}</span></div></div></td><td>${e(p.sku)}</td><td>${e(p.size)} <span class="muted">/ ${e(p.color)}</span></td>${inventory ? `<td>${p.min_stock} pares</td>` : `<td>${e(p.category)}</td>${admin() ? `<td>${money(p.cost)}</td>` : ''}<td class="amount">${money(p.price)}</td>`}<td class="strong">${p.stock} pares</td><td>${p.active ? stockBadge(p) : badge('Inactivo', 'gray')}</td>${admin() ? `<td><button class="icon-btn" type="button" data-action="edit-product" data-id="${p.id}" aria-label="Editar ${e(p.model)} talla ${e(p.size)}">${icon('edit')}</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`;
 }
 function tab(label, value) {
   return `<button type="button" class="tab ${state.tab === value ? 'active' : ''}" data-action="tab" data-tab="${e(value)}">${e(label)}</button>`;
@@ -369,7 +405,7 @@ function viewInventory(embedded = false) {
       match(m.reason, m.model, m.brand, m.sku, m.user_name),
     );
     html += rows.length
-      ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Motivo</th><th>Responsable</th></tr></thead><tbody>${rows.map(m => `<tr><td>${dateLabel(m.created_at, true)}</td><td class="strong">${e(m.brand)} ${e(m.model)}<span class="cell-sub">${e(m.size)} / ${e(m.color)}</span></td><td>${badge(movementNames[m.type], m.quantity < 0 ? 'gray' : '')}</td><td class="${m.quantity > 0 ? 'positive' : 'negative'}">${m.quantity > 0 ? '+' : ''}${m.quantity}</td><td>${e(m.reason)}</td><td>${e(m.user_name)}</td></tr>`).join('')}</tbody></table></div><div class="table-foot">Se muestran hasta los últimos 300 movimientos.</div>`
+      ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table class="data-table"><thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Motivo</th><th>Responsable</th></tr></thead><tbody>${rows.map(m => `<tr><td>${dateLabel(m.created_at, true)}</td><td class="strong">${e(m.brand)} ${e(m.model)}<span class="cell-sub">${e(m.size)} / ${e(m.color)}</span></td><td>${badge(movementNames[m.type], m.quantity < 0 ? 'gray' : '')}</td><td class="${m.quantity > 0 ? 'positive' : 'negative'}">${m.quantity > 0 ? '+' : ''}${m.quantity}</td><td>${e(m.reason)}</td><td>${e(m.user_name)}</td></tr>`).join('')}</tbody></table></div><div class="table-foot">Se muestran hasta los últimos 300 movimientos.</div>`
       : empty('Sin movimientos', 'Registra una venta, recepción o ajuste.');
   } else html += productTable(p, true);
   return html + '</section>';
@@ -407,7 +443,7 @@ function viewContacts(kind) {
         'plus',
       ),
     ) +
-    `<section class="panel"><div class="toolbar"><h2 style="font-size:13px">${isSupplier ? 'Directorio de proveedores' : 'Directorio de clientes'}</h2><span class="muted">${rows.length} registros</span></div>${rows.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>${isSupplier ? 'Proveedor' : 'Cliente'}</th><th>Documento</th>${isSupplier ? '<th>Contacto</th>' : ''}<th>Teléfono</th><th>Correo</th><th>Editar</th></tr></thead><tbody>${rows.map(c => `<tr><td class="strong">${e(c.name)}</td><td>${e(c.document) || '—'}</td>${isSupplier ? `<td>${e(c.contact) || '—'}</td>` : ''}<td>${e(c.phone) || '—'}</td><td>${e(c.email) || '—'}</td><td><button type="button" class="icon-btn" data-action="edit-${isSupplier ? 'supplier' : 'customer'}" data-id="${c.id}" aria-label="Editar ${e(c.name)}">${icon('edit')}</button></td></tr>`).join('')}</tbody></table></div>` : empty('El directorio está vacío', 'Registra el primer contacto.', 'users')}</section>`
+    `<section class="panel"><div class="toolbar"><h2 style="font-size:13px">${isSupplier ? 'Directorio de proveedores' : 'Directorio de clientes'}</h2><span class="muted">${rows.length} registros</span></div>${rows.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table class="data-table"><thead><tr><th>${isSupplier ? 'Proveedor' : 'Cliente'}</th><th>Documento</th>${isSupplier ? '<th>Contacto</th>' : ''}<th>Teléfono</th><th>Correo</th><th>Editar</th></tr></thead><tbody>${rows.map(c => `<tr><td class="strong">${e(c.name)}</td><td>${e(c.document) || '—'}</td>${isSupplier ? `<td>${e(c.contact) || '—'}</td>` : ''}<td>${e(c.phone) || '—'}</td><td>${e(c.email) || '—'}</td><td><button type="button" class="icon-btn" data-action="edit-${isSupplier ? 'supplier' : 'customer'}" data-id="${c.id}" aria-label="Editar ${e(c.name)}">${icon('edit')}</button></td></tr>`).join('')}</tbody></table></div>` : empty('El directorio está vacío', 'Registra el primer contacto.', 'users')}</section>`
   );
 }
 function viewPurchases() {
@@ -422,7 +458,7 @@ function viewPurchases() {
       'Registra compras y recibe mercadería para reponer tu inventario.',
       admin() ? button('Nueva compra', 'new-purchase') : '',
     ) +
-    `<div class="inline-note">${icon('truck')} Las existencias aumentan al confirmar la recepción. Cada compra se recibe una sola vez.</div><section class="panel"><div class="toolbar"><div class="tabs">${tab('Todas', 'all')}${tab('Pendientes de recibir', 'pending')}${tab('Recibidas', 'received')}</div><span class="muted">${rows.length} compras</span></div>${rows.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Compra</th><th>Proveedor</th><th>Fecha</th><th>Pares</th>${admin() ? '<th>Importe</th>' : ''}<th>Estado</th><th>Acción</th></tr></thead><tbody>${rows.map(p => `<tr><td class="strong">C-${String(p.id).padStart(4, '0')}</td><td>${e(p.supplier_name)}<span class="cell-sub">${e(p.note)}</span></td><td>${dateLabel(p.created_at, true)}</td><td>${p.quantity}</td>${admin() ? `<td class="amount">${money(p.total)}</td>` : ''}<td>${p.cancel_reason ? badge('Anulada', 'red') : badge(p.status === 'pending' ? 'Por recibir' : 'Recibida', p.status === 'pending' ? 'orange' : '')}</td><td>${p.cancel_reason ? `<span class="cell-sub">${e(p.cancel_reason)}</span>` : p.status === 'pending' ? button('Recibir', 'receive-purchase', 'check', '', 'data-id="' + p.id + '"') + (admin() ? button('Anular', 'cancel-purchase', 'close', '', 'data-id="' + p.id + '"') : '') : badge(dateLabel(p.received_at), 'gray')}</td></tr>`).join('')}</tbody></table></div>` : empty('No hay compras en esta vista', 'Las reposiciones aparecerán aquí.', 'truck')}</section>`
+    `<div class="inline-note">${icon('truck')} Las existencias aumentan al confirmar la recepción. Cada compra se recibe una sola vez.</div><section class="panel"><div class="toolbar"><div class="tabs">${tab('Todas', 'all')}${tab('Pendientes de recibir', 'pending')}${tab('Recibidas', 'received')}</div><span class="muted">${rows.length} compras</span></div>${rows.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table class="data-table"><thead><tr><th>Compra</th><th>Proveedor</th><th>Fecha</th><th>Pares</th>${admin() ? '<th>Importe</th>' : ''}<th>Estado</th><th>Acción</th></tr></thead><tbody>${rows.map(p => `<tr><td class="strong">C-${String(p.id).padStart(4, '0')}</td><td>${e(p.supplier_name)}<span class="cell-sub">${e(p.note)}</span></td><td>${dateLabel(p.created_at, true)}</td><td>${p.quantity}</td>${admin() ? `<td class="amount">${money(p.total)}</td>` : ''}<td>${p.cancel_reason ? badge('Anulada', 'red') : badge(p.status === 'pending' ? 'Por recibir' : 'Recibida', p.status === 'pending' ? 'orange' : '')}</td><td>${p.cancel_reason ? `<span class="cell-sub">${e(p.cancel_reason)}</span>` : p.status === 'pending' ? button('Recibir', 'receive-purchase', 'check', '', 'data-id="' + p.id + '"') + (admin() ? button('Anular', 'cancel-purchase', 'close', '', 'data-id="' + p.id + '"') : '') : badge(dateLabel(p.received_at), 'gray')}</td></tr>`).join('')}</tbody></table></div>` : empty('No hay compras en esta vista', 'Las reposiciones aparecerán aquí.', 'truck')}</section>`
   );
 }
 function viewCash() {
@@ -438,7 +474,7 @@ function viewCash() {
   if (current && day(new Date(current.opened_at)) !== day())
     html += `<div class="inline-note orange">${icon('warning')} Esta caja corresponde a una fecha anterior. Ciérrala y abre la caja de hoy para continuar vendiendo.</div>`;
   const movements = cash.movements.filter(m => match(m.reason, m.user_name, movementNames[m.type]));
-  html += `<div class="content-stack"><section class="panel"><div class="panel-head"><div><h2>Movimientos de la ${current ? 'caja actual' : 'última caja'}</h2><p class="panel-sub">Trazabilidad de cada ingreso y salida de efectivo</p></div></div>${movements.length ? `<div class="table-wrap" style="margin-top:15px"><table class="data-table"><thead><tr><th>Fecha</th><th>Concepto</th><th>Tipo</th><th>Responsable</th><th>Importe</th></tr></thead><tbody>${movements.map(m => `<tr><td>${dateLabel(m.created_at, true)}</td><td class="strong">${e(m.reason)}</td><td>${badge(movementNames[m.type], m.type === 'expense' ? 'orange' : '')}</td><td>${e(m.user_name)}</td><td class="amount ${m.type === 'expense' ? 'negative' : 'positive'}">${m.type === 'expense' ? '−' : '+'} ${money(m.amount)}</td></tr>`).join('')}</tbody></table></div>` : empty('Sin movimientos', 'El fondo inicial se muestra por separado.', 'wallet')}</section><section class="panel"><div class="panel-head"><h2>Historial de aperturas y cierres</h2></div><div class="table-wrap" style="margin-top:15px"><table class="data-table"><thead><tr><th>Apertura</th><th>Responsable</th><th>Fondo</th><th>Cierre</th><th>Esperado</th><th>Contado</th><th>Diferencia</th></tr></thead><tbody>${cash.history
+  html += `<div class="content-stack"><section class="panel"><div class="panel-head"><div><h2>Movimientos de la ${current ? 'caja actual' : 'última caja'}</h2><p class="panel-sub">Trazabilidad de cada ingreso y salida de efectivo</p></div></div>${movements.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable" style="margin-top:15px"><table class="data-table"><thead><tr><th>Fecha</th><th>Concepto</th><th>Tipo</th><th>Responsable</th><th>Importe</th></tr></thead><tbody>${movements.map(m => `<tr><td>${dateLabel(m.created_at, true)}</td><td class="strong">${e(m.reason)}</td><td>${badge(movementNames[m.type], m.type === 'expense' ? 'orange' : '')}</td><td>${e(m.user_name)}</td><td class="amount ${m.type === 'expense' ? 'negative' : 'positive'}">${m.type === 'expense' ? '−' : '+'} ${money(m.amount)}</td></tr>`).join('')}</tbody></table></div>` : empty('Sin movimientos', 'El fondo inicial se muestra por separado.', 'wallet')}</section><section class="panel"><div class="panel-head"><h2>Historial de aperturas y cierres</h2></div><div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable" style="margin-top:15px"><table class="data-table"><thead><tr><th>Apertura</th><th>Responsable</th><th>Fondo</th><th>Cierre</th><th>Esperado</th><th>Contado</th><th>Diferencia</th></tr></thead><tbody>${cash.history
     .filter(c => match(c.opened_by_name, c.opened_at))
     .map(
       c =>
@@ -457,11 +493,11 @@ function viewReports() {
     'Consulta ventas, productos, existencias y movimientos de caja.',
     button('Exportar ventas', 'export-sales', 'download', ''),
   );
-  html += `<form class="report-filters" data-form="report-range"><label class="field"><span>Desde</span><input type="date" name="from" required value="${state.from}"></label><label class="field"><span>Hasta</span><input type="date" name="to" required value="${state.to}"></label><button class="btn primary" type="submit">${icon('chart')} Aplicar período</button></form><div class="stats">${stat('Ventas', money(r.totals.sales), `${r.totals.count} ventas registradas`, 'money')}${stat('Margen bruto', money(r.totals.margin), 'Precio menos costo histórico de venta', 'chart')}${stat('Pares vendidos', number(r.totals.units), 'Unidades vendidas en el período', 'shoe')}${stat('Valor de inventario', money(r.totals.value), 'Stock actual valorizado al último costo', 'box')}</div><div class="report-grid"><section class="panel"><div class="panel-head"><h2>Ventas por día</h2><span class="legend"><i class="dot"></i> Soles</span></div>${chart(r.daily)}</section><section class="panel"><div class="panel-head"><h2>Medios de pago</h2></div><div class="panel-body">${['cash', 'card', 'transfer'].map(m => `<div class="report-payment"><span>${paymentNames[m]}</span><strong>${money(r.payments.find(p => p.payment_method === m)?.total)}</strong></div>`).join('')}<p class="report-note">El margen bruto no descuenta gastos operativos. Las existencias muestran el estado actual, independientemente del período de ventas.</p></div></section></div><section class="panel"><div class="toolbar"><div class="tabs">${tab('Más vendidos', 'all')}${tab('Stock actual', 'stock')}${tab('Stock mínimo', 'low')}${tab('Movimientos de caja', 'cash-report')}</div>${button('Exportar vista', 'export-report', 'download', '')}</div>`;
+  html += `<form class="report-filters" data-form="report-range"><label class="field"><span>Desde</span><input type="date" name="from" required value="${state.from}"></label><label class="field"><span>Hasta</span><input type="date" name="to" required value="${state.to}"></label><button class="btn primary" type="submit">${icon('chart')} Aplicar período</button></form><div class="stats">${stat('Ventas', money(r.totals.sales), `${r.totals.count} ventas registradas`, 'money')}${stat('Margen bruto', money(r.totals.margin), 'Precio menos costo histórico de venta', 'chart')}${stat('Pares vendidos', number(r.totals.units), 'Unidades vendidas en el período', 'shoe')}${stat('Valor de inventario', money(r.totals.value), 'Stock actual valorizado al costo promedio', 'box')}</div><div class="report-grid"><section class="panel"><div class="panel-head"><h2>Ventas por día</h2><span class="legend"><i class="dot"></i> Soles</span></div>${chart(r.daily)}</section><section class="panel"><div class="panel-head"><h2>Medios de pago</h2></div><div class="panel-body">${['cash', 'card', 'transfer'].map(m => `<div class="report-payment"><span>${paymentNames[m]}</span><strong>${money(r.payments.find(p => p.payment_method === m)?.total)}</strong></div>`).join('')}<p class="report-note">El margen bruto no descuenta gastos operativos. Las existencias muestran el estado actual, independientemente del período de ventas.</p></div></section></div><section class="panel"><div class="toolbar"><div class="tabs">${tab('Más vendidos', 'all')}${tab('Stock actual', 'stock')}${tab('Stock mínimo', 'low')}${tab('Movimientos de caja', 'cash-report')}</div>${button('Exportar vista', 'export-report', 'download', '')}</div>`;
   if (state.tab === 'all') {
     const rows = r.top.filter(p => match(p.model, p.brand, p.size, p.color));
     html += rows.length
-      ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Producto</th><th>Talla / color</th><th>Pares vendidos</th><th>Ventas</th><th>Margen bruto</th></tr></thead><tbody>${rows.map(p => `<tr><td class="strong">${e(p.brand)} ${e(p.model)}</td><td>${e(p.size)} / ${e(p.color)}</td><td>${p.quantity}</td><td class="amount">${money(p.revenue)}</td><td>${money(p.margin)}</td></tr>`).join('')}</tbody></table></div>`
+      ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table class="data-table"><thead><tr><th>Producto</th><th>Talla / color</th><th>Pares vendidos</th><th>Ventas</th><th>Margen bruto</th></tr></thead><tbody>${rows.map(p => `<tr><td class="strong">${e(p.brand)} ${e(p.model)}</td><td>${e(p.size)} / ${e(p.color)}</td><td>${p.quantity}</td><td class="amount">${money(p.revenue)}</td><td>${money(p.margin)}</td></tr>`).join('')}</tbody></table></div>`
       : empty(
           'Sin ventas en este período',
           'Ajusta las fechas para consultar otro período.',
@@ -470,7 +506,7 @@ function viewReports() {
   } else if (state.tab === 'cash-report') {
     const rows = r.movements.filter(m => match(m.reason, m.user_name, movementNames[m.type]));
     html += rows.length
-      ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Fecha</th><th>Caja</th><th>Tipo</th><th>Motivo</th><th>Importe</th><th>Responsable</th></tr></thead><tbody>${rows.map(m => `<tr><td>${dateLabel(m.created_at, true)}</td><td>#${m.session_id}</td><td>${badge(movementNames[m.type], m.type === 'expense' ? 'orange' : '')}</td><td>${e(m.reason)}</td><td class="${m.type === 'expense' ? 'negative' : 'positive'}">${m.type === 'expense' ? '−' : '+'}${money(m.amount)}</td><td>${e(m.user_name)}</td></tr>`).join('')}</tbody></table></div>`
+      ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table class="data-table"><thead><tr><th>Fecha</th><th>Caja</th><th>Tipo</th><th>Motivo</th><th>Importe</th><th>Responsable</th></tr></thead><tbody>${rows.map(m => `<tr><td>${dateLabel(m.created_at, true)}</td><td>#${m.session_id}</td><td>${badge(movementNames[m.type], m.type === 'expense' ? 'orange' : '')}</td><td>${e(m.reason)}</td><td class="${m.type === 'expense' ? 'negative' : 'positive'}">${m.type === 'expense' ? '−' : '+'}${money(m.amount)}</td><td>${e(m.user_name)}</td></tr>`).join('')}</tbody></table></div>`
       : empty('Sin movimientos de caja', 'No hay movimientos en el período.', 'wallet');
   } else
     html += productTable(
@@ -491,7 +527,7 @@ function viewUsers() {
       'Administra cuentas y define lo que cada persona puede hacer.',
       button('Nuevo usuario', 'new-user'),
     ) +
-    `<div class="inline-note">${icon('shield')} Cada persona accede a las funciones de su rol. Las cuentas desactivadas no pueden iniciar sesión.</div><section class="panel"><div class="toolbar"><h2 style="font-size:13px">Usuarios de la tienda</h2><span class="muted">${rows.length} usuarios</span></div>${rows.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Editar</th></tr></thead><tbody>${rows.map(u => `<tr><td><div class="user-avatar-cell"><span class="avatar">${e(initials(u.name))}</span><span class="strong">${e(u.name)}${u.id === state.user.id ? ' <span class="muted">(tú)</span>' : ''}</span></div></td><td>${e(u.email)}</td><td>${badge(roleNames[u.role], u.role === 'admin' ? '' : 'gray')}</td><td>${badge(u.active ? 'Activo' : 'Inactivo', u.active ? '' : 'red', true)}</td><td><button class="icon-btn" type="button" data-action="edit-user" data-id="${u.id}" aria-label="Editar ${e(u.name)}">${icon('edit')}</button></td></tr>`).join('')}</tbody></table></div>` : empty('Sin coincidencias', 'Prueba otro nombre o correo.', 'users')}</section>`
+    `<div class="inline-note">${icon('shield')} Cada persona accede a las funciones de su rol. Las cuentas desactivadas no pueden iniciar sesión.</div><section class="panel"><div class="toolbar"><h2 style="font-size:13px">Usuarios de la tienda</h2><span class="muted">${rows.length} usuarios</span></div>${rows.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table class="data-table"><thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Editar</th></tr></thead><tbody>${rows.map(u => `<tr><td><div class="user-avatar-cell"><span class="avatar">${e(initials(u.name))}</span><span class="strong">${e(u.name)}${u.id === state.user.id ? ' <span class="muted">(tú)</span>' : ''}</span></div></td><td>${e(u.email)}</td><td>${badge(roleNames[u.role], u.role === 'admin' ? '' : 'gray')}</td><td>${badge(u.active ? 'Activo' : 'Inactivo', u.active ? '' : 'red', true)}</td><td><button class="icon-btn" type="button" data-action="edit-user" data-id="${u.id}" aria-label="Editar ${e(u.name)}">${icon('edit')}</button></td></tr>`).join('')}</tbody></table></div>` : empty('Sin coincidencias', 'Prueba otro nombre o correo.', 'users')}</section>`
   );
 }
 function viewHelp() {
@@ -536,20 +572,27 @@ function productEditor(id) {
     editorForm(
       'product',
       id,
-      field('SKU', 'sku', p.sku, 'text', { maxLength: 40 }) +
+      field('SKU', 'sku', p.sku, 'text', { maxLength: 40, extra: rule(FORM_RULES.sku) }) +
         field('Marca', 'brand', p.brand, 'text', { maxLength: 60 }) +
-        field('Modelo', 'model', p.model) +
+        field('Modelo', 'model', p.model, 'text', { maxLength: FORM_RULES.model }) +
         selectField(
           'Categoría',
           'category',
           p.category,
           ['Urbanas', 'Running', 'Lifestyle', 'Basketball', 'Training'].map(v => [v, v]),
         ) +
-        field('Talla', 'size', p.size, 'text', { maxLength: 8 }) +
-        field('Color', 'color', p.color, 'text', { maxLength: 40 }) +
-        field('Costo unitario (S/)', 'cost', p.cost / 100, 'number', { step: '.01' }) +
+        field('Talla', 'size', p.size, 'text', {
+          maxLength: FORM_RULES.sizeLength,
+          extra: rule(FORM_RULES.size),
+        }) +
+        field('Color', 'color', p.color, 'text', { maxLength: 40, extra: rule(FORM_RULES.color) }) +
+        field('Costo unitario (S/)', 'cost', p.cost / 100, 'number', {
+          step: '.01',
+          max: FORM_RULES.price,
+        }) +
         field('Precio de venta (S/)', 'price', p.price / 100, 'number', {
           min: 0.01,
+          max: FORM_RULES.price,
           step: '.01',
         }) +
         field('Stock mínimo', 'min_stock', p.min_stock, 'number', { max: 10000 }) +
@@ -575,11 +618,26 @@ function contactEditor(kind, id) {
       field(supplier ? 'Razón social / nombre' : 'Nombre completo', 'name', c.name, 'text', {
         wide: true,
       }) +
-        field('Documento', 'document', c.document, 'text', { optional: true, maxLength: 20 }) +
-        field('Teléfono', 'phone', c.phone, 'text', { optional: true, maxLength: 30 }) +
-        field('Correo', 'email', c.email, 'email', { optional: true, wide: !supplier }) +
+        field('Documento', 'document', c.document, 'text', {
+          optional: true,
+          maxLength: 20,
+          extra: rule(supplier ? FORM_RULES.supplierDocument : FORM_RULES.customerDocument),
+        }) +
+        field('Teléfono', 'phone', c.phone, 'text', {
+          optional: true,
+          maxLength: 30,
+          extra: rule(FORM_RULES.phone),
+        }) +
+        field('Correo', 'email', c.email, 'email', {
+          optional: true,
+          wide: !supplier,
+          extra: rule(FORM_RULES.email),
+        }) +
         (supplier
-          ? field('Persona de contacto', 'contact', c.contact, 'text', { optional: true })
+          ? field('Persona de contacto', 'contact', c.contact, 'text', {
+              optional: true,
+              maxLength: FORM_RULES.contact,
+            })
           : ''),
     ),
     cancelButton() + saveButton(),
@@ -594,7 +652,10 @@ function userEditor(id) {
       'user',
       id,
       field('Nombre completo', 'name', u.name, 'text', { wide: true, maxLength: 100 }) +
-        field('Correo de acceso', 'email', u.email, 'email', { wide: true }) +
+        field('Correo de acceso', 'email', u.email, 'email', {
+          wide: true,
+          extra: rule(FORM_RULES.email),
+        }) +
         field(id ? 'Nueva contraseña' : 'Contraseña', 'password', '', 'password', {
           optional: !!id,
           wide: true,
@@ -659,6 +720,7 @@ function cashEditor(kind) {
     fields = field('Fondo inicial (S/)', 'opening_amount', 0, 'number', {
       wide: true,
       step: '.01',
+      max: FORM_RULES.opening,
     });
     submit = 'Confirmar apertura';
   }
@@ -710,7 +772,7 @@ function cashEditor(kind) {
 }
 function purchaseLine() {
   const products = state.data.products.filter(p => p.active);
-  return `<div class="purchase-line"><select name="product_id" data-purchase-product required aria-label="Producto"><option value="">Selecciona una variante</option>${products.map(p => `<option value="${p.id}">${e(p.brand)} ${e(p.model)} · ${e(p.size)} / ${e(p.color)}</option>`).join('')}</select><input name="quantity" type="number" min="1" max="10000" step="1" value="1" required aria-label="Cantidad"><input name="unit_cost" type="number" min="0.01" max="10000000" step=".01" value="0" required aria-label="Costo unitario en soles"><button class="icon-btn" type="button" data-action="remove-purchase-line" aria-label="Eliminar línea">${icon('close')}</button></div>`;
+  return `<div class="purchase-line"><select name="product_id" data-purchase-product required aria-label="Producto"><option value="">Selecciona una variante</option>${products.map(p => `<option value="${p.id}">${e(p.brand)} ${e(p.model)} · ${e(p.size)} / ${e(p.color)}</option>`).join('')}</select><input name="quantity" type="number" min="1" max="10000" step="1" value="1" required aria-label="Cantidad"><input name="unit_cost" type="number" min="0.01" max="${FORM_RULES.price}" step=".01" value="0" required aria-label="Costo unitario en soles"><button class="icon-btn" type="button" data-action="remove-purchase-line" aria-label="Eliminar línea">${icon('close')}</button></div>`;
 }
 function purchaseEditor() {
   if (!state.data.suppliers.length)
@@ -761,7 +823,7 @@ async function confirmReceive(id) {
   openModal(
     `Recibir compra C-${String(id).padStart(4, '0')}`,
     p.supplier_name,
-    `<form id="editor" data-form="receive" data-id="${id}" class="modal-body"><div class="form-error" role="alert"></div><p class="inline-note">${icon('truck')} Confirma que recibiste todos los pares indicados. Se sumarán al inventario.</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Producto</th><th>Talla / color</th><th>Cantidad</th></tr></thead><tbody>${p.items.map(i => `<tr><td class="strong">${e(i.brand)} ${e(i.model)}</td><td>${e(i.size)} / ${e(i.color)}</td><td>${i.quantity} pares</td></tr>`).join('')}</tbody></table></div></form>`,
+    `<form id="editor" data-form="receive" data-id="${id}" class="modal-body"><div class="form-error" role="alert"></div><p class="inline-note">${icon('truck')} Confirma que recibiste todos los pares indicados. Se sumarán al inventario.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table class="data-table"><thead><tr><th>Producto</th><th>Talla / color</th><th>Cantidad</th></tr></thead><tbody>${p.items.map(i => `<tr><td class="strong">${e(i.brand)} ${e(i.model)}</td><td>${e(i.size)} / ${e(i.color)}</td><td>${i.quantity} pares</td></tr>`).join('')}</tbody></table></div></form>`,
     cancelButton() + saveButton('Confirmar recepción'),
   );
 }
@@ -814,7 +876,7 @@ function renderCart() {
     (s, item) => s + item.quantity * state.data.products.find(p => p.id === item.product_id).price,
     0,
   );
-  container.innerHTML = `<h3>Detalle de la venta ${badge(`${state.cart.reduce((s, i) => s + i.quantity, 0)} pares`, 'gray')}</h3>${selectField('Cliente', 'customer_id', state.saleCustomer, [['', 'Cliente general'], ...state.data.customers.map(c => [c.id, c.name])])}<div class="cart-lines">${
+  container.innerHTML = `<h3>Detalle de la venta ${badge(`${state.cart.reduce((s, i) => s + i.quantity, 0)} pares`, 'gray')}</h3>${selectField('Cliente', 'customer_id', state.saleCustomer, [['', 'Cliente general'], ...state.data.customers.map(c => [c.id, c.name])])}<div class="cart-lines" tabindex="0" role="region" aria-label="Productos de la venta">${
     state.cart.length
       ? state.cart
           .map(item => {
@@ -1048,13 +1110,22 @@ document.addEventListener('submit', async event => {
         'POST',
         'Compra anulada.',
       );
-    else if (type === 'receive')
-      await saveAndRefresh(
+    else if (type === 'receive') {
+      const result = await saveAndRefresh(
         `/purchases/${id}/receive`,
         {},
         'POST',
         'Mercadería recibida. Inventario actualizado.',
       );
+      // QA-01: la recepción avisa si una variante quedó con el costo promedio sobre el precio.
+      if (result.warnings?.length)
+        openModal(
+          'Mercadería recibida con avisos',
+          'El inventario se actualizó, pero estas variantes quedaron vendiéndose bajo su costo.',
+          `<div class="modal-body"><ul class="warning-list">${result.warnings.map(w => `<li>${e(w)}</li>`).join('')}</ul></div>`,
+          button('Entendido', 'close-modal', 'check', 'primary'),
+        );
+    }
     else if (type === 'cash-open')
       await saveAndRefresh(
         '/cash/open',
