@@ -39,6 +39,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Mensajes de duplicado propios: "Ya existe un producto con el SKU …" y "Ya existe un usuario con el correo …" (QA-06).
 - Reportes indica que el inventario se valoriza al costo promedio (QA-07).
 - Se puede editar un administrador inactivo sin que lo bloquee la regla del último administrador (A5-b).
+- Las tablas y el carrito de venta con desplazamiento se recorren con el teclado y tienen nombre accesible (QA-08, WCAG 2.1 AA).
 ### Cambiado
 - `docs/REQUISITOS.md` describe el permiso de caja del vendedor (DOC-1). `registro/CAMBIOS.md`: CC-06 dentro de la tabla y CC-04 con el tope de costo (DOC-2, DOC-3).
 - Código de `public/`, `server/`, `tests/` y `scripts/` formateado con Prettier 3.3.3. `styles.css` pasa de 8 a unas 2,400 líneas legibles. En `app.js` quedan 42 líneas de más de 200 caracteres porque son plantillas HTML dentro de texto (hallazgo B4, parcial).

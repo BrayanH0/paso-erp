@@ -1101,6 +1101,12 @@ small {
 .table-wrap {
   overflow: auto;
 }
+/* QA-08: las zonas con desplazamiento se recorren con el teclado; el foco debe verse. */
+.table-wrap:focus-visible,
+.cart-lines:focus-visible {
+  outline: 3px solid #8bb88c;
+  outline-offset: 2px;
+}
 .data-table {
   width: 100%;
   border-collapse: collapse;

@@ -74,6 +74,19 @@ describe('QA-02 a QA-05: los formularios aplican las mismas reglas que el servid
     assert.ok(appSource.includes("supplier ? FORM_RULES.supplierDocument : FORM_RULES.customerDocument"));
   });
 
+  it('QA-08: las zonas con desplazamiento se alcanzan con el teclado y tienen nombre', () => {
+    // axe-core (WCAG 2.1 AA, regla scrollable-region-focusable) las marca cuando un texto largo obliga a desplazarse.
+    const tags = appSource.match(/<div class="(table-wrap|cart-lines)"[^>]*>/g) || [];
+    assert.equal(tags.length, 12, 'se esperan 11 tablas y el carrito');
+    for (const tag of tags) {
+      assert.match(tag, /tabindex="0"/, tag);
+      assert.match(tag, /role="region"/, tag);
+      assert.match(tag, /aria-label="[^"]{5,}"/, tag);
+    }
+    const css = readFileSync(new URL('../public/styles.css', import.meta.url), 'utf8');
+    assert.match(css, /\.table-wrap:focus-visible/, 'el foco debe verse');
+  });
+
   it('QA-05: una talla con formato inválido recibe el mensaje de talla, no el de longitud', () => {
     for (const size of ['40.555', '123456', 'abcdefghijk'])
       assert.throws(() => v.sizeValue(size), /entre 15 y 50/, size);
