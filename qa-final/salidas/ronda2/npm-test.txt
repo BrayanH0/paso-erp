@@ -1,0 +1,45 @@
+Ejecutado: 19/11/2026 15:28 (hora de Lima) · Node v24.18.0
+
+> paso-erp@1.3.0 test
+> node --test tests/*.test.mjs
+
+▶ ERP académico: integración HTTP, permisos y operaciones
+  ✔ exige sesión y rechaza credenciales incorrectas (308.1388ms)
+  ✔ crea cookie HttpOnly y revoca la sesión al salir (165.4034ms)
+  ✔ rechaza sesiones vencidas y peticiones de otro origen (155.9897ms)
+  ✔ aplica permisos en servidor y oculta costos y datos de administración (225.985ms)
+  ✔ asigna y retira el permiso de caja sin impedir las ventas del vendedor (361.0403ms)
+  ✔ registra venta en efectivo, descuenta stock y evita reintentos duplicados (155.9151ms)
+  ✔ con tarjeta registra la venta sin aumentar el efectivo (146.5464ms)
+  ✔ conserva los datos de la constancia al editar cliente, vendedor y variante (211.6881ms)
+  ✔ revierte toda una venta si una línea no tiene existencias (148.4528ms)
+  ✔ evita sobreventa cuando se confirman dos ventas a la vez (148.4282ms)
+  ✔ recibe una compra una sola vez y conserva stock hasta recibirla (189.2493ms)
+  ✔ permite ajustes de almacén con motivo y prohíbe stock negativo (152.2391ms)
+  ✔ calcula ingresos, egresos y diferencia de cierre; exige caja para vender (168.626ms)
+  ✔ impide vender con una caja que quedó abierta otro día (148.8581ms)
+  ✔ crea usuarios, desactiva su sesión y protege al administrador actual (228.4846ms)
+  ✔ mantiene coherentes reportes y existencias y valida las fechas (157.5672ms)
+  ✔ presenta el historial anterior con conceptos de tienda y conserva los registros originales (151.8388ms)
+  ✔ registra productos y contactos y rechaza valores manipulados (158.3891ms)
+  ✔ limita los intentos de acceso fallidos (405.6719ms)
+  ✔ conserva exactamente los caracteres de las contraseñas (257.5659ms)
+  ✔ filtra el día de Lima con límites de UTC inclusivo y exclusivo (149.5188ms)
+✔ ERP académico: integración HTTP, permisos y operaciones (4197.9698ms)
+✔ persiste los datos y no vuelve a sembrarlos al abrir SQLite (152.0526ms)
+✔ migra una base anterior y conserva los permisos de caja y las constancias al volver a abrirla (177.8466ms)
+▶ Remediación QA: DEF-01 y DEF-04
+  ✔ DEF-01: rechaza la venta si el precio cambió desde que se armó el carrito (279.055ms)
+  ✔ DEF-01: registra la venta cuando el total mostrado coincide (166.8652ms)
+  ✔ DEF-01: un total mostrado inválido se rechaza sin registrar nada (151.8108ms)
+  ✔ DEF-04: no recibe mercadería de una variante desactivada después de comprarla (210.9242ms)
+✔ Remediación QA: DEF-01 y DEF-04 (810.3397ms)
+ℹ tests 27
+ℹ suites 2
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4740.0226
+Código de salida: 0

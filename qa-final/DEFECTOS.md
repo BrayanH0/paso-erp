@@ -1,5 +1,7 @@
 # Registro de defectos · PASO ERP 1.3.0
 
+> **Ronda 2 (19/11/2026):** los defectos se corrigieron y se volvieron a probar en una copia temporal, todavía no en el proyecto real. Ver [RONDA2.md](RONDA2.md). Este archivo conserva el resultado de la ronda 1 tal como se obtuvo.
+
 **Fecha de detección:** 17/11/2026 (hora de Lima) · **Detectado por:** QA del proyecto · **Versión:** 1.3.0 (15/11/2026)
 
 Según los límites de esta revisión, QA registra los defectos y no los corrige. Todos quedan **abiertos** y asignados al desarrollador responsable. Cuando se corrija cada uno, hay que volver a ejecutar el caso indicado en "Nueva prueba" y las pruebas de integración (`npm test` y CP-37 a CP-72).

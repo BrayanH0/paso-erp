@@ -1,5 +1,7 @@
 # Casos de prueba · PASO ERP 1.3.0
 
+> **Ronda 2 (19/11/2026):** los defectos se corrigieron y se volvieron a probar en una copia temporal, todavía no en el proyecto real. Ver [RONDA2.md](RONDA2.md). Este archivo conserva el resultado de la ronda 1 tal como se obtuvo.
+
 **Ejecución:** 17/11/2026, de 16:39 a 16:59 (hora de Lima); CP-48 se repitió a las 17:17 sobre una base temporal nueva (ver el caso) · **Responsable:** QA del proyecto
 **Versión evaluada:** `C:\Users\braya\Downloads\PASO-ERP-repo` (1.3.0, 15/11/2026), sin modificar el código.
 **Entorno:** Windows 11 · Node.js 24.18.0 · Google Chrome (automatizado con Playwright) · servidor `npm start` equivalente en el puerto 3210.

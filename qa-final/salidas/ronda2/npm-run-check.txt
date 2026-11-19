@@ -1,0 +1,6 @@
+Ejecutado: 19/11/2026 15:28 (hora de Lima) · Node v24.18.0
+
+> paso-erp@1.3.0 check
+> node scripts/check.mjs
+
+Sintaxis JavaScript verificada.

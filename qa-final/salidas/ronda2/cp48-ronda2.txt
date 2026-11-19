@@ -1,0 +1,5 @@
+19/11/26, 10:28:00 a. m. · Estado inicial: Dunk Low 39 precio S/ 449.00, stock 10, efectivo esperado S/ 988.00.
+19/11/26, 10:28:01 a. m. · Paso 1: carrito con 1 par, Efectivo, "Total a cobrar S/ 449.00".
+19/11/26, 10:28:02 a. m. · Paso 2: el administrador cambia el precio a S/ 489.00 (HTTP 200).
+19/11/26, 10:28:03 a. m. · Paso 3: al confirmar (el carrito mostraba S/ 449.00) → constancia: false; aviso: "El precio de uno o más productos cambió. Nuevo total: S/ 489.00. Revisa el carrito y confirma de nuevo."; total del carrito ahora: S/ 489.00; ventas 32 → 32; efectivo S/ 988.00 → S/ 988.00.
+19/11/26, 10:28:04 a. m. · Paso 4: el vendedor confirma de nuevo con el total visible S/ 489.00 → constancia: true; efectivo esperado +S/ 489.00.

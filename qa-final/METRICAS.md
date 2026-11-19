@@ -1,5 +1,7 @@
 # Métricas de calidad · PASO ERP 1.3.0
 
+> **Ronda 2 (19/11/2026):** los defectos se corrigieron y se volvieron a probar en una copia temporal, todavía no en el proyecto real. Ver [RONDA2.md](RONDA2.md). Este archivo conserva el resultado de la ronda 1 tal como se obtuvo.
+
 **Calculadas el:** 17/11/2026 (hora de Lima), con los resultados reales de [CASOS_PRUEBA.md](CASOS_PRUEBA.md) y [DEFECTOS.md](DEFECTOS.md).
 **Recalculadas el:** 17/11/2026, 17:17, después de repetir CP-48. La segunda ejecución usó una base temporal nueva y un solo medio de pago (Efectivo), y el defecto DEF-01 se reprodujo. CP-48 sigue Fallido y **ninguna métrica cambia**. Cada caso se cuenta una sola vez, con el resultado de su última ejecución.
 **Metas:** tarea de la semana 11, "Determinación de las métricas de calidad del proyecto".

@@ -1,0 +1,81 @@
+{
+  "CP-48": {
+    "status": "Aprobado",
+    "obtained": "Con el carrito en S/ 449.00, el precio cambió. Al confirmar, la venta no se registró y apareció: \"El precio de uno o más productos cambió. Nuevo total: S/ 489.00. Revisa el carrito y confirma de nuevo.\". El carrito se actualizó a S/ 489.00. Al confirmar de nuevo se registró por S/ 489.00 y la caja subió exactamente ese importe.",
+    "shots": [
+      "2026-11-19_CP-48_R2_paso1-carrito-efectivo.png",
+      "2026-11-19_CP-48_R2_paso2-administrador-cambia-precio.png",
+      "2026-11-19_CP-48_R2_paso3-aviso-precio-cambiado.png",
+      "2026-11-19_CP-48_R2_paso4-constancia-con-total-confirmado.png"
+    ],
+    "at": "19/11/26, 10:28:04 a. m."
+  },
+  "CP-37": {
+    "status": "Aprobado",
+    "obtained": "Venta de 2 pares de Chuck Taylor por S/ 538.00 sin aviso; stock 3 → 1; efectivo +S/ 538.00.",
+    "shots": [
+      "2026-11-19_CP-37_R2_venta-normal-sin-aviso.png"
+    ],
+    "at": "19/11/26, 10:28:05 a. m."
+  },
+  "CP-36": {
+    "status": "Aprobado",
+    "obtained": "La recepción se rechazó con HTTP 400: \"La variante Chuck Taylor, talla 37, Crema, está desactivada. Reactívala antes de recibir la compra.\". El stock quedó en 1 y la compra sigue pendiente.",
+    "shots": [
+      "2026-11-19_CP-36_R2_recepcion-de-variante-inactiva-rechazada.png"
+    ],
+    "at": "19/11/26, 10:28:05 a. m."
+  },
+  "CP-33": {
+    "status": "Aprobado",
+    "obtained": "Tras reactivar la variante, la recepción desde la interfaz funcionó (\"Mercadería recibida. Inventario actualizado.\"); stock 1 → 5.",
+    "shots": [
+      "2026-11-19_CP-33_R2_recepcion-tras-reactivar.png"
+    ],
+    "at": "19/11/26, 10:28:07 a. m."
+  },
+  "CP-34": {
+    "status": "Aprobado",
+    "obtained": "Segunda recepción de la misma compra → HTTP 409: \"Esta compra ya fue recibida.\".",
+    "at": "19/11/26, 10:28:07 a. m."
+  },
+  "CP-73": {
+    "status": "Aprobado",
+    "obtained": "El egreso de S/ 20.00 se exporta como \"-20.00\" (número negativo, sin apóstrofo).",
+    "shots": [
+      "2026-11-19_CP-73_R2_csv-caja-egreso-numerico.png"
+    ],
+    "at": "19/11/26, 10:28:10 a. m."
+  },
+  "CP-74": {
+    "status": "Aprobado",
+    "obtained": "Encabezado \"Fecha (Lima)\"; ejemplo \"19/11/2026 10:28\". El CSV de caja usa el mismo formato.",
+    "shots": [
+      "2026-11-19_CP-74_R2_csv-fechas-en-hora-de-lima.png"
+    ],
+    "at": "19/11/26, 10:28:10 a. m."
+  },
+  "CP-82": {
+    "status": "Aprobado",
+    "obtained": "La celda del cliente se exporta como \"'=HIPERVINCULO(\"\"http://ejemplo.test\"\": la protección contra fórmulas sigue activa para el texto.",
+    "shots": [
+      "2026-11-19_CP-82_R2_csv-formula-sigue-neutralizada.png"
+    ],
+    "at": "19/11/26, 10:28:11 a. m."
+  },
+  "CP-71": {
+    "status": "Aprobado",
+    "obtained": "Las cinco vistas se exportaron: ventas 8 filas, caja 5 filas, all 7 filas, stock 12 filas, low 3 filas.",
+    "at": "19/11/26, 10:28:12 a. m."
+  },
+  "CP-78": {
+    "status": "Aprobado",
+    "obtained": "0 de 1166 textos por debajo del mínimo (ronda 1: 501 de 1 220).",
+    "shots": [
+      "2026-11-19_CP-78_R2_resumen-con-nuevos-colores.png",
+      "2026-11-19_CP-78_R2_inventario-con-nuevos-colores.png",
+      "2026-11-19_CP-78_R2_resultado-medicion.png"
+    ],
+    "at": "19/11/26, 10:28:18 a. m."
+  }
+}

@@ -1,5 +1,7 @@
 # QA final · PASO ERP 1.3.0
 
+> **Ronda 2 (19/11/2026):** los defectos se corrigieron y se volvieron a probar en una copia temporal, todavía no en el proyecto real. Ver [RONDA2.md](RONDA2.md). Este archivo conserva el resultado de la ronda 1 tal como se obtuvo.
+
 Revisión de calidad de la versión 1.3.0 (15/11/2026), ejecutada el **17/11/2026 entre las 16:39 y las 16:59 (hora de Lima)**. No se modificó el código del sistema ni `data/erp.sqlite`.
 
 ## Resumen
