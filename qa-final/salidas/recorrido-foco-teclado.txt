@@ -1,0 +1,30 @@
+A       Resumen general                      outline:true rgb(139, 184, 140) 3px sombra:no
+A       Productos                            outline:true rgb(139, 184, 140) 3px sombra:no
+A       Inventario2                          outline:true rgb(139, 184, 140) 3px sombra:no
+A       Ventas                               outline:true rgb(139, 184, 140) 3px sombra:no
+A       Clientes                             outline:true rgb(139, 184, 140) 3px sombra:no
+A       Caja                                 outline:true rgb(139, 184, 140) 3px sombra:no
+A       Conoce tu sistema                    outline:true rgb(139, 184, 140) 3px sombra:no
+INPUT   Buscar en esta sección               outline:true rgb(147, 186, 144) 2px sombra:no
+BUTTON  Ver alertas de stock                 outline:true rgb(139, 184, 140) 3px sombra:no
+BUTTON  Cerrar sesión                        outline:true rgb(139, 184, 140) 3px sombra:no
+BUTTON  Nueva venta                          outline:true rgb(139, 184, 140) 3px sombra:no
+SELECT  Período de consulta                  outline:true rgb(147, 186, 144) 2px sombra:no
+A       Ver ventas                           outline:true rgb(139, 184, 140) 3px sombra:no
+BUTTON  Ver constancia V-40                  outline:true rgb(139, 184, 140) 3px sombra:no
+BUTTON  Ver constancia V-39                  outline:true rgb(139, 184, 140) 3px sombra:no
+BUTTON  Ver constancia V-38                  outline:true rgb(139, 184, 140) 3px sombra:no
+BUTTON  Ver constancia V-37                  outline:true rgb(139, 184, 140) 3px sombra:no
+BUTTON  Ver constancia V-36                  outline:true rgb(139, 184, 140) 3px sombra:no
+A       Anticípate a tu próxima reposición   outline:true rgb(139, 184, 140) 3px sombra:no
+BODY    Ppaso.Gestión que avanzaPaso Sneake  outline:false rgb(36, 60, 50) 3px sombra:no
+A       Resumen general                      outline:true rgb(139, 184, 140) 3px sombra:no
+A       Productos                            outline:true rgb(139, 184, 140) 3px sombra:no
+A       Inventario2                          outline:true rgb(139, 184, 140) 3px sombra:no
+A       Ventas                               outline:true rgb(139, 184, 140) 3px sombra:no
+A       Clientes                             outline:true rgb(139, 184, 140) 3px sombra:no
+A       Caja                                 outline:true rgb(139, 184, 140) 3px sombra:no
+A       Conoce tu sistema                    outline:true rgb(139, 184, 140) 3px sombra:no
+INPUT   Buscar en esta sección               outline:true rgb(147, 186, 144) 2px sombra:no
+BUTTON  Ver alertas de stock                 outline:true rgb(139, 184, 140) 3px sombra:no
+BUTTON  Cerrar sesión                        outline:true rgb(139, 184, 140) 3px sombra:no
