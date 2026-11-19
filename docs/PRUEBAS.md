@@ -35,23 +35,9 @@ El diagnóstico comprueba runtime, módulo SQLite, archivos, escritura y puerto.
 18. Límites de fecha de Lima: incluye 05:00 UTC y excluye 05:00 UTC del día siguiente.
 19. Persistencia y ausencia de nueva siembra al reabrir la base.
 20. Presentación neutral de conceptos del historial inicial de versiones anteriores, sin alterar sus registros ni motivos personalizados.
-
-### Regresión de hallazgos (`tests/hallazgos.test.mjs`, desde 07/11/2026)
-
-Una prueba por hallazgo de `docs/PRUEBAS_DESTRUCTIVAS.md`: C1, C2, C3 (venta y compra), A1, A2, A4, A5, A6, M1/M3/M4/B1, M2, M5 y B2/B3. Las 13 fallan en `v1.2.0-base` y pasan en la versión actual.
-
-Cuatro pruebas de `erp.test.mjs` se ajustaron porque el comportamiento cambió a propósito, sin quitar comprobaciones:
-
-- Reportes: el rango usa fechas relativas a hoy y se agregó que un rango de 100 años se rechace (B2).
-- Recepción de compra: se espera el costo promedio en lugar del último costo (A1).
-- Contraseña con espacios: ahora incluye letras y números (M5).
-- Cierre con diferencia: envía la nota que ahora es obligatoria (A5).
-
-### Revisión (`tests/revision.test.mjs`, desde 07/11/2026)
-
-7 pruebas para los defectos R1 a R4, R8 y R9 encontrados en la revisión con Claude Code. Fallaron antes de la corrección (las de R1, R2, R3 y la primera de R4) y pasan ahora. Después se agregaron R8 (falló antes de corregir) y R9 (de control). En total `npm test` ejecuta 40 pruebas.
-
-Las pruebas destructivas se repiten con `scripts/ataque.mjs` (ver `docs/PRUEBAS_DESTRUCTIVAS.md`). Resultados y fechas en `registro/CASOS_PRUEBA.md`.
+21. Permiso individual de caja: asignar y retirar, revocar sesiones, limitar saldo/historial/mutaciones y conservar las ventas del vendedor.
+22. Actualización de SQLite anterior: conservar stock, ventas y acceso de los vendedores existentes. Inicializar las constancias con los datos disponibles al migrar y verificar que reabrir la base conserva esas constancias y los permisos modificados.
+23. Constancia e historial: conservar los datos de una venta al editar cliente, vendedor y variante. Las siguientes ventas reflejan los datos nuevos.
 
 Los resultados de la última ejecución y la revisión visual se conservan en `AVANCE.md`.
 
@@ -63,6 +49,7 @@ Los resultados de la última ejecución y la revisión visual se conservan en `A
 - Crear compra con varias líneas; revisar total; recibir una única vez.
 - Carrito: añadir, aumentar, disminuir, eliminar y confirmar; verificar constancia.
 - Abrir/cerrar caja y comprobar diferencia; tarjeta no suma efectivo.
+- Crear un vendedor sin permiso de caja, comprobar el menú y registrar una venta. Otorgar el permiso como administrador y comprobar Caja al volver a iniciar sesión.
 - Reportes: cambiar fechas y descargar CSV de las cuatro vistas.
 - Verificar impresión/PDF desde navegador.
 - Revisar diseño con ancho móvil, menú lateral, formularios y tablas desplazables.

@@ -1,12 +1,14 @@
 # PASO · ERP académico para una tienda de zapatillas
 
-**Código fuente editable · versión 1.2.0.** Abre la carpeta completa en tu editor y ejecuta los comandos desde la terminal. Consulta [la guía de desarrollo](docs/DESARROLLO.md) para modificar el sistema en equipo.
+**Código fuente editable · versión 1.3.0.** Abre la carpeta completa en tu editor y ejecuta los comandos desde la terminal. Consulta [la guía de desarrollo](docs/DESARROLLO.md) para modificar el sistema en equipo.
 
 Sistema web local para una sola tienda. Incluye inicio de sesión, tres roles, productos por talla/color, inventario, clientes, proveedores, compras y recepción, ventas, constancias internas, caja y reportes CSV.
 
-El alcance proviene del documento académico `TareaSemana4.docx` (RF01–RF12). La versión 1.2.0 fue desarrollada por un integrante del equipo con apoyo de IA; desde el 07/11/2026 el proyecto continúa de forma independiente en este repositorio (ver `docs/CONTEXTO.md` y `CHANGELOG.md`).
+Se tomó como referencia funcional Delvet V4 y como alcance el documento `TareaSemana4.docx`. Los proyectos Delvet no fueron modificados ni se copiaron sus datos o credenciales.
 
-**¿Recibiste este proyecto en un ZIP?** Empieza por [LEEME_PRIMERO.md](LEEME_PRIMERO.md), abre [GUIA_RAPIDA.html](GUIA_RAPIDA.html) en tu navegador y consulta la [instalación en otra PC](docs/INSTALACION_OTRA_PC.md). El proyecto se puede extraer en cualquier carpeta propia; no depende de una letra de disco concreta.
+**¿Recibiste este proyecto en un ZIP?** Empieza por [LEEME_PRIMERO.md](LEEME_PRIMERO.md), abre [GUIA_RAPIDA.html](GUIA_RAPIDA.html) en tu navegador y consulta la [instalación en otra PC](docs/INSTALACION_OTRA_PC.md). El proyecto se puede extraer en cualquier carpeta propia; no depende de la unidad `D:`.
+
+Si recibiste el ZIP con `Instalar-PASO-ERP.exe`, usa la [guía del instalador de Windows](docs/INSTALADOR_WINDOWS.md). Este paquete incluye Node.js para equipos que lo necesiten.
 
 ## Iniciar
 
@@ -40,16 +42,15 @@ Si PowerShell bloquea `npm.ps1`, puedes iniciar directamente con `node server/se
 
 Los botones de demostración del login completan los campos. Luego se debe pulsar **Entrar a mi tienda**. Son cuentas ficticias para la presentación local.
 
-Estas cuentas solo existen en modo demo. Para publicar el sistema se usa `NODE_ENV=production` (o `PASO_DEMO=false`) con `ADMIN_EMAIL` y `ADMIN_PASSWORD`; así se crea únicamente ese administrador y el login no muestra cuentas. Las variables están explicadas en `.env.example`.
-
 ## Qué puedes demostrar
 
 - Autenticación real con contraseñas derivadas mediante scrypt y sesión en cookie HttpOnly.
 - Administrador: catálogo, usuarios, proveedores y todas las operaciones.
-- Vendedor: catálogo, consulta de stock, clientes, ventas y caja.
+- Vendedor: catálogo, consulta de stock, clientes y ventas. El administrador asigna el permiso de caja desde Usuarios y roles. La cuenta de prueba de vendedor lo tiene habilitado.
 - Almacén: catálogo, consulta y ajustes de stock, recepción de compras.
 - Compra pendiente → recepción → entrada de inventario, una única vez.
 - Venta → validación y descuento de stock → constancia → ingreso en caja si el pago es en efectivo.
+- Las constancias muestran los datos de cliente, vendedor y variante guardados al confirmar la venta.
 - Apertura → ingresos/egresos → cierre con comparación de contado y esperado.
 - Reportes por fechas de Lima: ventas, productos vendidos, margen bruto, existencias, mínimos y movimientos de caja.
 

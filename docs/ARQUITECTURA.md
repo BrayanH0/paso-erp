@@ -12,7 +12,7 @@ Servidor Node.js 22.14+ (node:http)
 SQLite (node:sqlite) → data/erp.sqlite
 ```
 
-No hay dependencias npm externas ni paso de compilación. La aplicación funciona sin conexión a internet después de disponer de Node.
+No hay dependencias npm externas ni paso de compilación. La aplicación funciona sin conexión a internet después de disponer de Node. Los archivos de Delvet son referencias y no forman parte del runtime.
 
 ## Estructura
 
@@ -45,24 +45,15 @@ docs/             Guías de continuidad y presentación
 
 | Entidad | Relaciones y responsabilidad |
 | --- | --- |
-| `users` / `sessions` | Usuario con rol/estado; sesiones con vencimiento, vinculadas al usuario. |
+| `users` / `sessions` | Usuario con rol, estado y permiso individual de caja (`cash_access`) para vendedores; sesiones con vencimiento. |
 | `products` | Una variante por SKU con stock, costo y precio en céntimos. |
 | `customers` | Cliente opcional de una venta. Cliente general no requiere registro. |
 | `suppliers` | Proveedor de compras. |
 | `purchases` / `purchase_items` | Cabecera y líneas; pendiente/recibida, fecha de recepción. |
-| `sales` / `sale_items` | Cabecera y líneas con precio y costo históricos, cliente, vendedor y caja. |
+| `sales` / `sale_items` | Cabecera y líneas con precio, costo y datos de constancia guardados al vender, además de los vínculos a cliente, vendedor, producto y caja. |
 | `stock_movements` | Variación de stock y motivo; referencia a compra o venta cuando corresponda. |
 | `cash_sessions` | Fondo, apertura, cierre, esperado, contado y diferencia. Índice asegura una sola abierta. |
 | `cash_movements` | Ventas en efectivo, otros ingresos y egresos de la caja. |
-| `sale_voids` / `purchase_cancellations` | Anulación con usuario, motivo y fecha. La venta o compra no se borra. |
-
-Desde v1.3.0 `sale_items` y `purchase_items` guardan una copia de SKU, marca, modelo, talla y color para que editar el catálogo no cambie el historial. `users.can_cash` indica si un vendedor opera la caja y `cash_sessions.close_note` guarda la explicación de una diferencia. Hay un índice único por marca, modelo, talla y color.
-
-Al migrar una base 1.2.0, la copia histórica se rellena con los datos que el producto tiene en ese momento: si se editó antes de migrar, el valor original ya no existe y no se puede recuperar. Si la base tiene variantes duplicadas, el índice único se reintenta en cada arranque y la consola indica qué SKU unificar.
-
-Una anulación de venta devuelve el stock como movimiento `adjustment` con `sale_id` y el efectivo como `expense`; ambos llevan el motivo "Anulación V-xxxx". `TRUST_PROXY=true` confía en la cabecera `X-Forwarded-For`, así que solo debe activarse cuando hay un proxy real delante.
-
-Los cambios de esquema se hacen con migraciones en `server/database.mjs` (`PRAGMA user_version`). Cada migración corre una sola vez al abrir la base.
 
 Importes enteros evitan errores de coma flotante en sumas. La API recibe importes en soles al crear productos, compras y movimientos; valida y convierte a céntimos. Las respuestas monetarias son en céntimos, formateados en frontend. Los IDs son enteros.
 
@@ -71,6 +62,8 @@ Importes enteros evitan errores de coma flotante en sumas. La API recibe importe
 Venta: `BEGIN IMMEDIATE` → verificar ID de operación → caja del día y stock → cabecera/detalles → descuento de stock → kardex → efectivo si corresponde → `COMMIT`. Ante error se ejecuta `ROLLBACK` y nada queda a medias.
 
 La venta usa `request_id` más una huella del contenido para evitar duplicados al reintentar. La recepción de compra verifica su estado dentro de la transacción. El servidor no confía en precios ni totales enviados desde el navegador.
+
+La venta guarda el nombre y documento del cliente, el nombre del vendedor y los datos de cada variante. La constancia y el historial consultan esos datos guardados. Al abrir una base anterior, SQLite toma los datos disponibles en ese momento para sus constancias. El precio, costo y total históricos se conservan.
 
 Las operaciones SQLite son síncronas y breves. Este diseño está dimensionado para la demostración de una tienda; no pretende atender carga empresarial alta.
 
@@ -81,8 +74,9 @@ Las operaciones SQLite son síncronas y breves. Este diseño está dimensionado 
 - Cookie HttpOnly, SameSite=Strict y Path=/; Secure opcional con `COOKIE_SECURE=true` al usar HTTPS.
 - Comprobación de origen en mutaciones y política de contenido para recursos del mismo servidor.
 - Bloqueo temporal de 15 minutos después de 8 intentos fallidos por cuenta/IP y límite adicional por IP. Este contador es en memoria y se reinicia con el proceso.
-- Usuarios desactivados o con contraseña/rol modificado pierden sus sesiones. No hay registro público.
+- La desactivación y los cambios de contraseña, rol o permiso de caja revocan las sesiones del usuario afectado. No hay registro público.
 - Roles definidos en `auth.mjs`; validación obligatoria de mutaciones en `domain.mjs`.
+- Al abrir una base anterior, SQLite agrega `cash_access` y conserva el acceso que ya tenían los vendedores. Los vendedores nuevos empiezan sin permiso salvo que el administrador se lo asigne. La cuenta de prueba se crea con permiso.
 
 No se guardan sesiones, contraseñas ni base de datos en localStorage. Esta versión no implementa recuperación por email, MFA ni administración de sesiones desde pantalla.
 
@@ -94,6 +88,8 @@ Diferencia = efectivo contado − esperado
 ```
 
 Tarjetas/transferencias son ventas, pero no efectivo físico. Un egreso no puede superar el saldo esperado. Una caja de otra fecha puede cerrarse, pero debe abrirse la caja de hoy para registrar nuevas ventas o movimientos.
+
+La API entrega fondo, movimientos y cierre de caja al administrador y a vendedores autorizados. Al iniciar una venta, el vendedor consulta si la caja permite vender. La confirmación comprueba la caja otra vez dentro de la transacción.
 
 Timestamps guardados en ISO UTC. Consultas de negocio y pantallas usan America/Lima (UTC−05). Los reportes convierten el rango inclusivo a `[desde 05:00 UTC, día posterior a hasta 05:00 UTC)`. El stock de reportes es actual; no representa un corte histórico.
 
@@ -110,14 +106,12 @@ Timestamps guardados en ISO UTC. Consultas de negocio y pantallas usan America/L
 | POST | `/api/purchases` | Compra pendiente. |
 | GET / POST | `/api/purchases/:id` / `/api/purchases/:id/receive` | Detalle/recepción. |
 | POST / GET | `/api/sales` / `/api/sales/:id` | Venta/detalle. |
+| GET | `/api/sales/availability` | Disponibilidad de caja para registrar ventas. Devuelve `ready` y `message`. |
 | POST | `/api/cash/open`, `/api/cash/movements`, `/api/cash/close` | Operaciones de caja. |
-| POST | `/api/sales/:id/void` | Anular venta (admin, motivo, caja abierta). |
-| POST | `/api/purchases/:id/cancel` | Anular compra pendiente (admin, motivo). |
-| GET | `/api/config` | Indica si el sistema está en modo demo. |
 
 ## Configuración y publicación
 
-`HOST`, `PORT`, `DB_PATH`, `COOKIE_SECURE`, `PASO_DEMO`, `NODE_ENV`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` y `TRUST_PROXY` son variables de proceso. `.env.example` es orientativo; `npm start` no carga `.env` automáticamente. Si se usa archivo: `node --env-file=.env server/server.mjs`.
+`HOST`, `PORT`, `DB_PATH`, `COOKIE_SECURE` son variables de proceso. `.env.example` es orientativo; `npm start` no carga `.env` automáticamente. Si se usa archivo: `node --env-file=.env server/server.mjs`.
 
 Entrega local en esta PC. No se creó un Site alojado ni se publicaron bases o credenciales. Una publicación futura requerirá un host compatible con Node y disco persistente, HTTPS y sustituir las cuentas de demostración. Cloudflare Workers no ejecuta este servidor Node/SQLite local directamente; requeriría adaptación.
 

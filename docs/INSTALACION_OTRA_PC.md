@@ -1,13 +1,13 @@
 # Instalación en otra PC
 
-Versión de entrega: **1.2.0**, preparada el **30 de octubre de 2026**. Se distribuye código fuente editable; el arranque y las verificaciones se realizan desde consola.
+Versión de entrega: **1.3.0**, preparada el **15 de noviembre de 2026**. Se distribuye código fuente editable; el arranque y las verificaciones se realizan desde consola.
 
 ## 1. Requisitos
 
 - Una PC donde puedas instalar y ejecutar Node.js y guardar archivos.
 - **Node.js LTS 22.14 o posterior con el módulo `node:sqlite` disponible**. Versión efectivamente utilizada para las verificaciones de esta entrega: 22.14.0.
 - Navegador actualizado: Edge, Chrome o Firefox.
-- Permiso de escritura en la carpeta extraída. El proyecto no necesita una letra de disco concreta.
+- Permiso de escritura en la carpeta extraída. El proyecto no necesita una unidad `D:`.
 
 Descarga Node desde [nodejs.org/en/download](https://nodejs.org/en/download). Elige una versión **LTS**, tu sistema operativo y la arquitectura correspondiente a tu PC. En Windows, el instalador `.msi` permite instalar Node y agregarlo al PATH. No es necesario activar la instalación opcional de herramientas para compilar módulos nativos.
 
@@ -129,4 +129,4 @@ Las pruebas automáticas usan bases temporales; no alteran `data/erp.sqlite`. `t
 
 Incluye código fuente, archivos estáticos, scripts, pruebas, guías `.md`, guía HTML, plantilla `.env.example`, `TareaSemana4.docx` y `CONTENIDO-SHA256.txt` para verificar sus archivos.
 
-No incluye Node, `node_modules`, una base SQLite existente, sesiones de la PC original, `.env` reales ni salidas de pruebas. El sitio no está alojado en internet; se ejecuta localmente.
+No incluye Node, `node_modules`, carpetas Delvet, una base SQLite existente, sesiones de la PC original, `.env` reales ni salidas de pruebas. El sitio no está alojado en internet; se ejecuta localmente.

@@ -15,9 +15,9 @@ Guía para conocer el ERP y demostrarlo a un compañero o docente. Tiempo orient
 | Compras | Registrar órdenes pendientes y recibir mercadería una única vez. | Administrador crea; administrador/almacén reciben |
 | Ventas | Carrito, cantidades, medios de pago, validación de stock e historial. | Administrador, vendedor |
 | Constancia | Consultar detalle e imprimir o guardar como PDF desde el navegador. | Administrador, vendedor |
-| Caja | Abrir, registrar ingresos/egresos, cerrar y comparar contado/esperado. | Administrador, vendedor |
+| Caja | Abrir, registrar ingresos/egresos, cerrar y comparar contado/esperado. | Administrador, vendedor autorizado |
 | Reportes | Filtrar ventas/caja por fechas; consultar más vendidos, stock y mínimos; exportar CSV. | Administrador |
-| Usuarios | Crear cuentas, cambiar rol, contraseña o estado. | Administrador |
+| Usuarios | Crear cuentas, cambiar rol, contraseña o estado y asignar permiso de caja. | Administrador |
 
 ## Preparación
 
@@ -58,7 +58,7 @@ También puedes demostrar recepción usando la compra inicial `C-0001`: suma 10 
 ### C. Registrar una venta
 
 1. Cerrar sesión y entrar como **vendedor**: `ventas@paso.pe` / `Ventas123!`.
-2. Comprobar que aparecen Ventas, Clientes y Caja; no aparecen Usuarios ni Reportes.
+2. Comprobar que aparecen Ventas, Clientes y Caja. La cuenta indicada tiene permiso de caja.
 3. Pulsar **Nueva venta**, buscar `Campus académico` y agregar **2 pares**.
 4. Seleccionar **Cliente general** o un cliente registrado y pago **Efectivo**.
 5. Revisar el importe de **S/ 300.00** y confirmar.
@@ -103,6 +103,7 @@ La constancia permite abrir el diálogo de impresión y seleccionar Guardar como
 | Registrar otro SKU idéntico | Se informa que ya existe. |
 | Ajustar −99 sobre un stock menor | Se rechaza porque dejaría stock negativo. |
 | Vender sin una caja abierta del día | Se pide abrir la caja correcta. |
+| Crear un vendedor con **Permiso de caja → Sin acceso** | Puede vender con la caja del día abierta. Su menú no muestra Caja. |
 | Venta con tarjeta o transferencia | Cuenta como venta y descuenta stock; no aumenta el efectivo físico. |
 | Desactivar un usuario de prueba desde administrador | No puede ingresar y se revocan sus sesiones existentes. |
 | Desactivar tu propia cuenta administradora | Se rechaza para mantener acceso administrativo. |

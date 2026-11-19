@@ -1,6 +1,6 @@
 # PASO ERP — código fuente editable
 
-Este paquete contiene todo el código de la interfaz y del servidor, pruebas y guías. Abre la carpeta completa en Visual Studio Code u otro editor para modificarlo. Se ejecuta con comandos de consola y no depende de carpetas externas.
+Este paquete contiene todo el código de la interfaz y del servidor, pruebas y guías. Abre la carpeta completa en Visual Studio Code u otro editor para modificarlo. Se ejecuta con comandos de consola y no depende de las carpetas de Delvet.
 
 ## Arranque rápido en Windows
 

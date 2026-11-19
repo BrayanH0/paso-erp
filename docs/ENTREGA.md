@@ -1,11 +1,13 @@
 # Entrega para compartir
 
+En Windows de 64 bits se puede usar `PASO-ERP-1.3.0-instalar-Windows.zip`, que incluye el asistente, el código editable y los MSI oficiales de Node.js. Comparte el manual de usuario PDF como archivo separado. [Guía del instalador](INSTALADOR_WINDOWS.md).
+
 ## Identificación
 
 - Proyecto: PASO ERP académico para una tienda de zapatillas.
-- Versión del código: **1.2.0**.
-- Fecha: **30 de octubre de 2026**, America/Lima.
-- Archivo: `PASO-ERP-1.2.0-fuente.zip`.
+- Versión del código: **1.3.0**.
+- Fecha: **15 de noviembre de 2026**, America/Lima.
+- Archivo: `PASO-ERP-1.3.0-fuente.zip`.
 - Carpeta de primer nivel al extraer: **`PASO-ERP/`**.
 - Empezar por **`LEEME_PRIMERO.md`** o la guía visual **`GUIA_RAPIDA.html`**.
 
@@ -45,17 +47,17 @@ Las comprobaciones se realizan sobre los archivos fuente. La prueba de entrega i
 
 Para verificar una distribución, extraer el ZIP a una carpeta nueva, comprobar los hashes y ejecutar estos comandos desde esa copia. El estado concreto de esta entrega se registra en `AVANCE.md`.
 
-La versión 1.2.0 elimina los lanzadores y documenta la ejecución por consola y el trabajo en equipo. Conserva las cuentas de prueba y la presentación neutral de la interfaz.
+La versión 1.3.0 incorpora el permiso individual de caja para vendedores y mantiene los datos históricos de las constancias. Se inicia desde consola y conserva las cuentas de prueba.
 
 ## Generar otro ZIP
 
 Desde PowerShell, dentro del proyecto:
 
 ```powershell
-& .\scripts\crear-entrega.ps1 -Nombre 'PASO-ERP-1.2.0-fuente.zip'
+& .\scripts\crear-entrega.ps1
 ```
 
-Si el nombre ya existe, el script se detiene para conservar la entrega previa. Elegir otro, por ejemplo `PASO-ERP-revision-2.zip`. Este script no es necesario para usar el ERP.
+El script toma la versión de `package.json`. Si el nombre ya existe, se detiene para conservar la entrega previa. Elegir otro, por ejemplo `PASO-ERP-revision-2.zip`. Este script no es necesario para usar el ERP.
 
 La salida queda en `entrega/`. Se usa una lista permitida de archivos y directorios. El manifiesto se genera dentro del ZIP y se crea un archivo `.zip.sha256` al lado para comprobar el contenedor.
 
@@ -64,7 +66,7 @@ La salida queda en `entrega/`. Se usa una lista permitida de archivos y director
 Comparar el hash del ZIP recibido con el archivo `.sha256` proporcionado:
 
 ```powershell
-Get-FileHash -LiteralPath '.\PASO-ERP-1.2.0-fuente.zip' -Algorithm SHA256
+Get-FileHash -LiteralPath '.\PASO-ERP-1.3.0-fuente.zip' -Algorithm SHA256
 ```
 
 `CONTENIDO-SHA256.txt` contiene líneas `hash  ruta/relativa`, calculadas sobre los bytes de los archivos. Si una comprobación no coincide, volver a copiar el ZIP original antes de instalar. Un hash detecta modificaciones o errores de copia; no es una firma de autoría.
