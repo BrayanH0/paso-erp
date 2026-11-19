@@ -14,7 +14,7 @@ const roleNames = {admin:'Administrador',seller:'Vendedor',warehouse:'Almacén'}
 const movementNames = {initial:'Carga inicial',sale:'Venta',purchase:'Compra',adjustment:'Ajuste',income:'Ingreso',expense:'Egreso'};
 const pages = {dashboard:['Resumen general','grid'],products:['Productos','shoe'],inventory:['Inventario','box'],sales:['Ventas','cart'],customers:['Clientes','users'],purchases:['Compras','bag'],suppliers:['Proveedores','truck'],cash:['Caja','wallet'],reports:['Reportes','chart'],users:['Usuarios y roles','shield'],help:['Guía del sistema','help']};
 const state = {user:null,data:null,route:'dashboard',search:'',tab:'all',period:'7',from:day(new Date(Date.now()-6*86400000)),to:day(),report:null,cart:[],cartRequest:null,busy:false};
-const brand = () => '<div class="brand"><span class="brand-mark">P</span><div><div class="brand-name">paso<span style="color:#9fbd7e">.</span></div><div class="brand-sub">Gestión que avanza</div></div></div>';
+const brand = () => '<div class="brand"><span class="brand-mark">P</span><div><div class="brand-name">paso<span style="color:#799e51">.</span></div><div class="brand-sub">Gestión que avanza</div></div></div>';
 const badge = (label,color='',dot=false) => `<span class="badge ${color}">${dot?'<i class="dot"></i>':''}${e(label)}</span>`;
 const button = (label,action,ic='plus',cls='primary',extra='') => `<button type="button" class="btn ${cls}" data-action="${action}" ${extra}>${icon(ic)}${e(label)}</button>`;
 const empty = (title='No hay registros',copy='Los nuevos registros aparecerán aquí.',ic='box') => `<div class="empty">${icon(ic)}<strong>${e(title)}</strong>${e(copy)}</div>`;
@@ -34,7 +34,7 @@ async function api(path,body,method='POST') {
   try { result=await response.json(); } catch { throw new Error('El servidor devolvió una respuesta inesperada.'); }
   if (!response.ok) {
     if (response.status===401 && !path.includes('/auth/login')) { state.user=null;state.data=null;if(modal.open)modal.close();renderLogin(); }
-    throw new Error(result.error || 'No se pudo completar la operación.');
+    throw Object.assign(new Error(result.error || 'No se pudo completar la operación.'),{status:response.status});
   }
   return result;
 }
@@ -312,8 +312,14 @@ async function showReceipt(id) {
   openModal('Constancia de venta','Documento de uso interno de la tienda.',`<div class="modal-body"><article class="receipt"><header class="receipt-brand">${brand()}<p>Paso Sneakers · Tienda principal, Lima</p><p><strong>CONSTANCIA INTERNA V-${String(sale.id).padStart(4,'0')}</strong></p></header><div class="receipt-meta"><div><strong>Cliente</strong>${e(sale.customer_name)}${sale.customer_document?`<br>${e(sale.customer_document)}`:''}</div><div><strong>Fecha / hora</strong>${dateLabel(sale.created_at,true)} · Lima</div><div><strong>Atendido por</strong>${e(sale.seller_name)}</div><div><strong>Medio de pago</strong>${paymentNames[sale.payment_method]}</div></div><table class="data-table"><thead><tr><th>Detalle</th><th>Cant.</th><th>P. unit.</th><th>Importe</th></tr></thead><tbody>${sale.items.map(i=>`<tr><td class="strong">${e(i.brand)} ${e(i.model)}<span class="cell-sub">Talla ${e(i.size)} · ${e(i.color)}</span></td><td>${i.quantity}</td><td>${money(i.unit_price)}</td><td>${money(i.unit_price*i.quantity)}</td></tr>`).join('')}</tbody></table><div class="receipt-total">Total pagado<strong>${money(sale.total)}</strong></div><p class="receipt-disclaimer">Gracias por dar tu siguiente paso con nosotros.<br>Constancia interna sin valor de comprobante tributario.<br>Moneda: soles (PEN)</p></article></div>`,button('Cerrar','close-modal','close','')+button('Imprimir / guardar PDF','print','print','primary'),true);
 }
 function csvCell(value) {
-  let text=String(value??'');if(/^[\s]*[=+@\-]/.test(text))text="'"+text;
+  // DEF-02: los números válidos (incluidos los negativos) no se neutralizan; el resto del texto sí.
+  let text=String(value??'');if(!/^-?\d+(\.\d+)?$/.test(text)&&/^[\s]*[=+@\-]/.test(text))text="'"+text;
   return `"${text.replace(/"/g,'""')}"`;
+}
+// DEF-05: fecha y hora de negocio en Lima para los CSV (DD/MM/AAAA HH:mm).
+function limaDateTime(iso) {
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(iso)).map(p=>[p.type,p.value]));
+  return `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}`;
 }
 function downloadCSV(name,headers,rows) {
   const csv='\uFEFF'+[headers,...rows].map(row=>row.map(csvCell).join(';')).join('\r\n');
@@ -322,9 +328,9 @@ function downloadCSV(name,headers,rows) {
 }
 function exportReport(sales=false) {
   const r=state.report;
-  if(sales)return downloadCSV('ventas',['Constancia','Fecha UTC','Cliente','Medio de pago','Total PEN'],r.sales.filter(s=>match(`V-${String(s.id).padStart(4,'0')}`,s.customer_name,s.seller_name,paymentNames[s.payment_method])).map(s=>[`V-${String(s.id).padStart(4,'0')}`,s.created_at,s.customer_name,paymentNames[s.payment_method],(s.total/100).toFixed(2)]));
+  if(sales)return downloadCSV('ventas',['Constancia','Fecha (Lima)','Cliente','Medio de pago','Total PEN'],r.sales.filter(s=>match(`V-${String(s.id).padStart(4,'0')}`,s.customer_name,s.seller_name,paymentNames[s.payment_method])).map(s=>[`V-${String(s.id).padStart(4,'0')}`,limaDateTime(s.created_at),s.customer_name,paymentNames[s.payment_method],(s.total/100).toFixed(2)]));
   if(state.tab==='all')downloadCSV('mas-vendidos',['Marca','Modelo','Talla','Color','Pares vendidos','Ventas PEN','Margen bruto PEN'],r.top.filter(p=>match(p.model,p.brand,p.size,p.color)).map(p=>[p.brand,p.model,p.size,p.color,p.quantity,(p.revenue/100).toFixed(2),(p.margin/100).toFixed(2)]));
-  else if(state.tab==='cash-report')downloadCSV('caja',['Fecha UTC','Caja','Tipo','Motivo','Importe PEN','Responsable'],r.movements.filter(m=>match(m.reason,m.user_name,movementNames[m.type])).map(m=>[m.created_at,m.session_id,movementNames[m.type],m.reason,((m.type==='expense'?-1:1)*m.amount/100).toFixed(2),m.user_name]));
+  else if(state.tab==='cash-report')downloadCSV('caja',['Fecha (Lima)','Caja','Tipo','Motivo','Importe PEN','Responsable'],r.movements.filter(m=>match(m.reason,m.user_name,movementNames[m.type])).map(m=>[limaDateTime(m.created_at),m.session_id,movementNames[m.type],m.reason,((m.type==='expense'?-1:1)*m.amount/100).toFixed(2),m.user_name]));
   else downloadCSV(state.tab==='low'?'stock-minimo':'existencias',['SKU','Marca','Modelo','Talla','Color','Stock','Stock mínimo','Costo PEN','Precio PEN'],r.stock.filter(p=>(state.tab!=='low'||p.stock<=p.min_stock)&&match(p.brand,p.model,p.sku,p.size,p.color)).map(p=>[p.sku,p.brand,p.model,p.size,p.color,p.stock,p.min_stock,(p.cost/100).toFixed(2),(p.price/100).toFixed(2)]));
 }
 function setBusy(busy) {state.busy=busy;document.querySelectorAll('button[type=submit]').forEach(b=>{b.disabled=busy;});}
@@ -360,7 +366,14 @@ document.addEventListener('submit',async event=>{
       openModal('Cierre de caja registrado','El resultado quedó guardado en el historial.',`<div class="modal-body close-result">${icon('check')}<h3>${result.difference===0?'Tu caja está cuadrada.':'Hay una diferencia registrada.'}</h3><p>Esperado: <strong>${money(result.expected)}</strong><br>Contado: <strong>${money(result.counted)}</strong><br>Diferencia: <strong>${money(result.difference)}</strong></p></div>`,button('Entendido','close-modal','check','primary'));
     } else if(type==='sale') {
       if(!state.cart.length)throw new Error('Agrega al menos un producto a la venta.');
-      const result=await api('/sales',{items:state.cart,customer_id:values.customer_id?Number(values.customer_id):null,payment_method:values.payment_method,request_id:state.cartRequest});
+      // DEF-01: se envía el total que ve el vendedor; si el precio cambió, el servidor responde 409 y se actualiza el carrito.
+      const expected_total=state.cart.reduce((s,item)=>s+item.quantity*state.data.products.find(p=>p.id===item.product_id).price,0);
+      let result;
+      try {result=await api('/sales',{items:state.cart,customer_id:values.customer_id?Number(values.customer_id):null,payment_method:values.payment_method,request_id:state.cartRequest,expected_total});}
+      catch(error) {
+        if(error.status===409&&/precio/.test(error.message)) {state.data=await api(`/bootstrap?${periodQuery()}`);renderCart();}
+        throw error;
+      }
       modal.close();state.cart=[];
       try {await refresh();await showReceipt(result.id);toast('Venta registrada. Inventario y caja actualizados.');}catch(error){toast(`Venta V-${String(result.id).padStart(4,'0')} registrada. ${error.message}`,true);}
     } else if(type==='report-range') {

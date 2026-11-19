@@ -94,6 +94,11 @@ export function receivePurchase(db,user,id) {
     const p = row(db,'purchases',id);
     if (p.status !== 'pending') throw new AppError('Esta compra ya fue recibida.',409);
     const items = db.prepare('SELECT * FROM purchase_items WHERE purchase_id=?').all(p.id);
+    // DEF-04: no se recibe mercadería de una variante desactivada después de comprarla.
+    for (const item of items) {
+      const product = db.prepare('SELECT active,model,size,color FROM products WHERE id=?').get(item.product_id);
+      if (!product?.active) throw new AppError(`La variante ${product?.model ?? ''}, talla ${product?.size ?? ''}, ${product?.color ?? ''}, está desactivada. Reactívala antes de recibir la compra.`);
+    }
     for (const item of items) {
       db.prepare('UPDATE products SET stock=stock+?,cost=? WHERE id=?').run(item.quantity,item.unit_cost,item.product_id);
       db.prepare("INSERT INTO stock_movements(product_id,user_id,type,quantity,reason,purchase_id,created_at) VALUES(?,?,'purchase',?,?,?,?)").run(item.product_id,user.id,item.quantity,`Recepción C-${String(p.id).padStart(4,'0')}`,p.id,now());
@@ -148,6 +153,12 @@ export function createSale(db,user,body) {
       return {...item,product:p};
     });
     if (!Number.isSafeInteger(total) || total <= 0 || total > 1000000000) throw new AppError('El total de la venta no es válido.');
+    // DEF-01: si el navegador informa el total que vio el vendedor y el precio cambió, no se registra la venta.
+    if (body.expected_total !== undefined && body.expected_total !== null) {
+      const expected = Number(body.expected_total);
+      if (!Number.isSafeInteger(expected) || expected < 0) throw new AppError('El total mostrado no es válido.');
+      if (expected !== total) throw new AppError(`El precio de uno o más productos cambió. Nuevo total: S/ ${(total/100).toFixed(2)}. Revisa el carrito y confirma de nuevo.`,409);
+    }
     const at = now();
     const id = Number(db.prepare(`INSERT INTO sales(customer_id,user_id,cash_session_id,payment_method,total,request_id,request_hash,created_at,customer_name,customer_document,seller_name)
       VALUES(?,?,?,?,?,?,?,?,?,?,?)`).run(customerId,user.id,cash.id,payment,total,requestId,fingerprint,at,customer?.name ?? 'Cliente general',customer?.document ?? '',user.name).lastInsertRowid);
