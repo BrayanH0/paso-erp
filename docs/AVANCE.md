@@ -1,17 +1,49 @@
 # Estado del proyecto
 
-## Correcciones de hallazgos: 7 de noviembre de 2026 (Lima)
+## Instalador de Windows y manual de usuario — 15 de noviembre de 2026 (Lima)
 
-Versión 1.3.0, publicada con la etiqueta `v1.3.0` el 07/11/2026. Continuación a cargo de Brayan Huamani con apoyo de Claude.
+- Se preparó `PASO-ERP-1.3.0-instalar-Windows.zip` con el asistente `Instalar-PASO-ERP.exe`, el código fuente editable y los MSI oficiales de Node.js 24.22.3 LTS para x64 y ARM64. La comprobación de Node, npm y SQLite se hace antes de terminar la instalación. Si falta una versión compatible, el asistente ejecuta el MSI correspondiente con los archivos incluidos.
+- Se verificaron el SHA-256 del ZIP, los dos hashes oficiales de Node y el manifiesto de los archivos instalados. El ejecutable instaló PASO en una ruta nueva con espacios. Al repetirlo sobre esa ubicación, rechazó el destino y el archivo de prueba se conservó.
+- Desde la instalación de prueba pasaron el diagnóstico, la sintaxis, las **23 pruebas** y la integración con reinicio. La PC de prueba ya tenía Node compatible. La instalación del MSI en una PC sin Node queda por comprobar.
+- Se preparó un manual PDF separado de 16 páginas. Las capturas se obtuvieron en Chrome con una base aislada y un ejercicio de 5 pares iniciales, compra y recepción de 3, venta de 2 en efectivo, cierre de caja y ajuste de 1. También se verificaron una constancia PDF y la descarga CSV.
 
-- Se corrigieron los hallazgos de `docs/PRUEBAS_DESTRUCTIVAS.md`: C1 a C3, A1 a A3, A5, A6, M1 a M5 y B1 a B3. Quedan parciales A4 y B4. El detalle está en `registro/INCIDENCIAS.md`.
-- Verificado el 07/11/2026: `npm test` con 33 pruebas aprobadas y 0 fallos (20 originales y 13 nuevas), `npm run test:entrega` con 6 comprobaciones correctas, pruebas destructivas con 81 de 84 casos como se espera (los otros 3 están explicados en `registro/CASOS_PRUEBA.md`), axe-core sin problemas de contraste en 12 pantallas y recorrido de los flujos nuevos en Chromium sin errores de JavaScript.
-- Migración probada con una base creada por v1.2.0: se conservaron las 32 ventas y la base quedó en la versión de esquema 4.
-- Capturas en `evidencias/`.
-- Revisión independiente con Claude Code el mismo día: confirmó las cifras y encontró 4 defectos (R1 a R4), ya corregidos con 5 pruebas nuevas; `npm test` queda en 38 de 38. Una segunda revisión encontró R8 a R10, ya atendidos; `npm test` queda en 40 de 40. Detalle en `registro/INCIDENCIAS.md`.
-- Auditoría de QA (`registro/QA_INFORME.md`, rama `qa/auditoria-1`): se volvieron a verificar los hallazgos antes de corregirlos y se cerraron QA-01 a QA-07, A5-b y DOC-1 a DOC-3 en la rama `fix/qa-1`, con `tests/qa-correcciones.test.mjs`. Detalle en `registro/INCIDENCIAS.md`.
-- No verificado todavía: revisión de una persona en el rol de QA, publicación en un hosting y prueba con el representante de la tienda.
+## Entrega local 1.3.0 — 15 de noviembre de 2026 (Lima)
 
+- La constancia y el historial conservan los datos guardados al confirmar una venta. Los cambios de cliente, vendedor o variante se aplican a las siguientes operaciones.
+- En bases anteriores, SQLite inicializa los datos de las constancias con la información disponible al actualizar. Conserva cantidades, precios, costos e importes ya registrados. La migración se ejecuta una vez.
+- La vista de impresión solo muestra la constancia abierta y aplica reglas para mantener juntas las filas y el total.
+- La entrega editable `PASO-ERP-1.3.0-fuente.zip` incluye la autorización de caja por vendedor, las pruebas, las guías y el documento de alcance original. El archivo SHA-256 permite verificar el ZIP.
+- Comprobado en Windows con Node.js 22.14.0: integridad del ZIP, diagnóstico, sintaxis, **23 pruebas aprobadas** y prueba de arranque y reinicio con una base temporal desde la copia extraída. La prueba de entrega conserva la constancia al editar la variante y volver a iniciar el proceso.
+
+### Validación manual confirmada por el usuario
+
+- Probó en el navegador el PDF de la constancia y confirmó que funciona.
+- Confirmó que los permisos funcionan y que el administrador no puede quitarse su propio acceso.
+
+### Pendientes de cierre
+
+- Verificar en la PC del destinatario y recoger la aceptación del responsable de la tienda. Queda pendiente el informe final del curso.
+
+## Permiso de caja y trazabilidad — 15 de noviembre de 2026 (Lima)
+
+- Se revisaron RF01–RF12 en `TareaSemana4.docx`. El ERP ya cubría los módulos previstos. Se completó la autorización individual de vendedores exigida por RF11.
+- En **Usuarios y roles**, el administrador puede conceder o retirar el permiso de caja de cada vendedor. El servidor restringe saldos, historial y operaciones de caja. Cualquier vendedor puede registrar ventas cuando la caja del día está abierta. Un cambio de permiso cierra las sesiones del usuario afectado.
+- Los vendedores existentes conservan su autorización al actualizar SQLite. Los vendedores nuevos empiezan sin acceso a caja salvo asignación expresa. La cuenta de prueba de vendedor conserva el acceso.
+- Se confirmó en `D:\Desarrollo Web Delvet\SISTEMA-DE-VENTAS.V4` la referencia de rutas por módulo, guardas y separación de permisos entre venta y caja. Se registraron los archivos consultados en [CONTEXTO.md](CONTEXTO.md).
+- Se vinculó cada paquete de desarrollo de la EDT con sus RF y casos de prueba en [REQUISITOS.md](REQUISITOS.md). El flujo de autorización quedó en [MANUAL.md](MANUAL.md).
+
+### Comprobaciones realizadas
+
+- `npm run check` correcto. `npm test`: **22 aprobadas, 0 fallos** en Windows con Node.js 22.14.0. Incluye asignación y retiro de permisos, acceso bloqueado, venta en efectivo con caja abierta y migración de una base anterior.
+- `npm run test:entrega` correcto desde el código de trabajo. Probó tres roles, venta, compra, recepción, inventario, caja, reportes y persistencia tras reiniciar. Las pruebas usaron bases aisladas.
+- JavaScript con DOM simulado: se verificaron el selector de permiso, la restricción de la ruta de caja y la apertura del carrito según la disponibilidad de caja.
+
+### Pendientes identificados en esa revisión
+
+- Recorrer en un navegador el alta de vendedor y el cambio de permiso. El intento automatizado con Chrome sin interfaz quedó interrumpido por un error gráfico del entorno.
+- Completar una impresión física o guardar la constancia en PDF desde el diálogo del navegador.
+- Comprobar la instalación en la PC del destinatario y validar la asignación de permisos con la persona responsable de la tienda.
+- Consolidar las evidencias de aceptación y el informe final del curso. Los casos técnicos y su trazabilidad ya están documentados.
 
 ## Código fuente y consola — 30 de octubre de 2026 (Lima)
 
@@ -74,7 +106,7 @@ No se ha ejecutado en el equipo físico del destinatario ni se instaló Node por
 
 ## Entrega inicial — 29 de octubre de 2026 (Lima)
 
-Proyecto creado en la PC de un integrante del equipo. Se tomó como inspiración la estructura de módulos de un sistema de ventas previo y se extrajeron los requisitos del documento académico. Se mantuvo intacto el material original.
+Proyecto creado en `D:\adm proyectos Cesar`. Se revisó Delvet V4 y se extrajeron los requisitos del documento académico. Se mantuvo intacto el material original.
 
 ### Implementado
 

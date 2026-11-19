@@ -1,0 +1,802 @@
+{
+  "total": 1220,
+  "fails": 501,
+  "groups": [
+    {
+      "k": "rgb(91, 129, 88) sobre rgb(238,245,233)",
+      "ratio": 3.99,
+      "need": 4.5,
+      "n": 69,
+      "ex": [
+        "Tu tienda, bajo control",
+        "Caja abierta",
+        "Efectivo",
+        "Disponible",
+        "Abierta",
+        "S/ 0.00"
+      ],
+      "scr": [
+        "Login",
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(123, 134, 122) sobre rgb(255,255,255)",
+      "ratio": 3.8,
+      "need": 4.5,
+      "n": 63,
+      "ex": [
+        "Productos",
+        "Inventario",
+        "Ventas",
+        "Clientes",
+        "Compras",
+        "Proveedores"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(157, 166, 143) sobre rgb(250,251,248)",
+      "ratio": 2.44,
+      "need": 4.5,
+      "n": 35,
+      "ex": [
+        "Producto",
+        "SKU",
+        "Talla / color",
+        "Stock mínimo",
+        "Existencias",
+        "Estado"
+      ],
+      "scr": [
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(89, 128, 168) sobre rgb(234,241,248)",
+      "ratio": 3.63,
+      "need": 4.5,
+      "n": 33,
+      "ex": [
+        "Tarjeta"
+      ],
+      "scr": [
+        "dashboard",
+        "sales",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(137, 144, 135) sobre rgb(240,242,239)",
+      "ratio": 2.91,
+      "need": 4.5,
+      "n": 24,
+      "ex": [
+        "Transferencia",
+        "Vendedor",
+        "Almacén",
+        "0 pares"
+      ],
+      "scr": [
+        "dashboard",
+        "sales",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(164, 173, 150) sobre rgb(246,248,245)",
+      "ratio": 2.19,
+      "need": 4.5,
+      "n": 21,
+      "ex": [
+        "© 2026 Paso ERP",
+        "Cada paso, bajo control.",
+        "Tu tienda, un paso adelante."
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(134, 144, 135) sobre rgb(255,255,255)",
+      "ratio": 3.31,
+      "need": 4.5,
+      "n": 19,
+      "ex": [
+        "Inicia sesión y da el siguiente paso con tu t",
+        "Detalle",
+        "El stock se actualiza con compras y ventas",
+        "/ Azul",
+        "/ Crema",
+        "/ Gris"
+      ],
+      "scr": [
+        "Login",
+        "dashboard",
+        "inventory",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(163, 170, 160) sobre rgb(255,255,255)",
+      "ratio": 2.38,
+      "need": 4.5,
+      "n": 14,
+      "ex": [
+        "Tu espacio de trabajo",
+        "Administración"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(168, 175, 164) sobre rgb(255,255,255)",
+      "ratio": 2.25,
+      "need": 4.5,
+      "n": 14,
+      "ex": [
+        "Paso Sneakers",
+        "v1.3.0"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(155, 163, 152) sobre rgb(255,255,255)",
+      "ratio": 2.6,
+      "need": 4.5,
+      "n": 14,
+      "ex": [
+        "Mi tienda",
+        "/"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(152, 161, 139) sobre rgb(255,255,255)",
+      "ratio": 2.69,
+      "need": 4.5,
+      "n": 14,
+      "ex": [
+        "mié",
+        "jue",
+        "vie",
+        "sáb",
+        "dom",
+        "lun"
+      ],
+      "scr": [
+        "dashboard",
+        "reports"
+      ]
+    },
+    {
+      "k": "rgb(160, 167, 143) sobre rgb(255,255,255)",
+      "ratio": 2.49,
+      "need": 4.5,
+      "n": 13,
+      "ex": [
+        "Urbanas",
+        "Running",
+        "Lifestyle"
+      ],
+      "scr": [
+        "inventory"
+      ]
+    },
+    {
+      "k": "rgb(154, 166, 138) sobre rgb(255,255,255)",
+      "ratio": 2.56,
+      "need": 4.5,
+      "n": 13,
+      "ex": [
+        "Talla 40 · Azul",
+        "Talla 37 · Crema",
+        "Talla 42 · Azul",
+        "Talla 41 · Gris",
+        "Talla 40 · Negro",
+        "Talla 39 · Rojo"
+      ],
+      "scr": [
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(85, 120, 61) sobre rgb(228,238,219)",
+      "ratio": 4.24,
+      "need": 4.5,
+      "n": 12,
+      "ex": [
+        "CA",
+        "LT",
+        "DA",
+        "RQ",
+        "TQ"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(142, 152, 134) sobre rgb(255,255,255)",
+      "ratio": 3.01,
+      "need": 4.5,
+      "n": 11,
+      "ex": [
+        "Ventas del período",
+        "Ventas registradas",
+        "Pares disponibles",
+        "Variantes activas",
+        "Por reponer",
+        "Sin existencias"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "reports"
+      ]
+    },
+    {
+      "k": "rgb(155, 162, 143) sobre rgb(255,255,255)",
+      "ratio": 2.64,
+      "need": 4.5,
+      "n": 11,
+      "ex": [
+        "11-nov. — 17-nov.",
+        "383.59 soles de ticket promedio",
+        "13 variantes en tu catálogo",
+        "Stock actual de productos activos",
+        "Modelo, talla y color",
+        "Stock menor o igual al mínimo"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "reports"
+      ]
+    },
+    {
+      "k": "rgb(170, 178, 158) sobre rgb(255,255,255)",
+      "ratio": 2.19,
+      "need": 4.5,
+      "n": 10,
+      "ex": [
+        "4,857",
+        "3,643",
+        "2,429",
+        "1,214",
+        "0"
+      ],
+      "scr": [
+        "dashboard",
+        "reports"
+      ]
+    },
+    {
+      "k": "rgb(172, 128, 52) sobre rgb(253,241,223)",
+      "ratio": 3.2,
+      "need": 4.5,
+      "n": 8,
+      "ex": [
+        "2 alertas",
+        "3 pares",
+        "5 pares",
+        "Stock bajo",
+        "-S/ 10.50"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "cash",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(159, 189, 126) sobre rgb(255,255,255)",
+      "ratio": 2.09,
+      "need": 3,
+      "n": 7,
+      "ex": [
+        "."
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(142, 155, 145) sobre rgb(255,255,255)",
+      "ratio": 2.9,
+      "need": 4.5,
+      "n": 7,
+      "ex": [
+        "Gestión que avanza"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(134, 144, 135) sobre rgb(252,253,251)",
+      "ratio": 3.24,
+      "need": 4.5,
+      "n": 7,
+      "ex": [
+        "Tienda principal · Lima"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(86, 116, 74) sobre rgb(220,233,210)",
+      "ratio": 4.16,
+      "need": 4.5,
+      "n": 7,
+      "ex": [
+        "2"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(154, 161, 143) sobre rgb(255,255,255)",
+      "ratio": 2.67,
+      "need": 4.5,
+      "n": 7,
+      "ex": [
+        "Administrador"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(147, 157, 140) sobre rgb(246,248,245)",
+      "ratio": 2.64,
+      "need": 4.5,
+      "n": 7,
+      "ex": [
+        "Un vistazo a tu tienda para empezar con el pi",
+        "Consulta existencias y mantén cada movimiento",
+        "Registra ventas y consulta las constancias in",
+        "Controla el efectivo de la tienda, desde la a",
+        "Consulta ventas, productos, existencias y mov",
+        "Administra cuentas y define lo que cada perso"
+      ],
+      "scr": [
+        "dashboard",
+        "inventory",
+        "sales",
+        "cash",
+        "reports",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(161, 170, 147) sobre rgb(255,255,255)",
+      "ratio": 2.42,
+      "need": 4.5,
+      "n": 7,
+      "ex": [
+        "Últimas 5 ventas del período",
+        "Actualizado al consultar",
+        "Precios finales · cobros al contado",
+        "Las ventas confirmadas actualizan inventario",
+        "Se muestran las últimas 50 cajas."
+      ],
+      "scr": [
+        "dashboard",
+        "sales",
+        "cash",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(152, 161, 136) sobre rgb(252,253,249)",
+      "ratio": 2.64,
+      "need": 4.5,
+      "n": 6,
+      "ex": [
+        "Ventas:",
+        "Total del resultado:",
+        "11-nov. — 17-nov."
+      ],
+      "scr": [
+        "sales",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(157, 166, 143) sobre rgb(255,255,255)",
+      "ratio": 2.53,
+      "need": 4.5,
+      "n": 5,
+      "ex": [
+        "Constancia",
+        "Cliente",
+        "Hora / fecha",
+        "Pago",
+        "Importe"
+      ],
+      "scr": [
+        "dashboard"
+      ]
+    },
+    {
+      "k": "rgb(139, 150, 125) sobre rgb(255,255,255)",
+      "ratio": 3.11,
+      "need": 4.5,
+      "n": 5,
+      "ex": [
+        "Stock bajo",
+        "Movimientos",
+        "Stock actual",
+        "Stock mínimo",
+        "Movimientos de caja"
+      ],
+      "scr": [
+        "inventory",
+        "reports"
+      ]
+    },
+    {
+      "k": "rgb(158, 165, 143) sobre rgb(255,255,255)",
+      "ratio": 2.55,
+      "need": 4.5,
+      "n": 4,
+      "ex": [
+        "Urbanas",
+        "Running",
+        "Lifestyle"
+      ],
+      "scr": [
+        "dashboard"
+      ]
+    },
+    {
+      "k": "rgb(163, 170, 148) sobre rgb(255,255,255)",
+      "ratio": 2.4,
+      "need": 4.5,
+      "n": 4,
+      "ex": [
+        "S/ 3,231.00",
+        "S/ 1,743.00",
+        "S/ 1,794.00",
+        "S/ 1,876.00"
+      ],
+      "scr": [
+        "dashboard"
+      ]
+    },
+    {
+      "k": "rgb(128, 146, 103) sobre rgb(241,245,233)",
+      "ratio": 3.05,
+      "need": 4.5,
+      "n": 4,
+      "ex": [
+        "Las constancias son documentos internos sin v",
+        "La caja controla solo efectivo. Los pagos con",
+        "Puedes autorizar a cada vendedor para operar "
+      ],
+      "scr": [
+        "sales",
+        "cash",
+        "users",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(154, 164, 143) sobre rgb(255,255,255)",
+      "ratio": 2.6,
+      "need": 4.5,
+      "n": 3,
+      "ex": [
+        "Importe vendido por día · en soles",
+        "Modelos más vendidos en el período",
+        "Trazabilidad de cada ingreso y salida de efec"
+      ],
+      "scr": [
+        "dashboard",
+        "cash"
+      ]
+    },
+    {
+      "k": "rgb(150, 160, 130) sobre rgb(255,255,255)",
+      "ratio": 2.75,
+      "need": 4.5,
+      "n": 3,
+      "ex": [
+        "Fondo de apertura",
+        "Ventas en efectivo e ingresos",
+        "Egresos"
+      ],
+      "scr": [
+        "cash"
+      ]
+    },
+    {
+      "k": "rgb(136, 150, 126) sobre rgb(255,255,255)",
+      "ratio": 3.13,
+      "need": 4.5,
+      "n": 2,
+      "ex": [
+        "Ventas",
+        "Soles"
+      ],
+      "scr": [
+        "dashboard",
+        "reports"
+      ]
+    },
+    {
+      "k": "rgb(160, 168, 142) sobre rgb(255,255,255)",
+      "ratio": 2.47,
+      "need": 4.5,
+      "n": 2,
+      "ex": [
+        "Talla 37 · Crema",
+        "Talla 42 · Blanco"
+      ],
+      "scr": [
+        "dashboard"
+      ]
+    },
+    {
+      "k": "rgb(134, 144, 135) sobre rgb(250,251,248)",
+      "ratio": 3.18,
+      "need": 4.5,
+      "n": 2,
+      "ex": [
+        "Detalle"
+      ],
+      "scr": [
+        "sales",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(154, 164, 141) sobre rgb(255,255,255)",
+      "ratio": 2.6,
+      "need": 4.5,
+      "n": 2,
+      "ex": [
+        "El fondo inicial se muestra por separado.",
+        "Agrega un producto del catálogo."
+      ],
+      "scr": [
+        "cash",
+        "Modal nueva venta"
+      ]
+    },
+    {
+      "k": "rgb(137, 148, 134) sobre rgb(255,255,255)",
+      "ratio": 3.16,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "CUENTAS DE PRUEBA"
+      ],
+      "scr": [
+        "Login"
+      ]
+    },
+    {
+      "k": "rgb(154, 164, 151) sobre rgb(255,255,255)",
+      "ratio": 2.58,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "Selecciona un rol para completar sus datos de"
+      ],
+      "scr": [
+        "Login"
+      ]
+    },
+    {
+      "k": "rgb(145, 156, 144) sobre rgb(255,255,255)",
+      "ratio": 2.85,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "Acceso con contraseña y permisos por rol"
+      ],
+      "scr": [
+        "Login"
+      ]
+    },
+    {
+      "k": "rgb(125, 137, 117) sobre rgb(255,255,255)",
+      "ratio": 3.68,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "17-nov."
+      ],
+      "scr": [
+        "dashboard"
+      ]
+    },
+    {
+      "k": "rgb(125, 141, 98) sobre rgb(230,238,219)",
+      "ratio": 3.01,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "El siguiente paso de tu negocio"
+      ],
+      "scr": [
+        "dashboard"
+      ]
+    },
+    {
+      "k": "rgb(125, 140, 110) sobre rgb(230,238,219)",
+      "ratio": 3.01,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "Tu inventario, tus ventas y tus decisiones, c"
+      ],
+      "scr": [
+        "dashboard"
+      ]
+    },
+    {
+      "k": "rgb(142, 152, 134) sobre rgb(242,246,237)",
+      "ratio": 2.75,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "Stock por reponer"
+      ],
+      "scr": [
+        "dashboard"
+      ]
+    },
+    {
+      "k": "rgb(155, 162, 143) sobre rgb(242,246,237)",
+      "ratio": 2.41,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "Variantes que necesitan atención"
+      ],
+      "scr": [
+        "dashboard"
+      ]
+    },
+    {
+      "k": "rgb(154, 163, 138) sobre rgb(250,251,247)",
+      "ratio": 2.53,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "Anticípate a tu próxima reposición"
+      ],
+      "scr": [
+        "dashboard"
+      ]
+    },
+    {
+      "k": "rgb(150, 161, 128) sobre rgb(255,255,255)",
+      "ratio": 2.72,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "El margen bruto no descuenta gastos operativo"
+      ],
+      "scr": [
+        "reports"
+      ]
+    },
+    {
+      "k": "rgb(179, 91, 76) sobre rgb(249,232,229)",
+      "ratio": 3.92,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "Inactivo"
+      ],
+      "scr": [
+        "users"
+      ]
+    },
+    {
+      "k": "rgb(148, 160, 134) sobre rgb(255,255,255)",
+      "ratio": 2.75,
+      "need": 4.5,
+      "n": 1,
+      "ex": [
+        "Selecciona las variantes, revisa el detalle y"
+      ],
+      "scr": [
+        "Modal nueva venta"
+      ]
+    }
+  ]
+}

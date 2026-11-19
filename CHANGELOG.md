@@ -2,7 +2,22 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones según [SemVer](https://semver.org/lang/es/).
 
-## [1.3.0] · 07/11/2026
+## [1.3.0-final] · 15/11/2026
+
+Versión final del proyecto, entregada por César. Se desarrolló a partir de la base 1.2.0, en paralelo con la versión de avance 1.3.0 de este repositorio, por lo que no incluye sus cambios. Es la versión que se entrega y la que se probó en `qa-final/`.
+
+### Agregado
+- Instalador de Windows (`scripts/InstaladorWindows.cs`, `scripts/crear-instalador.ps1`) con comprobación de Node.js, npm y SQLite (`docs/INSTALADOR_WINDOWS.md`).
+- Permiso de caja individual por vendedor, asignado por el administrador (RF11).
+- La constancia y el historial conservan los datos de la venta aunque luego se editen el cliente, el vendedor o la variante.
+
+### No incluido respecto de la versión de avance 1.3.0
+- Anulación de ventas y compras, y las pruebas de regresión de los hallazgos C1–B4 de esa versión.
+
+### Pruebas
+- `npm test`: 23/23. QA del 17/11/2026 en `qa-final/`: 83 casos ejecutados, 78 aprobados (93,98 %), 5 defectos abiertos (DEF-01 a DEF-05).
+
+## [1.3.0] · 07/11/2026 (versión de avance)
 
 ### Seguridad
 - Modo demo: fuera de él no se crean cuentas de prueba y el login no las muestra. En producción el administrador se crea con `ADMIN_EMAIL` y `ADMIN_PASSWORD` (C1).

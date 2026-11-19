@@ -13,8 +13,8 @@ Fuente: sección 1.4 de `TareaSemana4.docx`. Implementación inicial para demost
 | RF07 | Recepción de mercadería | Compra pasa de pendiente a recibida; suma existencias; crea movimientos; no admite segunda recepción. | Compras, `receivePurchase` |
 | RF08 | Ventas, importe y medio de pago | Se selecciona variante/cantidad/cliente y efectivo, tarjeta o transferencia; total se calcula en servidor. | Ventas, `createSale` |
 | RF09 | Validación y descuento de stock | Sin stock suficiente falla la venta completa; confirmaciones repetidas con igual ID no duplican operación. | Transacción de `createSale` |
-| RF10 | Constancia interna | Venta confirmada genera detalle consultable e imprimible, claramente sin valor tributario. | `saleDetail`, modal de constancia |
-| RF11 | Apertura, ingresos/egresos y cierre | Fondo + ventas en efectivo + otros ingresos − egresos = esperado; se guarda contado y diferencia. Solo opera la caja el administrador o un vendedor con permiso de caja (desde v1.3.0). | Caja, `openCash`, `moveCash`, `closeCash`, `users.can_cash` |
+| RF10 | Constancia interna | Venta confirmada genera detalle consultable e imprimible, claramente sin valor tributario. El detalle conserva los datos de la operación. | `saleDetail`, modal de constancia |
+| RF11 | Apertura, ingresos/egresos y cierre | Administrador y vendedores con permiso individual pueden consultar y operar caja. Fondo + ventas en efectivo + otros ingresos − egresos = esperado; se guarda contado y diferencia. | Caja, Usuarios y roles, `openCash`, `moveCash`, `closeCash` |
 | RF12 | Reportes | Fechas inclusivas de Lima filtran ventas, productos más vendidos y caja; existencias/mínimos muestran stock actual; CSV exporta vistas. | Reportes, `queries.mjs` |
 
 ## Matriz de acceso
@@ -28,11 +28,23 @@ Fuente: sección 1.4 de `TareaSemana4.docx`. Implementación inicial para demost
 | Clientes y ventas | Sí | Sí | No |
 | Proveedores y crear compras | Sí | No | No |
 | Consultar/recibir compras | Sí | No | Sí |
-| Apertura, movimientos y cierre de caja | Sí | Sí, con permiso de caja | No |
+| Consulta, apertura, movimientos y cierre de caja | Sí | Con permiso individual | No |
 | Reportes y exportaciones | Sí | No | No |
 | Administrar usuarios | Sí | No | No |
 
-Desde v1.3.0 un vendedor opera la caja solo si el administrador le activa el permiso "Opera la caja" (`users.can_cash`). Los vendedores nuevos se crean sin ese permiso. El servidor lo verifica en `openCash`, `moveCash` y `closeCash` (RF11).
+El administrador puede conceder o retirar el permiso de caja desde **Usuarios y roles**. Un vendedor sin permiso puede vender con la caja del día abierta por alguien autorizado. El sistema registra automáticamente el ingreso por una venta en efectivo.
+
+## Relación con la EDT y las pruebas
+
+| Paquete de la EDT | Requisitos | Casos de [PRUEBAS.md](PRUEBAS.md) |
+| --- | --- | --- |
+| 1.4.1 Base técnica, usuarios y accesos | RF01–RF02 | 1–4, 13, 16–17, 21–22 |
+| 1.4.2 Productos e inventario | RF03–RF05 | 10, 14–15, 20 |
+| 1.4.3 Compras y proveedores | RF06–RF07 | 9, 15 |
+| 1.4.4 Ventas | RF08–RF10 | 5–8, 22–23 y comprobación manual de constancia |
+| 1.4.5 Caja | RF11 | 11–12, 21–22 |
+| 1.4.6 Reportes | RF12 | 14, 18 y comprobación manual de CSV |
+| 1.4.7 Integración de módulos | RF07–RF12 | 5–12, 14, 19, 21 y `npm run test:entrega` |
 
 ## Reglas de aceptación transversales
 

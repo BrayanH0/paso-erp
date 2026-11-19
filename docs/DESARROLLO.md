@@ -1,6 +1,6 @@
 # Editar y colaborar con PASO ERP
 
-Versión **1.2.0**. La entrega contiene código fuente legible, sin compilar ni ofuscar. Puedes modificarlo con cualquier editor y ejecutarlo desde la terminal.
+Versión **1.3.0**. La entrega contiene código fuente legible, sin compilar ni ofuscar. Puedes modificarlo con cualquier editor y ejecutarlo desde la terminal.
 
 ## Abrir y ejecutar
 

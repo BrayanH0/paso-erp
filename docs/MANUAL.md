@@ -26,15 +26,12 @@ Como administrador, abrir **Productos → Nuevo producto**. Registrar SKU, marca
 4. Guardar. La compra queda **Por recibir** y el stock no cambia.
 5. Administrador o almacén pulsa **Recibir**. Revisar cantidades y confirmar la recepción completa.
 6. Consultar el nuevo stock y los movimientos. La misma compra no puede recibirse dos veces.
-7. Si una compra pendiente se registró por error, el administrador pulsa **Anular**, escribe el motivo y confirma. La compra queda marcada como anulada y ya no puede recibirse.
-
-Al recibir, el costo del producto pasa a ser el promedio entre el stock que había y lo que llega.
 
 La compra no representa un pago de efectivo. Los pagos a proveedores/cuentas por pagar no forman parte de esta versión. Si se quiere demostrar un egreso físico, registrarlo expresamente en Caja con su motivo.
 
 ## 5. Ventas y constancia
 
-1. Verificar que exista una caja de hoy abierta. Si quedó una de un día anterior, cerrarla y abrir la nueva.
+1. Verificar que exista una caja de hoy abierta. Si quedó una de un día anterior, pedir al responsable de caja que la cierre y abra la del día.
 2. Pulsar **Nueva venta**, buscar el producto y seleccionar la variante exacta.
 3. Ajustar cantidades con `+` y `−`; al quitar la última unidad se elimina esa línea del carrito.
 4. Elegir cliente o **Cliente general** y medio de pago.
@@ -43,19 +40,17 @@ La compra no representa un pago de efectivo. Los pagos a proveedores/cuentas por
 
 El sistema valida las existencias en el servidor, descuenta el inventario y registra el movimiento. Solo el pago en efectivo ingresa a la caja física. Los precios se obtienen del catálogo del servidor.
 
-Para consultar una venta anterior, abrir **Ventas** y pulsar la flecha de su fila. Las constancias no son comprobantes tributarios.
-
-**Anular una venta:** el administrador abre la constancia y pulsa **Anular venta**, escribe el motivo (5 letras o números como mínimo) y confirma. Los pares vuelven al inventario y, si fue en efectivo, el importe sale de la caja. Solo se anulan ventas de la caja abierta. La venta queda en la lista con la etiqueta "Anulada" y no cuenta en los reportes.
+Para consultar una venta anterior, abrir **Ventas** y pulsar la flecha de su fila. La constancia conserva cantidad, precio, datos de la variante y nombres de cliente y vendedor de la operación. Las ventas de versiones anteriores toman esos datos del catálogo y los usuarios al actualizar el sistema. Las constancias son documentos internos sin valor tributario.
 
 ## 6. Caja
+
+El administrador y los vendedores con **Permiso de caja** pueden consultar el saldo e historial y realizar las operaciones de esta sección.
 
 **Abrir caja:** ingresar el fondo inicial. Solo puede existir una caja abierta para la tienda.
 
 **Registrar movimiento:** elegir ingreso o egreso, importe y motivo. No registrar otra vez el efectivo de una venta: se registra automáticamente.
 
-**Cerrar caja:** contar el efectivo real e ingresar ese importe. El sistema guarda esperado, contado y diferencia; el historial conserva el resultado. Diferencia positiva significa sobrante y negativa significa faltante. Si hay diferencia, el sistema pide una explicación antes de cerrar.
-
-Solo el administrador o el vendedor que abrió la caja pueden cerrarla. Un vendedor necesita el permiso **Opera la caja**, que el administrador activa en **Usuarios**; los vendedores nuevos lo tienen desactivado. Un vendedor puede registrar movimientos de hasta S/ 2,000.
+**Cerrar caja:** contar el efectivo real e ingresar ese importe. El sistema guarda esperado, contado y diferencia; el historial conserva el resultado. Diferencia positiva significa sobrante y negativa significa faltante.
 
 ## 7. Reportes
 
@@ -67,11 +62,13 @@ Los gráficos muestran días individuales en rangos de hasta 31 días. Para per�
 
 ## 8. Usuarios
 
-Como administrador, crear/editar usuarios, asignar rol y activar/desactivar cuentas. Una nueva contraseña requiere al menos 8 caracteres; al editar, dejarla vacía conserva la actual. Cambiar rol, contraseña o desactivar revoca las sesiones del usuario afectado.
+Como administrador, crear/editar usuarios, asignar rol y activar/desactivar cuentas. Para un vendedor, usar **Permiso de caja → Autorizado** para habilitar el módulo o **Sin acceso** para retirarlo. El vendedor puede seguir registrando ventas con la caja del día abierta.
+
+Una nueva contraseña requiere al menos 8 caracteres. Al editar, dejarla vacía conserva la actual. Cambiar rol, contraseña o permiso de caja, así como desactivar la cuenta, cierra las sesiones del usuario afectado.
 
 ## Guion sugerido para exponer (8–10 minutos)
 
-1. Presentar objetivo, alcance y límites del sistema (1 min).
+1. Presentar objetivo, límites y referencia funcional Delvet (1 min).
 2. Entrar como administrador y mostrar dashboard (1 min).
 3. Mostrar SKU por talla/color y alerta de stock (1 min).
 4. Registrar o recibir una compra y revisar incremento de stock (1 min).

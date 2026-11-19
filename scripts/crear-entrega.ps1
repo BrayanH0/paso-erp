@@ -1,7 +1,11 @@
-param([string]$Nombre = 'PASO-ERP-1.2.0-fuente.zip')
+param([string]$Nombre)
 $ErrorActionPreference = 'Stop'
 $projectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $outputRoot = Join-Path $projectRoot 'entrega'
+if (-not $PSBoundParameters.ContainsKey('Nombre')) {
+    $version = (Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $projectRoot 'package.json') | ConvertFrom-Json).version
+    $Nombre = "PASO-ERP-$version-fuente.zip"
+}
 if ([System.IO.Path]::GetFileName($Nombre) -ne $Nombre -or $Nombre -notmatch '\.zip$') {
     throw 'Nombre debe ser un nombre de archivo ZIP, sin rutas.'
 }
@@ -17,7 +21,7 @@ foreach ($relativePath in $rootFiles) {
     if (-not (Test-Path -LiteralPath $absolutePath -PathType Leaf)) { throw "Falta archivo requerido: $relativePath" }
     $sourceFiles += Get-Item -LiteralPath $absolutePath
 }
-$extensions = @('.mjs','.js','.html','.css','.svg','.sql','.md','.ps1')
+$extensions = @('.mjs','.js','.html','.css','.svg','.sql','.md','.ps1','.cs')
 foreach ($folderName in @('server','public','scripts','tests','docs')) {
     $folderPath = Join-Path $projectRoot $folderName
     $sourceFiles += Get-ChildItem -LiteralPath $folderPath -File -Recurse | Where-Object {
