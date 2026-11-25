@@ -33,4 +33,21 @@ describe('Pantalla con los mismos límites que el servidor (H-15)', () => {
   it('los formularios avisan qué campo falla en lugar del globo genérico del navegador', () => {
     assert.match(appJs, /addEventListener\('invalid'/);
   });
+  // H-F2 (recorrido final): "1 pares" y el aviso del navegador en el tope de ajuste.
+  it('el singular y el plural de "par" salen de una sola función y no quedan "N pares" escritos a mano', () => {
+    const match = appJs.match(/const pairs = (.+);/);
+    assert.ok(match, 'falta la función pairs en app.js');
+    const number = value => String(value);
+    const pairs = new Function('number', `return ${match[1]}`)(number);
+    assert.equal(pairs(1), '1 par');
+    assert.equal(pairs(0), '0 pares');
+    assert.equal(pairs(2), '2 pares');
+    const sueltos = appJs.split('\n').filter(line => !line.includes('const pairs =') && /\}\s*pares(?! por ajuste)/.test(line));
+    assert.deepEqual(sueltos.map(line => line.slice(0, 80)), [], 'quedan textos "N pares" sin pasar por pairs()');
+  });
+  it('un valor fuera de rango muestra el aviso propio de PASO, no el texto del navegador', () => {
+    assert.match(appJs, /rangeOverflow/);
+    assert.match(appJs, /rangeUnderflow/);
+    assert.match(appJs, /title:`Máximo \$\{adjustMax/, 'el campo de ajuste debe declarar su mensaje de tope');
+  });
 });

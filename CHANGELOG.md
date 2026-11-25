@@ -7,6 +7,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 Corrección de los defectos de la ronda 1 de QA y preparación para publicar en la web.
 
 ### Corregido
+- Carrito, inventario, productos, recepción y ajuste dicen "1 par" y "N pares"; el tope de ajuste de inventario muestra el mensaje propio de PASO en lugar del texto del navegador (H-F2).
 - DEF-01: si el precio cambia con el carrito abierto, la venta no se registra y se muestra el total nuevo para confirmar de nuevo.
 - DEF-02: los egresos se exportan como número en el CSV de caja.
 - DEF-03: contraste de textos de al menos 4,5:1.

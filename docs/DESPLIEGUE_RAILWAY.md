@@ -34,8 +34,9 @@ Guía para publicar PASO ERP en la web con Railway. El sistema es un único serv
 
 La primera vez que arranca con una base vacía, el sistema crea tres cuentas de demostración con contraseñas conocidas (están en `README.md`). Como el sitio es público:
 
-1. Entrar como administrador y, en **Usuarios**, cambiar la contraseña de las tres cuentas.
-2. Compartir las contraseñas nuevas solo con el equipo y el docente.
+1. **Antes de la exposición, no cambies las contraseñas.** Con `PASO_DEMO=true`, los botones Administrador, Vendedor y Almacén del inicio rellenan las contraseñas **originales**. Si se cambian antes, en clase el botón escribirá una contraseña que ya no sirve y saldrá "El correo o la contraseña son incorrectos".
+2. **Después de la exposición**, en este orden: (a) entrar como administrador y, en **Usuarios**, cambiar la contraseña de las tres cuentas; (b) quitar la variable `PASO_DEMO` (o ponerla en `false`) para ocultar el recuadro de cuentas de prueba.
+3. Compartir las contraseñas nuevas solo con el equipo y el docente.
 
 ## Ahorro de crédito
 

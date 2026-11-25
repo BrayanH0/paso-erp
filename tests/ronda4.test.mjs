@@ -100,7 +100,7 @@ describe('Revisión de código del PR #4', () => {
       }
     });
     it('J: el aviso usa el title solo si el problema es el formato', () => {
-      assert.match(appJs, /validity\.patternMismatch\?input\.title:input\.validationMessage/);
+      assert.match(appJs, /validity\.patternMismatch\?input\.title:outOfRange\?[^\n]*:input\.validationMessage/);
     });
   });
 

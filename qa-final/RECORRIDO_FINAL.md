@@ -4,7 +4,7 @@ Fecha: 25/11/2026 · Rama `remediacion/qa-final` (PR #4), commit `78db9b7` · He
 
 ## Veredicto
 
-**LISTO PARA DESPLEGAR.** Se recorrió el sistema completo como lo harán los expositores y no apareció ningún error que impida presentarlo. Hay **3 hallazgos menores** (apartado "Hallazgos"); el único que conviene decidir antes del 29/11 es **H-F3** (la guía de seguridad dice cambiar las contraseñas, pero los botones de cuentas de prueba usan las contraseñas originales). No se corrigió nada, como se pidió.
+**LISTO PARA DESPLEGAR.** (Actualizado el 25/11/2026 tras las decisiones de Brayan sobre los hallazgos: ver "Estado de los hallazgos".) Se recorrió el sistema completo como lo harán los expositores y no apareció ningún error que impida presentarlo. Hay **3 hallazgos menores** (apartado "Hallazgos"); el único que convenía decidir antes del 29/11 era **H-F3** (ya resuelto) (la guía de seguridad dice cambiar las contraseñas, pero los botones de cuentas de prueba usan las contraseñas originales). No se corrigió nada, como se pidió.
 
 Dos límites de lo que se comprobó, para no prometer de más:
 
@@ -164,9 +164,17 @@ Se regeneraron las 16 con `qa-final/salidas/funcionamiento.mjs` sobre una base n
 
 La interfaz de esas pantallas no cambió con las rondas 3 y 4 (solo cambiaron los avisos de los formularios, que no aparecen en F-01 a F-16). **No se regeneraron ni se reemplazaron.** Se dejó una nota de vigencia en `qa-final/PARA_EL_INFORME.md` (Parte B).
 
-## Hallazgos
+## Estado de los hallazgos (decisiones de Brayan)
 
-Ninguno impide desplegar. Ninguno se corrigió; cada uno trae su plan y decide Brayan.
+| ID | Decisión | Estado |
+| --- | --- | --- |
+| H-F3 | Opción (a): las contraseñas se cambian **después** de la exposición, junto con apagar `PASO_DEMO` | **Resuelto** en `docs/DESPLIEGUE_RAILWAY.md` (apartado "Después de publicar") |
+| H-F2 | Corregir | **Corregido**: "1 par" y "N pares" en carrito, inventario, productos, recepción y ajuste; el tope de ajuste muestra el mensaje de PASO ("Máximo 200 pares por ajuste, sumando o restando."). Pruebas en `tests/validaciones-pantalla.test.mjs`, que fallaron antes del cambio. `npm test` 79 de 79 |
+| H-F1 | No se corrige | **Mejora documentada** (tablas en celular). Ver abajo |
+
+## Hallazgos (texto original del recorrido)
+
+Ninguno impedía desplegar. El plan de cada uno está en la columna final; las decisiones de arriba son posteriores.
 
 | ID | Qué se vio | Gravedad | Dónde | Plan propuesto |
 | --- | --- | --- | --- | --- |
@@ -180,12 +188,15 @@ Observaciones (no son fallas):
 - Los pagos con tarjeta o transferencia no suman a la caja de efectivo (R-22: 150 + 390 = 540; la venta de 195 con tarjeta no entra). Es lo esperado.
 - No se probó en un teléfono real, ni en Safari o Firefox, ni la impresión en papel (CP-84 y CP-85 siguen sin poder ejecutarse).
 
+## Nota para la demo
+
+**La base nueva trae una caja abierta** (de la vendedora, con S/ 988,00 esperados). Para mostrar "Abrir caja", primero hay que **cerrarla**: entrar como vendedor, Caja, Cerrar caja, contar el efectivo esperado y recién entonces aparece "Abrir caja". Sin eso, el botón no está.
+
 ## Qué falta para presentar el 29/11
 
-1. Decidir H-F3 (la única que puede sorprender en clase).
-2. Desplegar con las variables de la guía y abrir `/api/health` en la dirección pública.
-3. Entrar una vez con cada botón antes de la exposición (el servicio duerme si no tiene tráfico; la primera visita tarda unos segundos).
-4. Después de la exposición, cambiar las contraseñas de las tres cuentas.
+1. Desplegar con las variables de la guía (con `PASO_DEMO=true`, **sin cambiar** las contraseñas hasta después de la exposición, H-F3) y abrir `/api/health` en la dirección pública.
+2. Entrar una vez con cada botón antes de la exposición (el servicio duerme si no tiene tráfico; la primera visita tarda unos segundos).
+3. Después de la exposición, cambiar las contraseñas de las tres cuentas y apagar `PASO_DEMO`.
 
 ## Cómo repetirlo
 
