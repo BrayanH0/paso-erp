@@ -12,3 +12,16 @@ export function clientAddress(req, trustProxy = false) {
   }
   return req.socket.remoteAddress;
 }
+
+// Opciones del servidor a partir de las variables de entorno.
+// En Railway (RAILWAY_ENVIRONMENT definido) TRUST_PROXY y COOKIE_SECURE quedan activos por defecto, porque allí siempre hay
+// un proxy y HTTPS; una variable explícita (false o 0) los apaga. Fuera de Railway quedan apagados salvo que se activen.
+export function serverFlags(env) {
+  const onRailway = Boolean(env.RAILWAY_ENVIRONMENT);
+  const flag = (name, byDefault) => env[name] !== undefined && env[name] !== '' ? envFlag(env[name]) : byDefault;
+  return {
+    demo: env.PASO_DEMO ? envFlag(env.PASO_DEMO) : !onRailway,
+    trustProxy: flag('TRUST_PROXY', onRailway),
+    secureCookie: flag('COOKIE_SECURE', onRailway),
+  };
+}
