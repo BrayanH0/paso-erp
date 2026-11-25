@@ -20,8 +20,21 @@ Corrección de los defectos de la ronda 1 de QA y preparación para publicar en 
 - Despliegue en Railway (`docs/DESPLIEGUE_RAILWAY.md`). En Railway el servidor escucha en `0.0.0.0`; en una PC local sigue escuchando solo en `127.0.0.1`.
 - 6 pruebas automáticas nuevas (`tests/remediacion.test.mjs`).
 
+### Validaciones de la ronda 3 de QA (H-04 a H-15, CC-10)
+- Producto: talla de 15 a 50 con medias tallas; SKU sin espacios; color con letras; no se repite marca, modelo, talla y color con otro SKU; precio igual o mayor que el costo; precio, costo y costo de compra hasta S/ 20 000; stock inicial hasta 2 000.
+- Compras: se rechaza una compra cuyo costo unitario supera el precio de venta vigente (también al recibirla).
+- Inventario y caja: ajuste hasta 200 pares (almacén) o 2 000 (administrador); fondo de apertura hasta S/ 10 000; movimiento manual hasta S/ 2 000 (vendedor) o S/ 20 000 (administrador); motivo de al menos 5 caracteres.
+- Clientes y proveedores: documento opcional pero válido (DNI, RUC o carné) y sin repetirse; teléfono de 7 a 15 dígitos; nombre con letras.
+- Usuarios: contraseña de 8 o más con letra y número; nombre con letras.
+- Reportes: rango máximo de 3 años.
+- Mensajes: un SKU, correo o documento repetido dice qué campo falla; una variante inactiva ya no se informa como "stock insuficiente".
+- Pantalla: los campos usan los mismos límites que el servidor (`/api/limits`) y el aviso nombra el campo que falla.
+- Limitación conocida: no se aplica la regla de SUNAT de DNI obligatorio en boletas mayores a S/ 700 (PASO emite una constancia interna).
+- Pruebas automáticas nuevas: `tests/validaciones.test.mjs`, `tests/validaciones-api.test.mjs`, `tests/validaciones-pantalla.test.mjs`.
+
 ### Pruebas
 - `npm test`: 29/29. Ronda 2 de QA en `qa-final/RONDA2.md`: 83/83 casos aprobados.
+- Ronda 3 de QA (`qa-final/RONDA3.md`): `npm test` 58/58 (29 nuevas); matriz de validaciones 96/96 (antes 50/96); regresión 83/83 casos.
 
 ## [1.3.0-final] · 15/11/2026
 

@@ -1,0 +1,24 @@
+// Repite CP-07 y CP-19 con el texto nuevo de H-04 (SCR-01 y SCR-02): el caso espera el mismo resultado (rechazo), solo cambió la redacción del mensaje.
+import { launch, loginAs, shot, rec, formErr, goto, search } from './lib.mjs';
+const { page } = await (async () => { const x = await launch(); return x; })();
+await loginAs(page, 'admin');
+await goto(page, 'users');
+await page.click('[data-action=new-user]');
+await page.fill('#modal input[name=name]', 'Duplicado');
+await page.fill('#modal input[name=email]', 'ventas@paso.pe');
+await page.fill('#modal input[name=password]', 'Duplicado123');
+await page.click('#modal button[type=submit]');
+const e07 = await formErr(page);
+const s07 = await shot(page, 'CP-07', 'correo-duplicado-rechazado');
+await page.click('#modal [data-action=close-modal]');
+rec('CP-07', { status: /Correo: ya está registrado/.test(e07) ? 'Aprobado' : 'Fallido', obtained: `Mensaje en el formulario: "${e07}".`, shots: [s07] });
+await goto(page, 'products');
+await page.click('[data-action=new-product]');
+const f = { brand: 'PASO', model: 'Campus académico', size: '40', color: 'Azul', cost: '90', price: '150', min_stock: '2', initial_stock: '0' };
+for (const [k, v] of Object.entries({ ...f, sku: 'paso-campus-40-azul' })) await page.fill(`#modal input[name=${k}]`, v);
+await page.click('#modal button[type=submit]');
+const e19 = await formErr(page);
+const s19 = await shot(page, 'CP-19', 'sku-duplicado-rechazado');
+await page.click('#modal [data-action=close-modal]');
+rec('CP-19', { status: /SKU: ya existe/.test(e19) ? 'Aprobado' : 'Fallido', obtained: `SKU "paso-campus-40-azul": "${e19}".`, shots: [s19] });
+process.exit(0);

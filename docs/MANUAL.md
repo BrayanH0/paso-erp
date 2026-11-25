@@ -78,3 +78,23 @@ Una nueva contraseña requiere al menos 8 caracteres. Al editar, dejarla vacía 
 8. Cerrar sesión y entrar como almacén o vendedor para demostrar permisos (1 min).
 
 Relacionar cada módulo con los RF y paquetes 1.4.1–1.4.7 de la EDT. Mostrar `docs/REQUISITOS.md` y `docs/PRUEBAS.md` como evidencia de trazabilidad y verificación.
+
+## Reglas de validación (CC-10)
+
+Si un dato no cumple, el sistema avisa qué campo falla y qué se espera.
+
+| Dato | Regla |
+| --- | --- |
+| Talla | De 15 a 50; medias tallas con punto (40.5). |
+| SKU | Letras, números, guion, punto o guion bajo; sin espacios. |
+| Color | Solo letras, espacios, "/" o "-". |
+| Variante | No se repite marca, modelo, talla y color con otro SKU. |
+| Precio y costo | Precio igual o mayor que el costo; hasta S/ 20 000 (también el costo unitario de una compra). |
+| Compra | El costo unitario no puede superar el precio de venta vigente: primero se sube el precio. |
+| Caja | Fondo de apertura hasta S/ 10 000; ingreso o egreso manual hasta S/ 2 000 (vendedor) o S/ 20 000 (administrador); motivo de al menos 5 caracteres. |
+| Ajuste de inventario | Hasta 200 pares (almacén) o 2 000 (administrador); motivo de al menos 5 caracteres. Stock inicial de un producto nuevo: hasta 2 000. |
+| Clientes y proveedores | Documento opcional; si se ingresa: DNI de 8 dígitos, RUC de 11 (empieza en 10, 15, 17 o 20) o carné de extranjería de 9 a 12 caracteres, sin repetirse. Teléfono de 7 a 15 dígitos. El nombre no puede ser solo números. |
+| Usuarios | Contraseña de 8 o más caracteres con al menos una letra y un número. El nombre no puede ser solo números. |
+| Reportes | Rango máximo de 3 años. |
+
+Limitación conocida: PASO emite una constancia interna, no comprobantes SUNAT; por eso no se exige DNI en ventas mayores a S/ 700.

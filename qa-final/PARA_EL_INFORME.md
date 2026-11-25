@@ -61,16 +61,17 @@ Selección de 17 de los 85 casos (más DEF-06): al menos uno por módulo, los cr
 
 ### A.4 Métricas
 
-| Métrica | Meta | Ronda 1 | Ronda 2 (versión 1.3.1) | ¿Cumple? |
-| --- | --- | --- | --- | --- |
-| Casos aprobados | ≥ 95 % | 78 / 83 = 93,98 % | 83 / 83 = 100 % | Sí |
-| Casos críticos aprobados | 100 % | 51 / 53 = 96,23 % | 53 / 53 = 100 % | Sí |
-| Defectos críticos abiertos | 0 | 0 | 0 | Sí |
-| Cobertura de requisitos | 100 % | 13 / 13 | 13 / 13 | Sí |
-| Textos bajo el contraste mínimo | 0 | 501 de 1 220 | 0 de 1 166 | Sí |
-| Pruebas automáticas | 100 % | 23 / 23 | 29 / 29 | Sí |
+| Métrica | Meta | Ronda 1 | Ronda 2 (versión 1.3.1) | Ronda 3 (validaciones) | ¿Cumple? |
+| --- | --- | --- | --- | --- | --- |
+| Casos aprobados | ≥ 95 % | 78 / 83 = 93,98 % | 83 / 83 = 100 % | 83 / 83 = 100 % | Sí |
+| Casos críticos aprobados | 100 % | 51 / 53 = 96,23 % | 53 / 53 = 100 % | 53 / 53 = 100 % | Sí |
+| Defectos críticos abiertos | 0 | 0 | 0 | 0 | Sí |
+| Cobertura de requisitos | 100 % | 13 / 13 | 13 / 13 | 13 / 13 | Sí |
+| Textos bajo el contraste mínimo | 0 | 501 de 1 220 | 0 de 1 166 | 0 de 1 166 | Sí |
+| Pruebas automáticas | 100 % | 23 / 23 | 29 / 29 | 58 / 58 | Sí |
+| Validaciones de entrada que el servidor rechaza como manda la regla | 100 % | — | 36 / 61 = 59,02 % (25 por revisar, H-06 a H-14) | 61 / 61 = 100 % (matriz ampliada: 96 / 96) | Sí |
 
-Nota: cada caso se cuenta una vez, con el resultado de su última ejecución. En la ronda 2 se repitieron en el navegador los 5 casos fallidos y 5 relacionados; la regresión del resto se apoya en las 29 pruebas automáticas y en la prueba de entrega (servidor real, reinicio y persistencia).
+Nota: cada caso se cuenta una vez, con el resultado de su última ejecución. En la ronda 2 se repitieron en el navegador los 5 casos fallidos y 5 relacionados; la regresión del resto se apoya en las 29 pruebas automáticas y en la prueba de entrega (servidor real, reinicio y persistencia). En la ronda 3 (`qa-final/RONDA3.md`) se corrigieron los hallazgos H-04 a H-15 con 29 pruebas automáticas nuevas (58 en total), se repitió la matriz de validaciones y se volvió a ejecutar la regresión de los 83 casos: 83 / 83. Las filas de la ronda 2 de la tabla anterior no cambian: la ronda 3 no abrió defectos nuevos.
 
 ### A.5 Lista de verificación (checklist de la semana 7)
 
@@ -81,8 +82,8 @@ Nota: cada caso se cuenta una vez, con el resultado de su última ejecución. En
 | 3 | ¿Las compras y ventas actualizan correctamente el inventario por modelo, talla y color? | Cumple | Compra pendiente sin cambio (CP-30); recepción una sola vez (CP-33, CP-34); venta descuenta (CP-37); stock igual a la suma de movimientos en 15 de 15 variantes (CP-65). |
 | 4 | ¿Los totales de ventas, movimientos de caja y reportes son consistentes? | Cumple | Fórmula del efectivo esperado (CP-57); tarjeta y transferencia no alteran el efectivo (CP-38); el reporte coincide con la base de datos (CP-67). |
 | 5 | ¿Los permisos restringen las funciones según el rol? | Cumple | 17 de 17 peticiones prohibidas rechazadas con 403 (CP-12 a CP-14). |
-| 6 | ¿Se validan los campos obligatorios con mensajes comprensibles? | Cumple | Formularios y servidor validan tipo, rango y obligatoriedad (CP-08, CP-20, CP-44, CP-51, CP-81). |
-| 7 | ¿Se ejecutaron las pruebas previstas y se registraron sus resultados? | Cumple | 83 casos con resultado y captura; 29 de 29 pruebas automáticas. |
+| 6 | ¿Se validan los campos obligatorios con mensajes comprensibles? | Cumple | Formularios y servidor validan tipo, rango y obligatoriedad (CP-08, CP-20, CP-44, CP-51, CP-81); la ronda 3 añadió reglas de negocio (talla, topes, documento, contraseña) y avisos que nombran el campo (H-04 a H-15). |
+| 7 | ¿Se ejecutaron las pruebas previstas y se registraron sus resultados? | Cumple | 83 casos con resultado y captura; 58 de 58 pruebas automáticas. |
 | 8 | ¿Los errores detectados fueron corregidos y comprobados nuevamente? | Cumple | DEF-01 a DEF-06 corregidos y verificados en la ronda 2. |
 | 9 | ¿Los manuales y documentos corresponden a la versión entregada? | Cumple | Documentación y pantalla indican 1.3.1; guía de despliegue en Railway. |
 | 10 | ¿Se registró la conformidad del responsable de aceptar el entregable? | **Pendiente** | Falta el acta de aceptación del representante de Paso Sneakers. |
@@ -102,6 +103,12 @@ Resultado: **9 de 10** (ronda 1: 7 de 10). El punto 10 se completa con el acta d
 
 Observación OBS-06 (no es defecto): tras el aviso de DEF-01, la tarjeta del catálogo sigue mostrando el precio anterior hasta volver a buscar; el total cobrado es correcto. Queda como mejora.
 
+### A.6 bis Ronda 3: validaciones de entrada (H-04 a H-15)
+
+En una recorrida end-to-end del 25/11/2026 pasaron los 83 casos, pero una matriz de 61 validaciones encontró 25 entradas que el servidor aceptaba y no debía: tallas "abc", precios de S/ 9 999 999, precio menor que el costo, ajustes de +100 000 pares, contraseñas "12345678", DNI con letras. Tras aprobar las reglas de negocio (CC-10) se corrigieron con pruebas que fallan primero. Resultado: 61 / 61 validaciones como manda la regla (matriz ampliada, 96 / 96), 58 / 58 pruebas automáticas y 83 / 83 casos en la regresión. Detalle por hallazgo (antes, después y prueba) en `qa-final/RONDA3.md`.
+
+Limitación conocida: PASO emite una constancia interna, no comprobantes SUNAT; no se exige DNI en ventas mayores a S/ 700.
+
 ### A.7 Evidencias de validación (figuras)
 
 Numeración sugerida a partir de la Figura 12 (ajustar si cambia la numeración del informe). Archivos en `qa-final/evidencias/`.
@@ -115,7 +122,7 @@ Numeración sugerida a partir de la Figura 12 (ajustar si cambia la numeración 
 | 16 | DEF-02 después: el egreso se exporta como número en el CSV de caja | `CP-73_R2_csv-caja-egreso-numerico.png` | ⚠ Sí (contenido del CSV) |
 | 17 | DEF-06: inicio de sesión local (con cuentas de prueba) y web (sin ellas) | `DEF-06_R2_inicio-local-con-cuentas-de-prueba.png`, `DEF-06_R2_inicio-web-sin-cuentas-de-prueba.png` | No |
 | 18 | Permisos: el vendedor recibe 403 en funciones de administración | `CP-12_vendedor-acciones-prohibidas-403.png` | ⚠ Sí (encabezado) |
-| 19 | Pruebas automáticas: 29 de 29 aprobadas | captura de GitHub Actions en verde, o `salidas/ronda2/npm-test.txt` | No |
+| 19 | Pruebas automáticas: 58 de 58 aprobadas | captura de GitHub Actions en verde, o `salidas/ronda3/npm-test.txt` | No |
 
 Evidencia pendiente: **acta de aceptación** firmada por el representante de Paso Sneakers.
 

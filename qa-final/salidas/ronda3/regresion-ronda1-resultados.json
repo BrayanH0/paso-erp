@@ -1,0 +1,743 @@
+{
+  "CP-01": {
+    "status": "Aprobado",
+    "obtained": "Ingresa al Resumen general; cabecera muestra \"César AdministradorAdministrador\".",
+    "shots": [
+      "CP-01_login-admin-correcto.png"
+    ],
+    "at": "25/11/26, 1:08:23 p. m."
+  },
+  "CP-02": {
+    "status": "Aprobado",
+    "obtained": "Permanece en el login con el mensaje \"El correo o la contraseña son incorrectos.\".",
+    "shots": [
+      "CP-02_login-contrasena-incorrecta.png"
+    ],
+    "at": "25/11/26, 1:08:24 p. m."
+  },
+  "CP-03": {
+    "status": "Aprobado",
+    "obtained": "/api/bootstrap responde {\"error\":\"Inicia sesión para continuar.\"}; /api/reports responde HTTP 401.",
+    "shots": [
+      "CP-03_api-sin-sesion-401.png"
+    ],
+    "at": "25/11/26, 1:08:24 p. m."
+  },
+  "CP-04": {
+    "status": "Aprobado",
+    "obtained": "Tras \"Cerrar sesión\" se muestra el login; la cookie anterior recibe HTTP 401 \"Inicia sesión para continuar.\". Cookie: HttpOnly=true, SameSite=Strict.",
+    "shots": [
+      "CP-04_logout-vuelve-al-login.png",
+      "CP-04_cookie-anterior-rechazada.png"
+    ],
+    "at": "25/11/26, 1:08:26 p. m."
+  },
+  "CP-05": {
+    "status": "Aprobado",
+    "obtained": "Intentos 1–8: \"El correo o la contraseña son incorrectos.\"; intento 9: \"Demasiados intentos. Espera 15 minutos antes de volver a ingresar.\".",
+    "shots": [
+      "CP-05_bloqueo-tras-8-intentos.png"
+    ],
+    "at": "25/11/26, 1:08:31 p. m."
+  },
+  "CP-06": {
+    "status": "Aprobado",
+    "obtained": "Mensaje \"Usuario guardado.\". Usuario id 4: rol seller, cash_access=0, activo=1.",
+    "shots": [
+      "CP-06_usuarios-antes.png",
+      "CP-06_formulario-nuevo-vendedor.png",
+      "CP-06_usuarios-despues.png"
+    ],
+    "at": "25/11/26, 1:08:34 p. m."
+  },
+  "CP-07": {
+    "status": "Aprobado",
+    "obtained": "Mensaje en el formulario: \"Correo: ya está registrado por otro usuario.\".",
+    "shots": [
+      "CP-07_correo-duplicado-rechazado.png"
+    ],
+    "at": "25/11/26, 1:15:55 p. m."
+  },
+  "CP-08": {
+    "status": "Aprobado",
+    "obtained": "Navegador bloquea el envío (\"Alarga el texto a 8 o más caracteres (actualmente, usas 5 caracteres).\"). Servidor: HTTP 400 \"La contraseña debe tener entre 8 y 128 caracteres.\".",
+    "shots": [
+      "CP-08_contrasena-corta-formulario.png",
+      "CP-08_contrasena-corta-api.png"
+    ],
+    "at": "25/11/26, 1:08:36 p. m."
+  },
+  "CP-09": {
+    "status": "Aprobado",
+    "obtained": "Desactivar: \"No puedes desactivar tu cuenta ni quitarte el rol de administrador.\". Cambiar su rol a vendedor por API: HTTP 400 \"No puedes desactivar tu cuenta ni quitarte el rol de administrador.\".",
+    "shots": [
+      "CP-09_admin-no-puede-desactivarse.png"
+    ],
+    "at": "25/11/26, 1:08:37 p. m."
+  },
+  "CP-10": {
+    "status": "Aprobado",
+    "obtained": "Usuario renombrado y marcado Inactivo. Su sesión abierta recibe HTTP 401; nuevo login: \"El correo o la contraseña son incorrectos.\".",
+    "shots": [
+      "CP-10_editar-y-desactivar-usuario.png",
+      "CP-10_usuario-inactivo-en-lista.png",
+      "CP-10_usuario-desactivado-no-ingresa.png"
+    ],
+    "at": "25/11/26, 1:09:11 p. m."
+  },
+  "CP-11": {
+    "status": "Aprobado",
+    "obtained": "administrador: Resumen general, Productos, Inventario, Ventas, Clientes, Compras, Proveedores, Caja, Reportes, Usuarios y roles | vendedor-con-caja: Resumen general, Productos, Inventario, Ventas, Clientes, Caja | vendedor-sin-caja: Resumen general, Productos, Inventario, Ventas, Clientes | almacen: Resumen general, Productos, Inventario, Compras",
+    "shots": [
+      "CP-11_menu-administrador.png",
+      "CP-11_menu-vendedor-con-caja.png",
+      "CP-11_menu-vendedor-sin-caja.png",
+      "CP-11_menu-almacen.png"
+    ],
+    "at": "25/11/26, 1:09:14 p. m."
+  },
+  "CP-12": {
+    "status": "Aprobado",
+    "obtained": "GET /api/reports → 403; POST /api/products → 403; POST /api/inventory/adjustments → 403; POST /api/suppliers → 403; POST /api/purchases → 403; POST /api/users → 403; POST /api/purchases/1/receive → 403",
+    "shots": [
+      "CP-12_vendedor-acciones-prohibidas-403.png"
+    ],
+    "at": "25/11/26, 1:09:17 p. m."
+  },
+  "CP-13": {
+    "status": "Aprobado",
+    "obtained": "GET /api/sales/availability → 403; POST /api/sales → 403; POST /api/customers → 403; POST /api/cash/open → 403; GET /api/reports → 403; POST /api/purchases → 403; PUT /api/products/1 → 403",
+    "shots": [
+      "CP-13_almacen-acciones-prohibidas-403.png"
+    ],
+    "at": "25/11/26, 1:09:17 p. m."
+  },
+  "CP-14": {
+    "status": "Aprobado",
+    "obtained": "POST /api/cash/movements → 403; POST /api/cash/close → 403; POST /api/cash/open → 403. bootstrap sin datos de caja. #/cash muestra \"Mi tienda / Resumen general\".",
+    "shots": [
+      "CP-14_ruta-caja-redirige-a-resumen.png",
+      "CP-14_vendedor-sin-caja-403.png"
+    ],
+    "at": "25/11/26, 1:09:19 p. m."
+  },
+  "CP-15": {
+    "status": "Aprobado",
+    "obtained": "Vendedor en #/users ve \"Mi tienda / Resumen general\"; almacén en #/reports ve \"Mi tienda / Resumen general\".",
+    "shots": [
+      "CP-15_vendedor-url-usuarios-redirige.png",
+      "CP-15_almacen-url-reportes-redirige.png"
+    ],
+    "at": "25/11/26, 1:09:21 p. m."
+  },
+  "CP-16": {
+    "status": "Aprobado",
+    "obtained": "Costo visible a vendedor: false; a almacén: false; total de compra visible a almacén: false; costo en detalle de compra para almacén: false.",
+    "shots": [
+      "CP-16_costos-ocultos-vendedor-almacen.png"
+    ],
+    "at": "25/11/26, 1:09:21 p. m."
+  },
+  "CP-17": {
+    "status": "Aprobado",
+    "obtained": "HTTP 403 \"Origen de solicitud no permitido.\".",
+    "shots": [
+      "CP-17_origen-externo-rechazado.png"
+    ],
+    "at": "25/11/26, 1:09:22 p. m."
+  },
+  "CP-18": {
+    "status": "Aprobado",
+    "obtained": "\"Producto guardado.\". Variante id 13: stock 5, costo S/ 90, precio S/ 150, mínimo 2.",
+    "shots": [
+      "CP-18_productos-antes-sin-campus.png",
+      "CP-18_formulario-nueva-variante.png",
+      "CP-18_productos-despues-campus-5-pares.png"
+    ],
+    "campId": 13,
+    "at": "25/11/26, 1:09:24 p. m."
+  },
+  "CP-19": {
+    "status": "Aprobado",
+    "obtained": "SKU \"paso-campus-40-azul\": \"SKU: ya existe en otra variante (PASO-CAMPUS-40-AZUL). Usa un SKU distinto.\".",
+    "shots": [
+      "CP-19_sku-duplicado-rechazado.png"
+    ],
+    "at": "25/11/26, 1:15:57 p. m."
+  },
+  "CP-20": {
+    "status": "Aprobado",
+    "obtained": "Formulario vacío: \"Completa este campo\". API: Precio 0 → 400 \"Precio: ingresa un importe válido, desde 0.01 hasta S/ 20000 y con hasta dos decimales.\"; Costo negativo → 400 \"Costo: ingresa un importe válido, de 0 hasta S/ 20000 y con hasta dos decimales.\"; Precio con 3 decimales → 400 \"Precio: ingresa un importe válido, desde 0.01 hasta S/ 20000 y con hasta dos decimales.\"; Categoría no permitida → 400 \"Categoría: selecciona una opción válida.\"; Marca vacía → 400 \"Marca: ingresa un texto de 1 a 60 caracteres.\"; Stock inicial negativo → 400 \"Stock inicial: debe ser un entero entre 0 y 2000.\"; Precio como texto → 400 \"Precio: ingresa un importe válido, desde 0.01 hasta S/ 20000 y con hasta dos decimales.\".",
+    "shots": [
+      "CP-20_formulario-vacio-bloqueado.png",
+      "CP-20_valores-invalidos-api.png"
+    ],
+    "at": "25/11/26, 1:09:26 p. m."
+  },
+  "CP-21": {
+    "status": "Aprobado",
+    "obtained": "Precio 269 → 279; stock sin cambios (3 → 3).",
+    "shots": [
+      "CP-21_converse-antes-269.png",
+      "CP-21_converse-despues-279.png"
+    ],
+    "at": "25/11/26, 1:09:27 p. m."
+  },
+  "CP-22": {
+    "status": "Aprobado",
+    "obtained": "Variante QA-INACT-41 listada en \"Inactivos\"; ajuste rechazado: HTTP 400 \"El producto está inactivo.\".",
+    "shots": [
+      "CP-22_variante-en-inactivos.png",
+      "CP-22_ajuste-producto-inactivo.png"
+    ],
+    "inactId": 14,
+    "at": "25/11/26, 1:09:29 p. m."
+  },
+  "CP-23": {
+    "status": "Aprobado",
+    "obtained": "Filas: SKU \"NK-AF1\" 3 (esperado 3); modelo \"Samba\" 2 (esp. 2); color \"Verde\" 2 (esp. 2); talla \"42\" 3 filas.",
+    "shots": [
+      "CP-23_busqueda-por-sku.png",
+      "CP-23_busqueda-por-modelo.png",
+      "CP-23_busqueda-por-color.png",
+      "CP-23_busqueda-por-talla.png"
+    ],
+    "at": "25/11/26, 1:09:32 p. m."
+  },
+  "CP-24": {
+    "status": "Aprobado",
+    "obtained": "Pestaña Stock bajo: 3 filas; contador del menú: 3; según datos (stock ≤ mínimo): 3 (CV-CHK-37-W:3/4, NB-550-42-G:3/4, NK-AF1-42-W:5/5).",
+    "shots": [
+      "CP-24_stock-bajo.png"
+    ],
+    "at": "25/11/26, 1:09:33 p. m."
+  },
+  "CP-25": {
+    "status": "Aprobado",
+    "obtained": "\"Ajuste registrado.\". Stock 16 → 15. Movimiento: -1, motivo \"Par deteriorado en exhibición\", usuario Diego Almacén.",
+    "shots": [
+      "CP-25_puma-antes-ajuste.png",
+      "CP-25_formulario-ajuste.png",
+      "CP-25_puma-despues-ajuste.png",
+      "CP-25_movimiento-registrado.png"
+    ],
+    "at": "25/11/26, 1:09:36 p. m."
+  },
+  "CP-26": {
+    "status": "Aprobado",
+    "obtained": "Converse (stock 3) con −99: \"El ajuste dejaría el inventario con stock negativo.\". Stock final 3.",
+    "shots": [
+      "CP-26_ajuste-stock-negativo-rechazado.png"
+    ],
+    "at": "25/11/26, 1:09:37 p. m."
+  },
+  "CP-27": {
+    "status": "Aprobado",
+    "obtained": "Formulario: \"Completa este campo\". API: Motivo con solo espacios → 400 \"Motivo: ingresa un texto de 1 a 250 caracteres.\"; Cantidad 0 → 400 \"La cantidad debe ser distinta de cero.\"; Cantidad decimal → 400 \"Cantidad: debe ser un entero entre -200 y 200.\".",
+    "shots": [
+      "CP-27_motivo-vacio-bloqueado.png",
+      "CP-27_ajustes-invalidos-api.png"
+    ],
+    "at": "25/11/26, 1:09:38 p. m."
+  },
+  "CP-28": {
+    "status": "Aprobado",
+    "obtained": "\"Proveedor guardado.\". Proveedor id 4 con RUC 20444444441; edición de teléfono 999 888 777 → 999 888 000.",
+    "shots": [
+      "CP-28_proveedores-antes.png",
+      "CP-28_proveedores-despues.png",
+      "CP-28_proveedor-editado.png"
+    ],
+    "at": "25/11/26, 1:09:41 p. m."
+  },
+  "CP-29": {
+    "status": "Aprobado",
+    "obtained": "Formulario: \"Incluye un signo \"@\" en la dirección de correo electrónico. La dirección \"correo-sin-arroba\" no incluye el signo \"@\".\". API: Nombre vacío → 400 \"Nombre: ingresa un texto de 1 a 120 caracteres.\"; Correo inválido → 400 \"Ingresa un correo electrónico válido.\".",
+    "shots": [
+      "CP-29_correo-invalido-bloqueado.png",
+      "CP-29_proveedor-invalido-api.png"
+    ],
+    "at": "25/11/26, 1:09:43 p. m."
+  },
+  "CP-30": {
+    "status": "Aprobado",
+    "obtained": "Total mostrado S/ 270.00; \"Compra registrada. Pendiente de recepción.\". Compra C-0002: total S/ 270, estado pending. Stock Campus 5 → 5.",
+    "shots": [
+      "CP-30_inventario-antes-campus-5.png",
+      "CP-30_formulario-compra-total-270.png",
+      "CP-30_compra-por-recibir.png",
+      "CP-30_inventario-despues-sigue-5.png"
+    ],
+    "purchaseId": 2,
+    "at": "25/11/26, 1:09:46 p. m."
+  },
+  "CP-31": {
+    "status": "Aprobado",
+    "obtained": "Total en pantalla S/ 1,602.00; guardado S/ 1602 (esperado 2×230 + 4×285.50 = 1 602.00), 6 pares.",
+    "shots": [
+      "CP-31_compra-dos-lineas.png",
+      "CP-31_compra-dos-lineas-registrada.png"
+    ],
+    "purchase2": 3,
+    "at": "25/11/26, 1:09:48 p. m."
+  },
+  "CP-32": {
+    "status": "Aprobado",
+    "obtained": "Formulario sin proveedor: \"Selecciona un elemento de la lista\". API: Costo unitario 0 → 400 \"Costo unitario: ingresa un importe válido, desde 0.01 hasta S/ 20000 y con hasta dos decimales.\"; Sin líneas → 400 \"Agrega entre 1 y 100 productos.\"; Misma variante en dos líneas → 400 \"Combina las cantidades de un mismo producto en una sola línea.\"; Variante inactiva → 400 \"La compra contiene un producto inactivo.\"; Proveedor inexistente → 404 \"El registro no existe.\"; Cantidad 0 → 400 \"Cantidad: debe ser un entero entre 1 y 10000.\".",
+    "shots": [
+      "CP-32_compra-sin-proveedor-bloqueada.png",
+      "CP-32_compras-invalidas-api.png"
+    ],
+    "at": "25/11/26, 1:09:49 p. m."
+  },
+  "CP-33": {
+    "status": "Aprobado",
+    "obtained": "\"Mercadería recibida. Inventario actualizado.\". Stock Campus 5 → 8; estado received; movimiento +3 \"Recepción C-0002\"; costo S/ 90.",
+    "shots": [
+      "CP-33_almacen-compras-pendientes.png",
+      "CP-33_confirmar-recepcion.png",
+      "CP-33_compra-recibida.png",
+      "CP-33_inventario-despues-campus-8.png"
+    ],
+    "at": "25/11/26, 1:09:51 p. m."
+  },
+  "CP-34": {
+    "status": "Aprobado",
+    "obtained": "Botón \"Recibir\" visible: false. API: HTTP 409 \"Esta compra ya fue recibida.\". Stock se mantiene en 8.",
+    "shots": [
+      "CP-34_sin-boton-recibir.png",
+      "CP-34_segunda-recepcion-409.png"
+    ],
+    "at": "25/11/26, 1:09:52 p. m."
+  },
+  "CP-35": {
+    "status": "Aprobado",
+    "obtained": "Asics Gel-1130 42: 5 → 7; New Balance 550 42: 3 → 7; costo NB actualizado a S/ 285.5.",
+    "shots": [
+      "CP-35_stock-despues-recepcion-dos-lineas.png"
+    ],
+    "at": "25/11/26, 1:09:54 p. m."
+  },
+  "CP-36": {
+    "status": "Aprobado",
+    "obtained": "La recepción responde HTTP 400; la variante inactiva queda con stock 1 (activo=0). El alta de compras sí rechaza variantes inactivas (CP-32), pero la recepción no lo comprueba.",
+    "shots": [
+      "CP-36_recepcion-de-variante-inactiva.png"
+    ],
+    "at": "25/11/26, 1:09:54 p. m."
+  },
+  "CP-49": {
+    "status": "Aprobado",
+    "obtained": "Vendedor registra cliente: \"Cliente guardado.\". Id 6, DNI 75678901, correo lucia.paredes@correo.example.",
+    "shots": [
+      "CP-49_clientes-antes.png",
+      "CP-49_formulario-cliente.png",
+      "CP-49_clientes-despues.png"
+    ],
+    "at": "25/11/26, 1:09:58 p. m."
+  },
+  "CP-50": {
+    "status": "Aprobado",
+    "obtained": "\"Cliente guardado.\". Teléfono 987 654 321 → 987 000 111.",
+    "shots": [
+      "CP-50_cliente-editado.png"
+    ],
+    "at": "25/11/26, 1:09:58 p. m."
+  },
+  "CP-51": {
+    "status": "Aprobado",
+    "obtained": "Formulario: \"Completa este campo\". API: Nombre vacío → 400 \"Nombre: ingresa un texto de 1 a 120 caracteres.\"; Correo inválido → 400 \"Ingresa un correo electrónico válido.\"; Documento de 25 caracteres → 400 \"Documento: ingresa un texto de 1 a 20 caracteres.\"; Editar cliente inexistente → 404 \"El registro no existe.\".",
+    "shots": [
+      "CP-51_cliente-sin-nombre-bloqueado.png",
+      "CP-51_cliente-invalido-api.png"
+    ],
+    "at": "25/11/26, 1:10:00 p. m."
+  },
+  "CP-52": {
+    "status": "Aprobado",
+    "obtained": "Cliente guardado (HTTP 201); en la tabla el nombre aparece como texto literal; imágenes inyectadas: 0; título de la página: \"Clientes · PASO ERP\".",
+    "shots": [
+      "CP-52_nombre-con-html-se-muestra-como-texto.png"
+    ],
+    "at": "25/11/26, 1:10:01 p. m."
+  },
+  "CP-37": {
+    "status": "Aprobado",
+    "obtained": "Total en carrito S/ 300.00. Venta V-0033 S/ 300, efectivo. Stock 8 → 6. Efectivo esperado S/ 988 → S/ 1288 (+300).",
+    "shots": [
+      "CP-37_antes-inventario-campus-8.png",
+      "CP-37_antes-caja.png",
+      "CP-37_carrito-2-pares-300.png",
+      "CP-37_constancia-generada.png",
+      "CP-37_despues-inventario-campus-6.png",
+      "CP-37_despues-caja-mas-300.png"
+    ],
+    "saleId": 33,
+    "at": "25/11/26, 1:10:06 p. m."
+  },
+  "CP-38": {
+    "status": "Aprobado",
+    "obtained": "V-0034 tarjeta S/ 429, cliente Lucía Paredes. Stock Samba 39 13 → 12. Efectivo esperado S/ 1288 → S/ 1288.",
+    "shots": [
+      "CP-38_carrito-tarjeta-cliente-registrado.png",
+      "CP-38_constancia-tarjeta.png",
+      "CP-38_caja-sin-cambio-tras-tarjeta.png"
+    ],
+    "at": "25/11/26, 1:10:08 p. m."
+  },
+  "CP-39": {
+    "status": "Aprobado",
+    "obtained": "Carrito S/ 797.00; venta S/ 797 (esperado 299 + 2 × 249 = 797). Stock Puma 15→14, Runfalcon 14→12. Efectivo sin cambio: S/ 1288.",
+    "shots": [
+      "CP-39_carrito-dos-variantes-transferencia.png",
+      "CP-39_constancia-transferencia.png"
+    ],
+    "saleId": 35,
+    "at": "25/11/26, 1:10:10 p. m."
+  },
+  "CP-40": {
+    "status": "Aprobado",
+    "obtained": "Stock 3: tras 4 clics la cantidad queda en 3 y aparece \"Ya agregaste todos los pares disponibles.\". Al quitar todos, líneas=0; confirmar vacío: \"Agrega al menos un producto a la venta.\".",
+    "shots": [
+      "CP-40_carrito-limita-al-stock.png",
+      "CP-40_carrito-vacio-no-confirma.png"
+    ],
+    "at": "25/11/26, 1:10:12 p. m."
+  },
+  "CP-41": {
+    "status": "Aprobado",
+    "obtained": "HTTP 400 \"Stock insuficiente para Chuck Taylor, talla 37. Disponible: 3.\". Ventas 35→35; stock Campus 6→6; efectivo sin cambio.",
+    "shots": [
+      "CP-41_venta-sin-stock-rollback.png"
+    ],
+    "at": "25/11/26, 1:10:13 p. m."
+  },
+  "CP-42": {
+    "status": "Aprobado",
+    "obtained": "1.ª: HTTP 201 id 36; 2.ª: HTTP 201 mismo id, repeated=true; con otra cantidad: HTTP 409 \"Este identificador ya corresponde a otra venta.\". Stock Puma bajó solo 1 par.",
+    "shots": [
+      "CP-42_reintento-no-duplica.png"
+    ],
+    "at": "25/11/26, 1:10:13 p. m."
+  },
+  "CP-43": {
+    "status": "Aprobado",
+    "obtained": "El servidor registra S/ 249 (precio real 249), no S/ 0.01.",
+    "shots": [
+      "CP-43_precio-manipulado-ignorado.png"
+    ],
+    "at": "25/11/26, 1:10:14 p. m."
+  },
+  "CP-44": {
+    "status": "Aprobado",
+    "obtained": "Medio de pago \"crypto\" → 400 \"Medio de pago: selecciona una opción válida.\"; Cantidad negativa → 400 \"Cantidad: debe ser un entero entre 1 y 10000.\"; Producto inexistente → 404 \"El registro no existe.\"; Cliente inexistente → 404 \"El registro no existe.\"; Sin request_id → 400 \"Identificador de operación: ingresa un texto de 1 a 80 caracteres.\"",
+    "shots": [
+      "CP-44_ventas-invalidas-api.png"
+    ],
+    "at": "25/11/26, 1:10:14 p. m."
+  },
+  "CP-45": {
+    "status": "Aprobado",
+    "obtained": "Resultados en el punto de venta: 0. API: HTTP 400 \"Inactivo QA, talla 40, Negro: la variante está inactiva y no se puede vender.\" (el mensaje habla de stock insuficiente aunque la causa es que está inactiva; la variante tiene 2 pares).",
+    "shots": [
+      "CP-45_inactiva-no-aparece-en-pos.png",
+      "CP-45_venta-inactiva-api.png"
+    ],
+    "at": "25/11/26, 1:10:15 p. m."
+  },
+  "CP-46": {
+    "status": "Aprobado",
+    "obtained": "Constancia contiene número, cliente, vendedora, medio de pago, variante, total S/ 300.00 y la leyenda \"Constancia interna sin valor de comprobante tributario\". En vista de impresión el menú lateral se oculta: true. PDF generado por Chrome: 2026-11-25_CP-46_constancia-guardada-como.pdf.",
+    "shots": [
+      "CP-46_constancia-reabierta-desde-ventas.png",
+      "CP-46_vista-de-impresion.png",
+      "2026-11-25_CP-46_constancia-guardada-como.pdf"
+    ],
+    "at": "25/11/26, 1:10:17 p. m."
+  },
+  "CP-47": {
+    "status": "Aprobado",
+    "obtained": "Tras renombrar la variante a \"Samba OG Edición 2027\" (S/ 499) y el cliente a \"Lucía Paredes Ríos\", la constancia V-0034 sigue mostrando \"Samba OG\", S/ 429.00 y \"Lucía Paredes\".",
+    "shots": [
+      "CP-47_constancia-conserva-datos-originales.png"
+    ],
+    "at": "25/11/26, 1:10:17 p. m."
+  },
+  "CP-53": {
+    "status": "Aprobado",
+    "obtained": "\"Movimiento registrado.\". Efectivo esperado S/ 1288.00 → S/ 1338.00.",
+    "shots": [
+      "CP-53_caja-antes-ingreso.png",
+      "CP-53_formulario-ingreso.png",
+      "CP-53_caja-despues-ingreso-mas-50.png"
+    ],
+    "at": "25/11/26, 1:10:52 p. m."
+  },
+  "CP-54": {
+    "status": "Aprobado",
+    "obtained": "\"Movimiento registrado.\". Efectivo esperado S/ 1338.00 → S/ 1318.00.",
+    "shots": [
+      "CP-54_caja-despues-egreso-menos-20.png"
+    ],
+    "at": "25/11/26, 1:10:53 p. m."
+  },
+  "CP-55": {
+    "status": "Aprobado",
+    "obtained": "Egreso de S/ 1319.00 con S/ 1318.00 disponibles: \"El egreso supera el efectivo disponible en caja.\". Esperado sin cambio (S/ 1318.00).",
+    "shots": [
+      "CP-55_egreso-excesivo-rechazado.png"
+    ],
+    "at": "25/11/26, 1:10:54 p. m."
+  },
+  "CP-56": {
+    "status": "Aprobado",
+    "obtained": "Importe 0 → 400 \"Importe: ingresa un importe válido, desde 0.01 hasta S/ 2000 y con hasta dos decimales.\"; Importe negativo → 400 \"Importe: ingresa un importe válido, desde 0.01 hasta S/ 2000 y con hasta dos decimales.\"; Importe con 3 decimales → 400 \"Importe: ingresa un importe válido, desde 0.01 hasta S/ 2000 y con hasta dos decimales.\"; Motivo vacío → 400 \"Motivo: ingresa un texto de 1 a 250 caracteres.\"; Tipo \"sale\" manual → 400 \"Tipo de movimiento: selecciona una opción válida.\"; Abrir caja ya abierta → 409 \"Ya hay una caja abierta.\"",
+    "shots": [
+      "CP-56_movimientos-caja-invalidos.png"
+    ],
+    "at": "25/11/26, 1:10:54 p. m."
+  },
+  "CP-57": {
+    "status": "Aprobado",
+    "obtained": "Fondo S/ 200.00 + ventas en efectivo S/ 1088.00 + ingresos S/ 50.00 − egresos S/ 20.00 = S/ 1318.00; el sistema muestra S/ 1318.00. Cierre: \"Tu caja está cuadrada.Esperado: S/ 1,318.00Contado: S/ 1,318.00Diferencia: S/ 0.00\". Historial: esperado S/ 1318.00, contado S/ 1318.00, diferencia S/ 0.00.",
+    "shots": [
+      "CP-57_caja-antes-cierre.png",
+      "CP-57_formulario-cierre.png",
+      "CP-57_cierre-diferencia-cero.png",
+      "CP-57_historial-cierre.png"
+    ],
+    "session": 7,
+    "at": "25/11/26, 1:10:56 p. m."
+  },
+  "CP-58": {
+    "status": "Aprobado",
+    "obtained": "Vendedor autorizado: \"La caja de hoy debe estar abierta para registrar una venta.\" y se abre \"Mi tienda / Caja\". Vendedora sin permiso: \"La caja de hoy debe estar abierta para registrar una venta. Avisa a quien gestiona la caja.\". API: HTTP 400 \"La caja de hoy debe estar abierta para registrar una venta.\".",
+    "shots": [
+      "CP-58_vendedor-con-permiso-redirigido-a-caja.png",
+      "CP-58_vendedor-sin-permiso-aviso.png",
+      "CP-58_venta-caja-cerrada-api.png"
+    ],
+    "at": "25/11/26, 1:11:00 p. m."
+  },
+  "CP-59": {
+    "status": "Aprobado",
+    "obtained": "\"Caja abierta.\". Caja id 8: fondo S/ 150.00, esperado S/ 150.00. Segunda apertura: HTTP 409 \"Ya hay una caja abierta.\"; fondo negativo: HTTP 400.",
+    "shots": [
+      "CP-59_caja-cerrada-antes-apertura.png",
+      "CP-59_caja-abierta-fondo-150.png",
+      "CP-59_segunda-apertura-rechazada.png"
+    ],
+    "at": "25/11/26, 1:11:01 p. m."
+  },
+  "CP-60": {
+    "status": "Aprobado",
+    "obtained": "V-0038 atendida por Rosa Quispe, S/ 249.00 en efectivo. Esperado de caja S/ 150.00 → S/ 399.00.",
+    "shots": [
+      "CP-60_venta-de-vendedora-sin-permiso.png",
+      "CP-60_caja-registra-la-venta.png"
+    ],
+    "at": "25/11/26, 1:11:03 p. m."
+  },
+  "CP-61": {
+    "status": "Aprobado",
+    "obtained": "Al conceder el permiso la sesión abierta de Rosa recibe HTTP 401; al volver a entrar su menú es: Resumen general, Productos, Inventario, Ventas, Clientes, Caja. Al retirarlo, su sesión recibe HTTP 401.",
+    "shots": [
+      "CP-61_conceder-permiso-caja.png",
+      "CP-61_vendedora-ve-caja-tras-reingresar.png"
+    ],
+    "at": "25/11/26, 1:11:05 p. m."
+  },
+  "CP-62": {
+    "status": "Aprobado",
+    "obtained": "Esperado S/ 399.00, contado S/ 388.50: \"Hay una diferencia registrada.Esperado: S/ 399.00Contado: S/ 388.50Diferencia: -S/ 10.50\". Historial: diferencia S/ -10.50.",
+    "shots": [
+      "CP-62_cierre-con-faltante.png"
+    ],
+    "at": "25/11/26, 1:11:06 p. m."
+  },
+  "CP-63": {
+    "status": "Aprobado",
+    "obtained": "Disponibilidad: ready=false \"La caja pertenece a otra fecha. Debe cerrarse y abrirse la caja de hoy.\". Venta: 400; movimiento: 400 \"Cierra la caja anterior y abre la caja de hoy.\"; interfaz: \"La caja pertenece a otra fecha. Debe cerrarse y abrirse la caja de hoy.\". Cerrar la caja antigua: 201; abrir la de hoy con S/ 200: 201.",
+    "shots": [
+      "CP-63_caja-de-otro-dia-aviso.png",
+      "CP-63_caja-de-otro-dia-api.png"
+    ],
+    "at": "25/11/26, 1:11:08 p. m."
+  },
+  "CP-64": {
+    "status": "Aprobado",
+    "obtained": "Movimientos de Campus en orden: initial +5, purchase +3, sale -2, adjustment -1. Suma = 5; stock actual 5.",
+    "shots": [
+      "CP-64_campus-antes-ajuste-6.png",
+      "CP-64_campus-despues-ajuste-5.png",
+      "CP-64_kardex-campus.png"
+    ],
+    "at": "25/11/26, 1:11:13 p. m."
+  },
+  "CP-65": {
+    "status": "Aprobado",
+    "obtained": "15 variantes revisadas; diferencias: 0.",
+    "shots": [
+      "CP-65_stock-igual-a-movimientos.png"
+    ],
+    "at": "25/11/26, 1:11:13 p. m."
+  },
+  "CP-66": {
+    "status": "Aprobado",
+    "obtained": "Fila de Más vendidos: \"PASO Campus académico40 / Azul2S/ 300.00S/ 120.00\". API: 2 pares, ventas S/ 300.00, margen S/ 120.00 (esperado 2 × (150 − 90) = S/ 120.00).",
+    "shots": [
+      "CP-66_reporte-hoy-mas-vendidos.png"
+    ],
+    "at": "25/11/26, 1:11:15 p. m."
+  },
+  "CP-67": {
+    "status": "Aprobado",
+    "obtained": "11 ventas por S/ 4368.00 hoy. totals.sales = Σ ventas (BD): coincide; totals.count = n.º ventas (BD): coincide; Σ por medio de pago: coincide; n.º por medio de pago: coincide; Σ ingresos de Más vendidos: coincide; Σ ventas diarias: coincide; pares vendidos: coincide; margen bruto: coincide.",
+    "shots": [
+      "CP-66_reporte-hoy-mas-vendidos.png",
+      "CP-67_reporte-cuadra-con-ventas.png"
+    ],
+    "at": "25/11/26, 1:11:15 p. m."
+  },
+  "CP-68": {
+    "status": "Aprobado",
+    "obtained": "Reporte: sale 4 mov. S/ 1337.00; income 1 mov. S/ 50.00; expense 1 mov. S/ 20.00. Base: expense 1 mov. S/ 20.00; income 1 mov. S/ 50.00; sale 4 mov. S/ 1337.00. Ventas en efectivo del día: S/ 1337.00.",
+    "shots": [
+      "CP-68_reporte-movimientos-de-caja.png"
+    ],
+    "at": "25/11/26, 1:11:16 p. m."
+  },
+  "CP-69": {
+    "status": "Aprobado",
+    "obtained": "Stock actual: 13 filas (activas en BD: 13); total de pares 125 (BD 125). Stock mínimo: 2 filas (BD 2).",
+    "shots": [
+      "CP-69_reporte-stock-actual.png",
+      "CP-69_reporte-stock-minimo.png"
+    ],
+    "at": "25/11/26, 1:11:17 p. m."
+  },
+  "CP-70": {
+    "status": "Aprobado",
+    "obtained": "Interfaz: \"La fecha inicial debe ser anterior o igual a la final.\". API: from > to → 400 \"La fecha inicial debe ser anterior o igual a la final.\"; 30 de febrero → 400 \"El rango de fechas no es válido.\"; Formato dd/mm/aaaa → 400 \"El rango de fechas no es válido.\".",
+    "shots": [
+      "CP-70_rango-invertido-rechazado.png",
+      "CP-70_fechas-invalidas-api.png"
+    ],
+    "at": "25/11/26, 1:11:54 p. m."
+  },
+  "CP-72": {
+    "status": "Aprobado",
+    "obtained": "Resumen de hoy: S/ 4368.00 en 11 ventas (reporte: S/ 4368.00 / 11); pares 125; por reponer 2.",
+    "shots": [
+      "CP-72_resumen-hoy.png"
+    ],
+    "at": "25/11/26, 1:12:00 p. m."
+  },
+  "CP-75": {
+    "status": "Aprobado",
+    "obtained": "Tras recargar (F5) en Ventas, la pantalla sigue en Ventas con la sesión del administrador; no se pide login.",
+    "shots": [
+      "CP-75_recarga-conserva-sesion.png"
+    ],
+    "at": "25/11/26, 1:12:03 p. m."
+  },
+  "CP-76": {
+    "status": "Aprobado",
+    "obtained": "Servidor detenido con Ctrl+C equivalente y reiniciado sobre la misma base temporal. La sesión del navegador sigue válida (true). 12 indicadores comparados; diferencias: ninguna (ventas 38, stock Campus 5, esperado de caja S/ 200). No se volvieron a sembrar datos.",
+    "shots": [
+      "CP-76_despues-de-reiniciar-ventas.png",
+      "CP-76_despues-de-reiniciar-caja.png",
+      "CP-76_despues-de-reiniciar-campus-5.png",
+      "CP-76_comparacion-antes-despues.png"
+    ],
+    "at": "25/11/26, 1:14:34 p. m."
+  },
+  "CP-73": {
+    "status": "Aprobado",
+    "obtained": "El egreso de S/ 20.00 se exporta como \"-20.00\". Los ingresos y ventas se exportan como números (por ejemplo \"249.00\"). Suma de la columna en una hoja de cálculo: el egreso no se resta.",
+    "shots": [
+      "CP-73_csv-caja-egreso-como-texto.png"
+    ],
+    "at": "25/11/26, 1:14:36 p. m."
+  },
+  "CP-77": {
+    "status": "Aprobado",
+    "obtained": "Al abrir \"Nueva venta\" el foco inicial está en \"Cerrar ventana\"; 1 Tab hasta el buscador; 7 Tab desde el producto hasta \"Confirmar venta\". Login, selección de producto (pos-product), confirmación de venta y cierre de la constancia con Escape se hacen solo con teclado (constancia generada: true; Escape cierra: true). En 30 paradas de Tab, elementos sin contorno ni sombra de foco: ninguno.",
+    "shots": [
+      "CP-77_teclado-login-foco-en-contrasena.png",
+      "2026-11-25_CP-77_teclado-foco-visible-menu.png",
+      "CP-77_teclado-producto-agregado-al-carrito.png",
+      "CP-77_teclado-foco-en-confirmar-venta.png",
+      "CP-77_teclado-escape-cierra-constancia.png"
+    ],
+    "at": "25/11/26, 1:14:42 p. m."
+  },
+  "CP-78": {
+    "status": "Aprobado",
+    "obtained": "1234 textos medidos en 8 pantallas: 0 no alcanzan el mínimo. Peores combinaciones: .",
+    "shots": [
+      "CP-78_tabla-de-contraste.png",
+      "CP-78_textos-con-bajo-contraste-resaltados.png"
+    ],
+    "at": "25/11/26, 1:14:48 p. m."
+  },
+  "CP-79": {
+    "status": "Aprobado",
+    "obtained": "Ventana 1366×860 al 200 % (683×430 px CSS). Desplazamiento horizontal de página en: ninguna pantalla. El menú pasa a botón \"Abrir menú\" y funciona. Venta con tarjeta completada (constancia: true). Las tablas anchas se desplazan dentro de su contenedor (true).",
+    "shots": [
+      "CP-79_zoom200-login.png",
+      "CP-79_zoom200-resumen.png",
+      "CP-79_zoom200-menu-abierto.png",
+      "CP-79_zoom200-carrito.png",
+      "CP-79_zoom200-constancia.png",
+      "CP-79_zoom200-inventario.png"
+    ],
+    "at": "25/11/26, 1:14:55 p. m."
+  },
+  "CP-80": {
+    "status": "Aprobado",
+    "obtained": "45 campos visibles en 11 formularios; sin etiqueta asociada: ninguno.",
+    "shots": [
+      "CP-80_tabla-campos-y-etiquetas.png",
+      "CP-80_formulario-producto-con-etiquetas.png"
+    ],
+    "at": "25/11/26, 1:15:05 p. m."
+  },
+  "CP-81": {
+    "status": "Aprobado",
+    "obtained": "44 mensajes de error distintos revisados: en español, sin términos técnicos (0), indican el campo y la regla (p. ej. \"Precio: ingresa un importe válido con hasta dos decimales.\"). Los errores de formulario usan role=\"alert\" y los avisos role=\"status\" aria-live=\"polite\". Observaciones: la venta de una variante inactiva responde \"Stock insuficiente… Disponible: 0\" (CP-45) y el correo de usuario duplicado menciona \"SKU o correo\" (CP-07).",
+    "shots": [
+      "CP-81_mensajes-de-error-obtenidos.png",
+      "2026-11-25_CP-02_login-contrasena-incorrecta.png",
+      "2026-11-25_CP-26_ajuste-stock-negativo-rechazado.png",
+      "2026-11-25_CP-55_egreso-excesivo-rechazado.png"
+    ],
+    "at": "25/11/26, 1:15:07 p. m."
+  },
+  "CP-82": {
+    "status": "Aprobado",
+    "obtained": "La celda del cliente se exporta como \"'=HIPERVINCULO(\"\"http://ejemplo.example\"\": el apóstrofo inicial impide que la hoja de cálculo ejecute la fórmula.",
+    "shots": [
+      "CP-82_csv-formula-neutralizada.png"
+    ],
+    "at": "25/11/26, 1:15:09 p. m."
+  },
+  "CP-83": {
+    "status": "Aprobado",
+    "obtained": "Con 390 px de ancho no hay desplazamiento horizontal de página (true); el menú se abre con el botón y se cierra con Escape (true).",
+    "shots": [
+      "CP-83_movil-login.png",
+      "CP-83_movil-inventario.png",
+      "CP-83_movil-menu.png"
+    ],
+    "at": "25/11/26, 1:15:12 p. m."
+  },
+  "OBS-01": {
+    "status": "Observación",
+    "obtained": "La venta V-0034 se registró como \"Samba OG\" (constancia), pero Más vendidos la agrupa como \"Samba OG Edición 2027\" (2 par/es), nombre actual de la variante.",
+    "shots": [
+      "OBS-01_reporte-muestra-nombre-actual.png"
+    ],
+    "at": "25/11/26, 1:15:12 p. m."
+  }
+}
