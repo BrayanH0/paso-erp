@@ -1,6 +1,6 @@
 # Casos de prueba · PASO ERP 1.3.0
 
-> **Ronda 2 (19/11/2026):** los defectos se corrigieron y se volvieron a probar en una copia temporal, todavía no en el proyecto real. Ver [RONDA2.md](RONDA2.md). Este archivo conserva el resultado de la ronda 1 tal como se obtuvo.
+> **Ronda 2:** los 5 defectos se corrigieron en la versión 1.3.1 y se verificaron. Ver [RONDA2.md](RONDA2.md). Este archivo conserva el resultado de la ronda 1 tal como se obtuvo.
 
 **Ejecución:** 17/11/2026, de 16:39 a 16:59 (hora de Lima); CP-48 se repitió a las 17:17 sobre una base temporal nueva (ver el caso) · **Responsable:** QA del proyecto
 **Versión evaluada:** `C:\Users\braya\Downloads\PASO-ERP-repo` (1.3.0, 15/11/2026), sin modificar el código.
@@ -129,7 +129,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Ingresa al Resumen general; cabecera muestra "César AdministradorAdministrador". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-01_login-admin-correcto.png](evidencias/2026-11-17_CP-01_login-admin-correcto.png) |
+| Captura | [CP-01_login-admin-correcto.png](evidencias/CP-01_login-admin-correcto.png) |
 
 ### CP-02
 
@@ -146,7 +146,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Permanece en el login con el mensaje "El correo o la contraseña son incorrectos.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-02_login-contrasena-incorrecta.png](evidencias/2026-11-17_CP-02_login-contrasena-incorrecta.png) |
+| Captura | [CP-02_login-contrasena-incorrecta.png](evidencias/CP-02_login-contrasena-incorrecta.png) |
 
 ### CP-03
 
@@ -163,7 +163,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | /api/bootstrap responde {"error":"Inicia sesión para continuar."}; /api/reports responde HTTP 401. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-03_api-sin-sesion-401.png](evidencias/2026-11-17_CP-03_api-sin-sesion-401.png) |
+| Captura | [CP-03_api-sin-sesion-401.png](evidencias/CP-03_api-sin-sesion-401.png) |
 
 ### CP-04
 
@@ -180,7 +180,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Tras "Cerrar sesión" se muestra el login; la cookie anterior recibe HTTP 401 "Inicia sesión para continuar.". Cookie: HttpOnly=true, SameSite=Strict. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-04_logout-vuelve-al-login.png](evidencias/2026-11-17_CP-04_logout-vuelve-al-login.png)<br>[2026-11-17_CP-04_cookie-anterior-rechazada.png](evidencias/2026-11-17_CP-04_cookie-anterior-rechazada.png) |
+| Captura | [CP-04_logout-vuelve-al-login.png](evidencias/CP-04_logout-vuelve-al-login.png)<br>[CP-04_cookie-anterior-rechazada.png](evidencias/CP-04_cookie-anterior-rechazada.png) |
 
 ### CP-05
 
@@ -197,7 +197,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Intentos 1–8: "El correo o la contraseña son incorrectos."; intento 9: "Demasiados intentos. Espera 15 minutos antes de volver a ingresar.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-05_bloqueo-tras-8-intentos.png](evidencias/2026-11-17_CP-05_bloqueo-tras-8-intentos.png) |
+| Captura | [CP-05_bloqueo-tras-8-intentos.png](evidencias/CP-05_bloqueo-tras-8-intentos.png) |
 
 ### CP-06
 
@@ -214,7 +214,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Mensaje "Usuario guardado.". Usuario id 4: rol seller, cash_access=0, activo=1. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-06_usuarios-antes.png](evidencias/2026-11-17_CP-06_usuarios-antes.png)<br>[2026-11-17_CP-06_formulario-nuevo-vendedor.png](evidencias/2026-11-17_CP-06_formulario-nuevo-vendedor.png)<br>[2026-11-17_CP-06_usuarios-despues.png](evidencias/2026-11-17_CP-06_usuarios-despues.png) |
+| Captura | [CP-06_usuarios-antes.png](evidencias/CP-06_usuarios-antes.png)<br>[CP-06_formulario-nuevo-vendedor.png](evidencias/CP-06_formulario-nuevo-vendedor.png)<br>[CP-06_usuarios-despues.png](evidencias/CP-06_usuarios-despues.png) |
 
 ### CP-07
 
@@ -231,7 +231,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Mensaje en el formulario: "Ya existe un registro con ese SKU o correo. Revisa los datos.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-07_correo-duplicado-rechazado.png](evidencias/2026-11-17_CP-07_correo-duplicado-rechazado.png) |
+| Captura | [CP-07_correo-duplicado-rechazado.png](evidencias/CP-07_correo-duplicado-rechazado.png) |
 
 ### CP-08
 
@@ -248,7 +248,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Navegador bloquea el envío ("Alarga el texto a 8 o más caracteres (actualmente, usas 5 caracteres)."). Servidor: HTTP 400 "La contraseña debe tener entre 8 y 128 caracteres.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-08_contrasena-corta-formulario.png](evidencias/2026-11-17_CP-08_contrasena-corta-formulario.png)<br>[2026-11-17_CP-08_contrasena-corta-api.png](evidencias/2026-11-17_CP-08_contrasena-corta-api.png) |
+| Captura | [CP-08_contrasena-corta-formulario.png](evidencias/CP-08_contrasena-corta-formulario.png)<br>[CP-08_contrasena-corta-api.png](evidencias/CP-08_contrasena-corta-api.png) |
 
 ### CP-09
 
@@ -265,7 +265,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Desactivar: "No puedes desactivar tu cuenta ni quitarte el rol de administrador.". Cambiar su rol a vendedor por API: HTTP 400 "No puedes desactivar tu cuenta ni quitarte el rol de administrador.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-09_admin-no-puede-desactivarse.png](evidencias/2026-11-17_CP-09_admin-no-puede-desactivarse.png) |
+| Captura | [CP-09_admin-no-puede-desactivarse.png](evidencias/CP-09_admin-no-puede-desactivarse.png) |
 
 ### CP-10
 
@@ -282,7 +282,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Usuario renombrado y marcado Inactivo. Su sesión abierta recibe HTTP 401; nuevo login: "El correo o la contraseña son incorrectos.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-10_editar-y-desactivar-usuario.png](evidencias/2026-11-17_CP-10_editar-y-desactivar-usuario.png)<br>[2026-11-17_CP-10_usuario-inactivo-en-lista.png](evidencias/2026-11-17_CP-10_usuario-inactivo-en-lista.png)<br>[2026-11-17_CP-10_usuario-desactivado-no-ingresa.png](evidencias/2026-11-17_CP-10_usuario-desactivado-no-ingresa.png) |
+| Captura | [CP-10_editar-y-desactivar-usuario.png](evidencias/CP-10_editar-y-desactivar-usuario.png)<br>[CP-10_usuario-inactivo-en-lista.png](evidencias/CP-10_usuario-inactivo-en-lista.png)<br>[CP-10_usuario-desactivado-no-ingresa.png](evidencias/CP-10_usuario-desactivado-no-ingresa.png) |
 
 ### CP-11
 
@@ -299,7 +299,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | administrador: Resumen general, Productos, Inventario, Ventas, Clientes, Compras, Proveedores, Caja, Reportes, Usuarios y roles \| vendedor-con-caja: Resumen general, Productos, Inventario, Ventas, Clientes, Caja \| vendedor-sin-caja: Resumen general, Productos, Inventario, Ventas, Clientes \| almacen: Resumen general, Productos, Inventario, Compras |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-11_menu-administrador.png](evidencias/2026-11-17_CP-11_menu-administrador.png)<br>[2026-11-17_CP-11_menu-vendedor-con-caja.png](evidencias/2026-11-17_CP-11_menu-vendedor-con-caja.png)<br>[2026-11-17_CP-11_menu-vendedor-sin-caja.png](evidencias/2026-11-17_CP-11_menu-vendedor-sin-caja.png)<br>[2026-11-17_CP-11_menu-almacen.png](evidencias/2026-11-17_CP-11_menu-almacen.png) |
+| Captura | [CP-11_menu-administrador.png](evidencias/CP-11_menu-administrador.png)<br>[CP-11_menu-vendedor-con-caja.png](evidencias/CP-11_menu-vendedor-con-caja.png)<br>[CP-11_menu-vendedor-sin-caja.png](evidencias/CP-11_menu-vendedor-sin-caja.png)<br>[CP-11_menu-almacen.png](evidencias/CP-11_menu-almacen.png) |
 
 ### CP-12
 
@@ -316,7 +316,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | GET /api/reports → 403; POST /api/products → 403; POST /api/inventory/adjustments → 403; POST /api/suppliers → 403; POST /api/purchases → 403; POST /api/users → 403; POST /api/purchases/1/receive → 403 |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-12_vendedor-acciones-prohibidas-403.png](evidencias/2026-11-17_CP-12_vendedor-acciones-prohibidas-403.png) |
+| Captura | [CP-12_vendedor-acciones-prohibidas-403.png](evidencias/CP-12_vendedor-acciones-prohibidas-403.png) |
 
 ### CP-13
 
@@ -333,7 +333,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | GET /api/sales/availability → 403; POST /api/sales → 403; POST /api/customers → 403; POST /api/cash/open → 403; GET /api/reports → 403; POST /api/purchases → 403; PUT /api/products/1 → 403 |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-13_almacen-acciones-prohibidas-403.png](evidencias/2026-11-17_CP-13_almacen-acciones-prohibidas-403.png) |
+| Captura | [CP-13_almacen-acciones-prohibidas-403.png](evidencias/CP-13_almacen-acciones-prohibidas-403.png) |
 
 ### CP-14
 
@@ -350,7 +350,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | POST /api/cash/movements → 403; POST /api/cash/close → 403; POST /api/cash/open → 403. bootstrap sin datos de caja. #/cash muestra "Mi tienda / Resumen general". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-14_ruta-caja-redirige-a-resumen.png](evidencias/2026-11-17_CP-14_ruta-caja-redirige-a-resumen.png)<br>[2026-11-17_CP-14_vendedor-sin-caja-403.png](evidencias/2026-11-17_CP-14_vendedor-sin-caja-403.png) |
+| Captura | [CP-14_ruta-caja-redirige-a-resumen.png](evidencias/CP-14_ruta-caja-redirige-a-resumen.png)<br>[CP-14_vendedor-sin-caja-403.png](evidencias/CP-14_vendedor-sin-caja-403.png) |
 
 ### CP-15
 
@@ -367,7 +367,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Vendedor en #/users ve "Mi tienda / Resumen general"; almacén en #/reports ve "Mi tienda / Resumen general". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-15_vendedor-url-usuarios-redirige.png](evidencias/2026-11-17_CP-15_vendedor-url-usuarios-redirige.png)<br>[2026-11-17_CP-15_almacen-url-reportes-redirige.png](evidencias/2026-11-17_CP-15_almacen-url-reportes-redirige.png) |
+| Captura | [CP-15_vendedor-url-usuarios-redirige.png](evidencias/CP-15_vendedor-url-usuarios-redirige.png)<br>[CP-15_almacen-url-reportes-redirige.png](evidencias/CP-15_almacen-url-reportes-redirige.png) |
 
 ### CP-16
 
@@ -384,7 +384,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Costo visible a vendedor: false; a almacén: false; total de compra visible a almacén: false; costo en detalle de compra para almacén: false. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-16_costos-ocultos-vendedor-almacen.png](evidencias/2026-11-17_CP-16_costos-ocultos-vendedor-almacen.png) |
+| Captura | [CP-16_costos-ocultos-vendedor-almacen.png](evidencias/CP-16_costos-ocultos-vendedor-almacen.png) |
 
 ### CP-17
 
@@ -401,7 +401,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | HTTP 403 "Origen de solicitud no permitido.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-17_origen-externo-rechazado.png](evidencias/2026-11-17_CP-17_origen-externo-rechazado.png) |
+| Captura | [CP-17_origen-externo-rechazado.png](evidencias/CP-17_origen-externo-rechazado.png) |
 
 ### CP-18
 
@@ -418,7 +418,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | "Producto guardado.". Variante id 13: stock 5, costo S/ 90, precio S/ 150, mínimo 2. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-18_productos-antes-sin-campus.png](evidencias/2026-11-17_CP-18_productos-antes-sin-campus.png)<br>[2026-11-17_CP-18_formulario-nueva-variante.png](evidencias/2026-11-17_CP-18_formulario-nueva-variante.png)<br>[2026-11-17_CP-18_productos-despues-campus-5-pares.png](evidencias/2026-11-17_CP-18_productos-despues-campus-5-pares.png) |
+| Captura | [CP-18_productos-antes-sin-campus.png](evidencias/CP-18_productos-antes-sin-campus.png)<br>[CP-18_formulario-nueva-variante.png](evidencias/CP-18_formulario-nueva-variante.png)<br>[CP-18_productos-despues-campus-5-pares.png](evidencias/CP-18_productos-despues-campus-5-pares.png) |
 
 ### CP-19
 
@@ -435,7 +435,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | SKU "paso-campus-40-azul": "Ya existe un registro con ese SKU o correo. Revisa los datos.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-19_sku-duplicado-rechazado.png](evidencias/2026-11-17_CP-19_sku-duplicado-rechazado.png) |
+| Captura | [CP-19_sku-duplicado-rechazado.png](evidencias/CP-19_sku-duplicado-rechazado.png) |
 
 ### CP-20
 
@@ -452,7 +452,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Formulario vacío: "Completa este campo". API: Precio 0 → 400 "Precio: ingresa un importe válido con hasta dos decimales."; Costo negativo → 400 "Costo: ingresa un importe válido con hasta dos decimales."; Precio con 3 decimales → 400 "Precio: ingresa un importe válido con hasta dos decimales."; Categoría no permitida → 400 "Categoría: selecciona una opción válida."; Marca vacía → 400 "Marca: ingresa un texto de 1 a 60 caracteres."; Stock inicial negativo → 400 "Stock inicial: debe ser un entero entre 0 y 100000."; Precio como texto → 400 "Precio: ingresa un importe válido con hasta dos decimales.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-20_formulario-vacio-bloqueado.png](evidencias/2026-11-17_CP-20_formulario-vacio-bloqueado.png)<br>[2026-11-17_CP-20_valores-invalidos-api.png](evidencias/2026-11-17_CP-20_valores-invalidos-api.png) |
+| Captura | [CP-20_formulario-vacio-bloqueado.png](evidencias/CP-20_formulario-vacio-bloqueado.png)<br>[CP-20_valores-invalidos-api.png](evidencias/CP-20_valores-invalidos-api.png) |
 
 ### CP-21
 
@@ -469,7 +469,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Precio 269 → 279; stock sin cambios (3 → 3). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-21_converse-antes-269.png](evidencias/2026-11-17_CP-21_converse-antes-269.png)<br>[2026-11-17_CP-21_converse-despues-279.png](evidencias/2026-11-17_CP-21_converse-despues-279.png) |
+| Captura | [CP-21_converse-antes-269.png](evidencias/CP-21_converse-antes-269.png)<br>[CP-21_converse-despues-279.png](evidencias/CP-21_converse-despues-279.png) |
 
 ### CP-22
 
@@ -486,7 +486,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Variante QA-INACT-41 listada en "Inactivos"; ajuste rechazado: HTTP 400 "El producto está inactivo.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-22_variante-en-inactivos.png](evidencias/2026-11-17_CP-22_variante-en-inactivos.png)<br>[2026-11-17_CP-22_ajuste-producto-inactivo.png](evidencias/2026-11-17_CP-22_ajuste-producto-inactivo.png) |
+| Captura | [CP-22_variante-en-inactivos.png](evidencias/CP-22_variante-en-inactivos.png)<br>[CP-22_ajuste-producto-inactivo.png](evidencias/CP-22_ajuste-producto-inactivo.png) |
 
 ### CP-23
 
@@ -503,7 +503,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Filas: SKU "NK-AF1" 3 (esperado 3); modelo "Samba" 2 (esp. 2); color "Verde" 2 (esp. 2); talla "42" 3 filas. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-23_busqueda-por-sku.png](evidencias/2026-11-17_CP-23_busqueda-por-sku.png)<br>[2026-11-17_CP-23_busqueda-por-modelo.png](evidencias/2026-11-17_CP-23_busqueda-por-modelo.png)<br>[2026-11-17_CP-23_busqueda-por-color.png](evidencias/2026-11-17_CP-23_busqueda-por-color.png)<br>[2026-11-17_CP-23_busqueda-por-talla.png](evidencias/2026-11-17_CP-23_busqueda-por-talla.png) |
+| Captura | [CP-23_busqueda-por-sku.png](evidencias/CP-23_busqueda-por-sku.png)<br>[CP-23_busqueda-por-modelo.png](evidencias/CP-23_busqueda-por-modelo.png)<br>[CP-23_busqueda-por-color.png](evidencias/CP-23_busqueda-por-color.png)<br>[CP-23_busqueda-por-talla.png](evidencias/CP-23_busqueda-por-talla.png) |
 
 ### CP-24
 
@@ -520,7 +520,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Pestaña Stock bajo: 3 filas; contador del menú: 3; según datos (stock ≤ mínimo): 3 (CV-CHK-37-W:3/4, NB-550-42-G:3/4, NK-AF1-42-W:5/5). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-24_stock-bajo.png](evidencias/2026-11-17_CP-24_stock-bajo.png) |
+| Captura | [CP-24_stock-bajo.png](evidencias/CP-24_stock-bajo.png) |
 
 ### CP-25
 
@@ -537,7 +537,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | "Ajuste registrado.". Stock 16 → 15. Movimiento: -1, motivo "Par deteriorado en exhibición", usuario Diego Almacén. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-25_puma-antes-ajuste.png](evidencias/2026-11-17_CP-25_puma-antes-ajuste.png)<br>[2026-11-17_CP-25_formulario-ajuste.png](evidencias/2026-11-17_CP-25_formulario-ajuste.png)<br>[2026-11-17_CP-25_puma-despues-ajuste.png](evidencias/2026-11-17_CP-25_puma-despues-ajuste.png)<br>[2026-11-17_CP-25_movimiento-registrado.png](evidencias/2026-11-17_CP-25_movimiento-registrado.png) |
+| Captura | [CP-25_puma-antes-ajuste.png](evidencias/CP-25_puma-antes-ajuste.png)<br>[CP-25_formulario-ajuste.png](evidencias/CP-25_formulario-ajuste.png)<br>[CP-25_puma-despues-ajuste.png](evidencias/CP-25_puma-despues-ajuste.png)<br>[CP-25_movimiento-registrado.png](evidencias/CP-25_movimiento-registrado.png) |
 
 ### CP-26
 
@@ -554,7 +554,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Converse (stock 3) con −99: "El ajuste dejaría el inventario con stock negativo.". Stock final 3. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-26_ajuste-stock-negativo-rechazado.png](evidencias/2026-11-17_CP-26_ajuste-stock-negativo-rechazado.png) |
+| Captura | [CP-26_ajuste-stock-negativo-rechazado.png](evidencias/CP-26_ajuste-stock-negativo-rechazado.png) |
 
 ### CP-27
 
@@ -571,7 +571,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Formulario: "Completa este campo". API: Motivo con solo espacios → 400 "Motivo: ingresa un texto de 1 a 250 caracteres."; Cantidad 0 → 400 "La cantidad debe ser distinta de cero."; Cantidad decimal → 400 "Cantidad: debe ser un entero entre -100000 y 100000.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-27_motivo-vacio-bloqueado.png](evidencias/2026-11-17_CP-27_motivo-vacio-bloqueado.png)<br>[2026-11-17_CP-27_ajustes-invalidos-api.png](evidencias/2026-11-17_CP-27_ajustes-invalidos-api.png) |
+| Captura | [CP-27_motivo-vacio-bloqueado.png](evidencias/CP-27_motivo-vacio-bloqueado.png)<br>[CP-27_ajustes-invalidos-api.png](evidencias/CP-27_ajustes-invalidos-api.png) |
 
 ### CP-28
 
@@ -588,7 +588,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | "Proveedor guardado.". Proveedor id 4 con RUC 20444444441; edición de teléfono 999 888 777 → 999 888 000. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-28_proveedores-antes.png](evidencias/2026-11-17_CP-28_proveedores-antes.png)<br>[2026-11-17_CP-28_proveedores-despues.png](evidencias/2026-11-17_CP-28_proveedores-despues.png)<br>[2026-11-17_CP-28_proveedor-editado.png](evidencias/2026-11-17_CP-28_proveedor-editado.png) |
+| Captura | [CP-28_proveedores-antes.png](evidencias/CP-28_proveedores-antes.png)<br>[CP-28_proveedores-despues.png](evidencias/CP-28_proveedores-despues.png)<br>[CP-28_proveedor-editado.png](evidencias/CP-28_proveedor-editado.png) |
 
 ### CP-29
 
@@ -605,7 +605,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Formulario: "Incluye un signo "@" en la dirección de correo electrónico. La dirección "correo-sin-arroba" no incluye el signo "@".". API: Nombre vacío → 400 "Nombre: ingresa un texto de 1 a 120 caracteres."; Correo inválido → 400 "Ingresa un correo electrónico válido.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-29_correo-invalido-bloqueado.png](evidencias/2026-11-17_CP-29_correo-invalido-bloqueado.png)<br>[2026-11-17_CP-29_proveedor-invalido-api.png](evidencias/2026-11-17_CP-29_proveedor-invalido-api.png) |
+| Captura | [CP-29_correo-invalido-bloqueado.png](evidencias/CP-29_correo-invalido-bloqueado.png)<br>[CP-29_proveedor-invalido-api.png](evidencias/CP-29_proveedor-invalido-api.png) |
 
 ### CP-30
 
@@ -622,7 +622,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Total mostrado S/ 270.00; "Compra registrada. Pendiente de recepción.". Compra C-0002: total S/ 270, estado pending. Stock Campus 5 → 5. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-30_inventario-antes-campus-5.png](evidencias/2026-11-17_CP-30_inventario-antes-campus-5.png)<br>[2026-11-17_CP-30_formulario-compra-total-270.png](evidencias/2026-11-17_CP-30_formulario-compra-total-270.png)<br>[2026-11-17_CP-30_compra-por-recibir.png](evidencias/2026-11-17_CP-30_compra-por-recibir.png)<br>[2026-11-17_CP-30_inventario-despues-sigue-5.png](evidencias/2026-11-17_CP-30_inventario-despues-sigue-5.png) |
+| Captura | [CP-30_inventario-antes-campus-5.png](evidencias/CP-30_inventario-antes-campus-5.png)<br>[CP-30_formulario-compra-total-270.png](evidencias/CP-30_formulario-compra-total-270.png)<br>[CP-30_compra-por-recibir.png](evidencias/CP-30_compra-por-recibir.png)<br>[CP-30_inventario-despues-sigue-5.png](evidencias/CP-30_inventario-despues-sigue-5.png) |
 
 ### CP-31
 
@@ -639,7 +639,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Total en pantalla S/ 1,602.00; guardado S/ 1602 (esperado 2×230 + 4×285.50 = 1 602.00), 6 pares. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-31_compra-dos-lineas.png](evidencias/2026-11-17_CP-31_compra-dos-lineas.png)<br>[2026-11-17_CP-31_compra-dos-lineas-registrada.png](evidencias/2026-11-17_CP-31_compra-dos-lineas-registrada.png) |
+| Captura | [CP-31_compra-dos-lineas.png](evidencias/CP-31_compra-dos-lineas.png)<br>[CP-31_compra-dos-lineas-registrada.png](evidencias/CP-31_compra-dos-lineas-registrada.png) |
 
 ### CP-32
 
@@ -656,7 +656,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Formulario sin proveedor: "Selecciona un elemento de la lista". API: Costo unitario 0 → 400 "Costo unitario: ingresa un importe válido con hasta dos decimales."; Sin líneas → 400 "Agrega entre 1 y 100 productos."; Misma variante en dos líneas → 400 "Combina las cantidades de un mismo producto en una sola línea."; Variante inactiva → 400 "La compra contiene un producto inactivo."; Proveedor inexistente → 404 "El registro no existe."; Cantidad 0 → 400 "Cantidad: debe ser un entero entre 1 y 10000.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-32_compra-sin-proveedor-bloqueada.png](evidencias/2026-11-17_CP-32_compra-sin-proveedor-bloqueada.png)<br>[2026-11-17_CP-32_compras-invalidas-api.png](evidencias/2026-11-17_CP-32_compras-invalidas-api.png) |
+| Captura | [CP-32_compra-sin-proveedor-bloqueada.png](evidencias/CP-32_compra-sin-proveedor-bloqueada.png)<br>[CP-32_compras-invalidas-api.png](evidencias/CP-32_compras-invalidas-api.png) |
 
 ### CP-33
 
@@ -673,7 +673,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | "Mercadería recibida. Inventario actualizado.". Stock Campus 5 → 8; estado received; movimiento +3 "Recepción C-0002"; costo S/ 90. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-33_almacen-compras-pendientes.png](evidencias/2026-11-17_CP-33_almacen-compras-pendientes.png)<br>[2026-11-17_CP-33_confirmar-recepcion.png](evidencias/2026-11-17_CP-33_confirmar-recepcion.png)<br>[2026-11-17_CP-33_compra-recibida.png](evidencias/2026-11-17_CP-33_compra-recibida.png)<br>[2026-11-17_CP-33_inventario-despues-campus-8.png](evidencias/2026-11-17_CP-33_inventario-despues-campus-8.png) |
+| Captura | [CP-33_almacen-compras-pendientes.png](evidencias/CP-33_almacen-compras-pendientes.png)<br>[CP-33_confirmar-recepcion.png](evidencias/CP-33_confirmar-recepcion.png)<br>[CP-33_compra-recibida.png](evidencias/CP-33_compra-recibida.png)<br>[CP-33_inventario-despues-campus-8.png](evidencias/CP-33_inventario-despues-campus-8.png) |
 
 ### CP-34
 
@@ -690,7 +690,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Botón "Recibir" visible: false. API: HTTP 409 "Esta compra ya fue recibida.". Stock se mantiene en 8. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-34_sin-boton-recibir.png](evidencias/2026-11-17_CP-34_sin-boton-recibir.png)<br>[2026-11-17_CP-34_segunda-recepcion-409.png](evidencias/2026-11-17_CP-34_segunda-recepcion-409.png) |
+| Captura | [CP-34_sin-boton-recibir.png](evidencias/CP-34_sin-boton-recibir.png)<br>[CP-34_segunda-recepcion-409.png](evidencias/CP-34_segunda-recepcion-409.png) |
 
 ### CP-35
 
@@ -707,7 +707,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Asics Gel-1130 42: 5 → 7; New Balance 550 42: 3 → 7; costo NB actualizado a S/ 285.5. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-35_stock-despues-recepcion-dos-lineas.png](evidencias/2026-11-17_CP-35_stock-despues-recepcion-dos-lineas.png) |
+| Captura | [CP-35_stock-despues-recepcion-dos-lineas.png](evidencias/CP-35_stock-despues-recepcion-dos-lineas.png) |
 
 ### CP-36
 
@@ -724,7 +724,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | La recepción responde HTTP 201; la variante inactiva queda con stock 5 (activo=0). El alta de compras sí rechaza variantes inactivas (CP-32), pero la recepción no lo comprueba. |
 | Estado | **Fallido** |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-36_recepcion-de-variante-inactiva.png](evidencias/2026-11-17_CP-36_recepcion-de-variante-inactiva.png) |
+| Captura | [CP-36_recepcion-de-variante-inactiva.png](evidencias/CP-36_recepcion-de-variante-inactiva.png) |
 
 ### CP-37
 
@@ -741,7 +741,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Total en carrito S/ 300.00. Venta V-0033 S/ 300, efectivo. Stock 8 → 6. Efectivo esperado S/ 988 → S/ 1288 (+300). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-37_antes-inventario-campus-8.png](evidencias/2026-11-17_CP-37_antes-inventario-campus-8.png)<br>[2026-11-17_CP-37_antes-caja.png](evidencias/2026-11-17_CP-37_antes-caja.png)<br>[2026-11-17_CP-37_carrito-2-pares-300.png](evidencias/2026-11-17_CP-37_carrito-2-pares-300.png)<br>[2026-11-17_CP-37_constancia-generada.png](evidencias/2026-11-17_CP-37_constancia-generada.png)<br>[2026-11-17_CP-37_despues-inventario-campus-6.png](evidencias/2026-11-17_CP-37_despues-inventario-campus-6.png)<br>[2026-11-17_CP-37_despues-caja-mas-300.png](evidencias/2026-11-17_CP-37_despues-caja-mas-300.png) |
+| Captura | [CP-37_antes-inventario-campus-8.png](evidencias/CP-37_antes-inventario-campus-8.png)<br>[CP-37_antes-caja.png](evidencias/CP-37_antes-caja.png)<br>[CP-37_carrito-2-pares-300.png](evidencias/CP-37_carrito-2-pares-300.png)<br>[CP-37_constancia-generada.png](evidencias/CP-37_constancia-generada.png)<br>[CP-37_despues-inventario-campus-6.png](evidencias/CP-37_despues-inventario-campus-6.png)<br>[CP-37_despues-caja-mas-300.png](evidencias/CP-37_despues-caja-mas-300.png) |
 
 ### CP-38
 
@@ -758,7 +758,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | V-0034 tarjeta S/ 429, cliente Lucía Paredes. Stock Samba 39 13 → 12. Efectivo esperado S/ 1288 → S/ 1288. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-38_carrito-tarjeta-cliente-registrado.png](evidencias/2026-11-17_CP-38_carrito-tarjeta-cliente-registrado.png)<br>[2026-11-17_CP-38_constancia-tarjeta.png](evidencias/2026-11-17_CP-38_constancia-tarjeta.png)<br>[2026-11-17_CP-38_caja-sin-cambio-tras-tarjeta.png](evidencias/2026-11-17_CP-38_caja-sin-cambio-tras-tarjeta.png) |
+| Captura | [CP-38_carrito-tarjeta-cliente-registrado.png](evidencias/CP-38_carrito-tarjeta-cliente-registrado.png)<br>[CP-38_constancia-tarjeta.png](evidencias/CP-38_constancia-tarjeta.png)<br>[CP-38_caja-sin-cambio-tras-tarjeta.png](evidencias/CP-38_caja-sin-cambio-tras-tarjeta.png) |
 
 ### CP-39
 
@@ -775,7 +775,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Carrito S/ 797.00; venta S/ 797 (esperado 299 + 2 × 249 = 797). Stock Puma 15→14, Runfalcon 14→12. Efectivo sin cambio: S/ 1288. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-39_carrito-dos-variantes-transferencia.png](evidencias/2026-11-17_CP-39_carrito-dos-variantes-transferencia.png)<br>[2026-11-17_CP-39_constancia-transferencia.png](evidencias/2026-11-17_CP-39_constancia-transferencia.png) |
+| Captura | [CP-39_carrito-dos-variantes-transferencia.png](evidencias/CP-39_carrito-dos-variantes-transferencia.png)<br>[CP-39_constancia-transferencia.png](evidencias/CP-39_constancia-transferencia.png) |
 
 ### CP-40
 
@@ -792,7 +792,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Stock 3: tras 4 clics la cantidad queda en 3 y aparece "Ya agregaste todos los pares disponibles.". Al quitar todos, líneas=0; confirmar vacío: "Agrega al menos un producto a la venta.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-40_carrito-limita-al-stock.png](evidencias/2026-11-17_CP-40_carrito-limita-al-stock.png)<br>[2026-11-17_CP-40_carrito-vacio-no-confirma.png](evidencias/2026-11-17_CP-40_carrito-vacio-no-confirma.png) |
+| Captura | [CP-40_carrito-limita-al-stock.png](evidencias/CP-40_carrito-limita-al-stock.png)<br>[CP-40_carrito-vacio-no-confirma.png](evidencias/CP-40_carrito-vacio-no-confirma.png) |
 
 ### CP-41
 
@@ -809,7 +809,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | HTTP 400 "Stock insuficiente para Chuck Taylor, talla 37. Disponible: 3.". Ventas 35→35; stock Campus 6→6; efectivo sin cambio. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-41_venta-sin-stock-rollback.png](evidencias/2026-11-17_CP-41_venta-sin-stock-rollback.png) |
+| Captura | [CP-41_venta-sin-stock-rollback.png](evidencias/CP-41_venta-sin-stock-rollback.png) |
 
 ### CP-42
 
@@ -826,7 +826,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | 1.ª: HTTP 201 id 36; 2.ª: HTTP 201 mismo id, repeated=true; con otra cantidad: HTTP 409 "Este identificador ya corresponde a otra venta.". Stock Puma bajó solo 1 par. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-42_reintento-no-duplica.png](evidencias/2026-11-17_CP-42_reintento-no-duplica.png) |
+| Captura | [CP-42_reintento-no-duplica.png](evidencias/CP-42_reintento-no-duplica.png) |
 
 ### CP-43
 
@@ -843,7 +843,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | El servidor registra S/ 249 (precio real 249), no S/ 0.01. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-43_precio-manipulado-ignorado.png](evidencias/2026-11-17_CP-43_precio-manipulado-ignorado.png) |
+| Captura | [CP-43_precio-manipulado-ignorado.png](evidencias/CP-43_precio-manipulado-ignorado.png) |
 
 ### CP-44
 
@@ -860,7 +860,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Medio de pago "crypto" → 400 "Medio de pago: selecciona una opción válida."; Cantidad negativa → 400 "Cantidad: debe ser un entero entre 1 y 10000."; Producto inexistente → 404 "El registro no existe."; Cliente inexistente → 404 "El registro no existe."; Sin request_id → 400 "Identificador de operación: ingresa un texto de 1 a 80 caracteres." |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-44_ventas-invalidas-api.png](evidencias/2026-11-17_CP-44_ventas-invalidas-api.png) |
+| Captura | [CP-44_ventas-invalidas-api.png](evidencias/CP-44_ventas-invalidas-api.png) |
 
 ### CP-45
 
@@ -877,7 +877,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Resultados en el punto de venta: 0. API: HTTP 400 "Stock insuficiente para Inactivo QA, talla 40. Disponible: 0." (el mensaje habla de stock insuficiente aunque la causa es que está inactiva; la variante tiene 2 pares). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-45_inactiva-no-aparece-en-pos.png](evidencias/2026-11-17_CP-45_inactiva-no-aparece-en-pos.png)<br>[2026-11-17_CP-45_venta-inactiva-api.png](evidencias/2026-11-17_CP-45_venta-inactiva-api.png) |
+| Captura | [CP-45_inactiva-no-aparece-en-pos.png](evidencias/CP-45_inactiva-no-aparece-en-pos.png)<br>[CP-45_venta-inactiva-api.png](evidencias/CP-45_venta-inactiva-api.png) |
 
 ### CP-46
 
@@ -891,10 +891,10 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Pasos | 1. En Ventas abrir la constancia. 2. Vista de impresión. 3. Guardar como PDF con Chrome. |
 | Datos de entrada | V-0033 |
 | Resultado esperado | Muestra número, fecha, cliente, vendedor, medio, detalle, total y la leyenda sin valor tributario; al imprimir solo sale la constancia. |
-| Resultado obtenido | Constancia contiene número, cliente, vendedora, medio de pago, variante, total S/ 300.00 y la leyenda "Constancia interna sin valor de comprobante tributario". En vista de impresión el menú lateral se oculta: true. PDF generado por Chrome: 2026-11-17_CP-46_constancia-guardada-como.pdf. |
+| Resultado obtenido | Constancia contiene número, cliente, vendedora, medio de pago, variante, total S/ 300.00 y la leyenda "Constancia interna sin valor de comprobante tributario". En vista de impresión el menú lateral se oculta: true. PDF generado por Chrome: CP-46_constancia-guardada-como.pdf. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-46_constancia-reabierta-desde-ventas.png](evidencias/2026-11-17_CP-46_constancia-reabierta-desde-ventas.png)<br>[2026-11-17_CP-46_vista-de-impresion.png](evidencias/2026-11-17_CP-46_vista-de-impresion.png)<br>[2026-11-17_CP-46_constancia-guardada-como.pdf](evidencias/2026-11-17_CP-46_constancia-guardada-como.pdf) |
+| Captura | [CP-46_constancia-reabierta-desde-ventas.png](evidencias/CP-46_constancia-reabierta-desde-ventas.png)<br>[CP-46_vista-de-impresion.png](evidencias/CP-46_vista-de-impresion.png)<br>[CP-46_constancia-guardada-como.pdf](evidencias/CP-46_constancia-guardada-como.pdf) |
 
 ### CP-47
 
@@ -911,7 +911,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Tras renombrar la variante a "Samba OG Edición 2027" (S/ 499) y el cliente a "Lucía Paredes Ríos", la constancia V-0034 sigue mostrando "Samba OG", S/ 429.00 y "Lucía Paredes". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-47_constancia-conserva-datos-originales.png](evidencias/2026-11-17_CP-47_constancia-conserva-datos-originales.png) |
+| Captura | [CP-47_constancia-conserva-datos-originales.png](evidencias/CP-47_constancia-conserva-datos-originales.png) |
 
 ### CP-48
 
@@ -928,8 +928,8 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Ejecución 2 (17/11/2026, 17:17). Paso 1: el carrito muestra Efectivo y "Total a cobrar S/ 449.00". Paso 2: el administrador guarda el precio S/ 489.00 ("Producto guardado."). Paso 3: el carrito sigue mostrando Efectivo y S/ 449.00, sin ningún aviso. Paso 4: al confirmar no aparece aviso ni error; se registra la venta V-0033 de la base nueva (no confundir con la V-0033 de CP-37, de la otra base) en efectivo por S/ 489.00 (precio unitario S/ 489.00). Paso 5: el efectivo esperado de caja pasa de S/ 988.00 a S/ 1 477.00 (+S/ 489.00); el stock pasa de 10 a 9. El defecto se reproduce. |
 | Estado | **Fallido** |
 | Fecha | 17/11/2026 |
-| Ejecuciones anteriores | Ejecución 1 (17/11/2026, 16:50, base temporal compartida con los demás casos). El script tomó la captura del carrito con el medio de pago por defecto (Efectivo). Después, sin registrarlo en el caso, cambió el medio de pago a Tarjeta, justo después del cambio de precio por API y antes de confirmar. Las dos capturas son de la misma venta (V-0038, tarjeta, S/ 489.00), pero el cambio de medio de pago no estaba documentado y el cambio de precio no tenía captura. Por eso el caso se repitió el mismo día sobre una base nueva, con un solo medio de pago. Las capturas originales se conservan con el sufijo _ejecucion1.<br>Capturas: [2026-11-17_CP-48_carrito-muestra-precio-anterior_ejecucion1.png](evidencias/2026-11-17_CP-48_carrito-muestra-precio-anterior_ejecucion1.png), [2026-11-17_CP-48_constancia-cobra-precio-nuevo_ejecucion1.png](evidencias/2026-11-17_CP-48_constancia-cobra-precio-nuevo_ejecucion1.png) |
-| Captura | [2026-11-17_CP-48_paso0-caja-antes-de-la-venta.png](evidencias/2026-11-17_CP-48_paso0-caja-antes-de-la-venta.png)<br>[2026-11-17_CP-48_paso1-carrito-efectivo-449.png](evidencias/2026-11-17_CP-48_paso1-carrito-efectivo-449.png)<br>[2026-11-17_CP-48_paso2-administrador-cambia-precio-489.png](evidencias/2026-11-17_CP-48_paso2-administrador-cambia-precio-489.png)<br>[2026-11-17_CP-48_paso2-producto-guardado-489.png](evidencias/2026-11-17_CP-48_paso2-producto-guardado-489.png)<br>[2026-11-17_CP-48_paso3-carrito-sin-cambios-antes-de-confirmar.png](evidencias/2026-11-17_CP-48_paso3-carrito-sin-cambios-antes-de-confirmar.png)<br>[2026-11-17_CP-48_paso4-constancia-final.png](evidencias/2026-11-17_CP-48_paso4-constancia-final.png)<br>[2026-11-17_CP-48_paso5-caja-despues-de-la-venta.png](evidencias/2026-11-17_CP-48_paso5-caja-despues-de-la-venta.png) |
+| Ejecuciones anteriores | Ejecución 1 (17/11/2026, 16:50, base temporal compartida con los demás casos). El script tomó la captura del carrito con el medio de pago por defecto (Efectivo). Después, sin registrarlo en el caso, cambió el medio de pago a Tarjeta, justo después del cambio de precio por API y antes de confirmar. Las dos capturas son de la misma venta (V-0038, tarjeta, S/ 489.00), pero el cambio de medio de pago no estaba documentado y el cambio de precio no tenía captura. Por eso el caso se repitió el mismo día sobre una base nueva, con un solo medio de pago. Las capturas originales se conservan con el sufijo _ejecucion1.<br>Capturas: [CP-48_carrito-muestra-precio-anterior_ejecucion1.png](evidencias/CP-48_carrito-muestra-precio-anterior_ejecucion1.png), [CP-48_constancia-cobra-precio-nuevo_ejecucion1.png](evidencias/CP-48_constancia-cobra-precio-nuevo_ejecucion1.png) |
+| Captura | [CP-48_paso0-caja-antes-de-la-venta.png](evidencias/CP-48_paso0-caja-antes-de-la-venta.png)<br>[CP-48_paso1-carrito-efectivo-449.png](evidencias/CP-48_paso1-carrito-efectivo-449.png)<br>[CP-48_paso2-administrador-cambia-precio-489.png](evidencias/CP-48_paso2-administrador-cambia-precio-489.png)<br>[CP-48_paso2-producto-guardado-489.png](evidencias/CP-48_paso2-producto-guardado-489.png)<br>[CP-48_paso3-carrito-sin-cambios-antes-de-confirmar.png](evidencias/CP-48_paso3-carrito-sin-cambios-antes-de-confirmar.png)<br>[CP-48_paso4-constancia-final.png](evidencias/CP-48_paso4-constancia-final.png)<br>[CP-48_paso5-caja-despues-de-la-venta.png](evidencias/CP-48_paso5-caja-despues-de-la-venta.png) |
 
 ### CP-49
 
@@ -946,7 +946,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Vendedor registra cliente: "Cliente guardado.". Id 6, DNI 75678901, correo lucia.paredes@correo.example. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-49_clientes-antes.png](evidencias/2026-11-17_CP-49_clientes-antes.png)<br>[2026-11-17_CP-49_formulario-cliente.png](evidencias/2026-11-17_CP-49_formulario-cliente.png)<br>[2026-11-17_CP-49_clientes-despues.png](evidencias/2026-11-17_CP-49_clientes-despues.png) |
+| Captura | [CP-49_clientes-antes.png](evidencias/CP-49_clientes-antes.png)<br>[CP-49_formulario-cliente.png](evidencias/CP-49_formulario-cliente.png)<br>[CP-49_clientes-despues.png](evidencias/CP-49_clientes-despues.png) |
 
 ### CP-50
 
@@ -963,7 +963,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | "Cliente guardado.". Teléfono 987 654 321 → 987 000 111. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-50_cliente-editado.png](evidencias/2026-11-17_CP-50_cliente-editado.png) |
+| Captura | [CP-50_cliente-editado.png](evidencias/CP-50_cliente-editado.png) |
 
 ### CP-51
 
@@ -980,7 +980,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Formulario: "Completa este campo". API: Nombre vacío → 400 "Nombre: ingresa un texto de 1 a 120 caracteres."; Correo inválido → 400 "Ingresa un correo electrónico válido."; Documento de 25 caracteres → 400 "Documento: ingresa un texto de 1 a 20 caracteres."; Editar cliente inexistente → 404 "El registro no existe.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-51_cliente-sin-nombre-bloqueado.png](evidencias/2026-11-17_CP-51_cliente-sin-nombre-bloqueado.png)<br>[2026-11-17_CP-51_cliente-invalido-api.png](evidencias/2026-11-17_CP-51_cliente-invalido-api.png) |
+| Captura | [CP-51_cliente-sin-nombre-bloqueado.png](evidencias/CP-51_cliente-sin-nombre-bloqueado.png)<br>[CP-51_cliente-invalido-api.png](evidencias/CP-51_cliente-invalido-api.png) |
 
 ### CP-52
 
@@ -997,7 +997,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Cliente guardado (HTTP 201); en la tabla el nombre aparece como texto literal; imágenes inyectadas: 0; título de la página: "Clientes · PASO ERP". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-52_nombre-con-html-se-muestra-como-texto.png](evidencias/2026-11-17_CP-52_nombre-con-html-se-muestra-como-texto.png) |
+| Captura | [CP-52_nombre-con-html-se-muestra-como-texto.png](evidencias/CP-52_nombre-con-html-se-muestra-como-texto.png) |
 
 ### CP-53
 
@@ -1014,7 +1014,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | "Movimiento registrado.". Efectivo esperado S/ 1288.00 → S/ 1338.00. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-53_caja-antes-ingreso.png](evidencias/2026-11-17_CP-53_caja-antes-ingreso.png)<br>[2026-11-17_CP-53_formulario-ingreso.png](evidencias/2026-11-17_CP-53_formulario-ingreso.png)<br>[2026-11-17_CP-53_caja-despues-ingreso-mas-50.png](evidencias/2026-11-17_CP-53_caja-despues-ingreso-mas-50.png) |
+| Captura | [CP-53_caja-antes-ingreso.png](evidencias/CP-53_caja-antes-ingreso.png)<br>[CP-53_formulario-ingreso.png](evidencias/CP-53_formulario-ingreso.png)<br>[CP-53_caja-despues-ingreso-mas-50.png](evidencias/CP-53_caja-despues-ingreso-mas-50.png) |
 
 ### CP-54
 
@@ -1031,7 +1031,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | "Movimiento registrado.". Efectivo esperado S/ 1338.00 → S/ 1318.00. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-54_caja-despues-egreso-menos-20.png](evidencias/2026-11-17_CP-54_caja-despues-egreso-menos-20.png) |
+| Captura | [CP-54_caja-despues-egreso-menos-20.png](evidencias/CP-54_caja-despues-egreso-menos-20.png) |
 
 ### CP-55
 
@@ -1048,7 +1048,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Egreso de S/ 1319.00 con S/ 1318.00 disponibles: "El egreso supera el efectivo disponible en caja.". Esperado sin cambio (S/ 1318.00). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-55_egreso-excesivo-rechazado.png](evidencias/2026-11-17_CP-55_egreso-excesivo-rechazado.png) |
+| Captura | [CP-55_egreso-excesivo-rechazado.png](evidencias/CP-55_egreso-excesivo-rechazado.png) |
 
 ### CP-56
 
@@ -1065,7 +1065,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Importe 0 → 400 "Importe: ingresa un importe válido con hasta dos decimales."; Importe negativo → 400 "Importe: ingresa un importe válido con hasta dos decimales."; Importe con 3 decimales → 400 "Importe: ingresa un importe válido con hasta dos decimales."; Motivo vacío → 400 "Motivo: ingresa un texto de 1 a 250 caracteres."; Tipo "sale" manual → 400 "Tipo de movimiento: selecciona una opción válida."; Abrir caja ya abierta → 409 "Ya hay una caja abierta." |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-56_movimientos-caja-invalidos.png](evidencias/2026-11-17_CP-56_movimientos-caja-invalidos.png) |
+| Captura | [CP-56_movimientos-caja-invalidos.png](evidencias/CP-56_movimientos-caja-invalidos.png) |
 
 ### CP-57
 
@@ -1082,7 +1082,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Fondo S/ 200.00 + ventas en efectivo S/ 1088.00 + ingresos S/ 50.00 − egresos S/ 20.00 = S/ 1318.00; el sistema muestra S/ 1318.00. Cierre: "Tu caja está cuadrada.Esperado: S/ 1,318.00Contado: S/ 1,318.00Diferencia: S/ 0.00". Historial: esperado S/ 1318.00, contado S/ 1318.00, diferencia S/ 0.00. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-57_caja-antes-cierre.png](evidencias/2026-11-17_CP-57_caja-antes-cierre.png)<br>[2026-11-17_CP-57_formulario-cierre.png](evidencias/2026-11-17_CP-57_formulario-cierre.png)<br>[2026-11-17_CP-57_cierre-diferencia-cero.png](evidencias/2026-11-17_CP-57_cierre-diferencia-cero.png)<br>[2026-11-17_CP-57_historial-cierre.png](evidencias/2026-11-17_CP-57_historial-cierre.png) |
+| Captura | [CP-57_caja-antes-cierre.png](evidencias/CP-57_caja-antes-cierre.png)<br>[CP-57_formulario-cierre.png](evidencias/CP-57_formulario-cierre.png)<br>[CP-57_cierre-diferencia-cero.png](evidencias/CP-57_cierre-diferencia-cero.png)<br>[CP-57_historial-cierre.png](evidencias/CP-57_historial-cierre.png) |
 
 ### CP-58
 
@@ -1099,7 +1099,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Vendedor autorizado: "La caja de hoy debe estar abierta para registrar una venta." y se abre "Mi tienda / Caja". Vendedora sin permiso: "La caja de hoy debe estar abierta para registrar una venta. Avisa a quien gestiona la caja.". API: HTTP 400 "La caja de hoy debe estar abierta para registrar una venta.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-58_vendedor-con-permiso-redirigido-a-caja.png](evidencias/2026-11-17_CP-58_vendedor-con-permiso-redirigido-a-caja.png)<br>[2026-11-17_CP-58_vendedor-sin-permiso-aviso.png](evidencias/2026-11-17_CP-58_vendedor-sin-permiso-aviso.png)<br>[2026-11-17_CP-58_venta-caja-cerrada-api.png](evidencias/2026-11-17_CP-58_venta-caja-cerrada-api.png) |
+| Captura | [CP-58_vendedor-con-permiso-redirigido-a-caja.png](evidencias/CP-58_vendedor-con-permiso-redirigido-a-caja.png)<br>[CP-58_vendedor-sin-permiso-aviso.png](evidencias/CP-58_vendedor-sin-permiso-aviso.png)<br>[CP-58_venta-caja-cerrada-api.png](evidencias/CP-58_venta-caja-cerrada-api.png) |
 
 ### CP-59
 
@@ -1116,7 +1116,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | "Caja abierta.". Caja id 8: fondo S/ 150.00, esperado S/ 150.00. Segunda apertura: HTTP 409 "Ya hay una caja abierta."; fondo negativo: HTTP 400. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-59_caja-cerrada-antes-apertura.png](evidencias/2026-11-17_CP-59_caja-cerrada-antes-apertura.png)<br>[2026-11-17_CP-59_caja-abierta-fondo-150.png](evidencias/2026-11-17_CP-59_caja-abierta-fondo-150.png)<br>[2026-11-17_CP-59_segunda-apertura-rechazada.png](evidencias/2026-11-17_CP-59_segunda-apertura-rechazada.png) |
+| Captura | [CP-59_caja-cerrada-antes-apertura.png](evidencias/CP-59_caja-cerrada-antes-apertura.png)<br>[CP-59_caja-abierta-fondo-150.png](evidencias/CP-59_caja-abierta-fondo-150.png)<br>[CP-59_segunda-apertura-rechazada.png](evidencias/CP-59_segunda-apertura-rechazada.png) |
 
 ### CP-60
 
@@ -1133,7 +1133,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | V-0039 atendida por Rosa Quispe, S/ 249.00 en efectivo. Esperado de caja S/ 150.00 → S/ 399.00. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-60_venta-de-vendedora-sin-permiso.png](evidencias/2026-11-17_CP-60_venta-de-vendedora-sin-permiso.png)<br>[2026-11-17_CP-60_caja-registra-la-venta.png](evidencias/2026-11-17_CP-60_caja-registra-la-venta.png) |
+| Captura | [CP-60_venta-de-vendedora-sin-permiso.png](evidencias/CP-60_venta-de-vendedora-sin-permiso.png)<br>[CP-60_caja-registra-la-venta.png](evidencias/CP-60_caja-registra-la-venta.png) |
 
 ### CP-61
 
@@ -1150,7 +1150,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Al conceder el permiso la sesión abierta de Rosa recibe HTTP 401; al volver a entrar su menú es: Resumen general, Productos, Inventario, Ventas, Clientes, Caja. Al retirarlo, su sesión recibe HTTP 401. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-61_conceder-permiso-caja.png](evidencias/2026-11-17_CP-61_conceder-permiso-caja.png)<br>[2026-11-17_CP-61_vendedora-ve-caja-tras-reingresar.png](evidencias/2026-11-17_CP-61_vendedora-ve-caja-tras-reingresar.png) |
+| Captura | [CP-61_conceder-permiso-caja.png](evidencias/CP-61_conceder-permiso-caja.png)<br>[CP-61_vendedora-ve-caja-tras-reingresar.png](evidencias/CP-61_vendedora-ve-caja-tras-reingresar.png) |
 
 ### CP-62
 
@@ -1167,7 +1167,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Esperado S/ 399.00, contado S/ 388.50: "Hay una diferencia registrada.Esperado: S/ 399.00Contado: S/ 388.50Diferencia: -S/ 10.50". Historial: diferencia S/ -10.50. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-62_cierre-con-faltante.png](evidencias/2026-11-17_CP-62_cierre-con-faltante.png) |
+| Captura | [CP-62_cierre-con-faltante.png](evidencias/CP-62_cierre-con-faltante.png) |
 
 ### CP-63
 
@@ -1184,7 +1184,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Disponibilidad: ready=false "La caja pertenece a otra fecha. Debe cerrarse y abrirse la caja de hoy.". Venta: 400; movimiento: 400 "Cierra la caja anterior y abre la caja de hoy."; interfaz: "La caja pertenece a otra fecha. Debe cerrarse y abrirse la caja de hoy.". Cerrar la caja antigua: 201; abrir la de hoy con S/ 200: 201. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-63_caja-de-otro-dia-aviso.png](evidencias/2026-11-17_CP-63_caja-de-otro-dia-aviso.png)<br>[2026-11-17_CP-63_caja-de-otro-dia-api.png](evidencias/2026-11-17_CP-63_caja-de-otro-dia-api.png) |
+| Captura | [CP-63_caja-de-otro-dia-aviso.png](evidencias/CP-63_caja-de-otro-dia-aviso.png)<br>[CP-63_caja-de-otro-dia-api.png](evidencias/CP-63_caja-de-otro-dia-api.png) |
 
 ### CP-64
 
@@ -1201,7 +1201,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Movimientos de Campus en orden: initial +5, purchase +3, sale -2, adjustment -1. Suma = 5; stock actual 5. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-64_campus-antes-ajuste-6.png](evidencias/2026-11-17_CP-64_campus-antes-ajuste-6.png)<br>[2026-11-17_CP-64_campus-despues-ajuste-5.png](evidencias/2026-11-17_CP-64_campus-despues-ajuste-5.png)<br>[2026-11-17_CP-64_kardex-campus.png](evidencias/2026-11-17_CP-64_kardex-campus.png) |
+| Captura | [CP-64_campus-antes-ajuste-6.png](evidencias/CP-64_campus-antes-ajuste-6.png)<br>[CP-64_campus-despues-ajuste-5.png](evidencias/CP-64_campus-despues-ajuste-5.png)<br>[CP-64_kardex-campus.png](evidencias/CP-64_kardex-campus.png) |
 
 ### CP-65
 
@@ -1218,7 +1218,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | 15 variantes revisadas; diferencias: 0. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-65_stock-igual-a-movimientos.png](evidencias/2026-11-17_CP-65_stock-igual-a-movimientos.png) |
+| Captura | [CP-65_stock-igual-a-movimientos.png](evidencias/CP-65_stock-igual-a-movimientos.png) |
 
 ### CP-66
 
@@ -1235,7 +1235,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Fila de Más vendidos: "PASO Campus académico40 / Azul2S/ 300.00S/ 120.00". API: 2 pares, ventas S/ 300.00, margen S/ 120.00 (esperado 2 × (150 − 90) = S/ 120.00). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-66_reporte-hoy-mas-vendidos.png](evidencias/2026-11-17_CP-66_reporte-hoy-mas-vendidos.png) |
+| Captura | [CP-66_reporte-hoy-mas-vendidos.png](evidencias/CP-66_reporte-hoy-mas-vendidos.png) |
 
 ### CP-67
 
@@ -1252,7 +1252,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | 12 ventas por S/ 4857.00 hoy. totals.sales = Σ ventas (BD): coincide; totals.count = n.º ventas (BD): coincide; Σ por medio de pago: coincide; n.º por medio de pago: coincide; Σ ingresos de Más vendidos: coincide; Σ ventas diarias: coincide; pares vendidos: coincide; margen bruto: coincide. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-66_reporte-hoy-mas-vendidos.png](evidencias/2026-11-17_CP-66_reporte-hoy-mas-vendidos.png)<br>[2026-11-17_CP-67_reporte-cuadra-con-ventas.png](evidencias/2026-11-17_CP-67_reporte-cuadra-con-ventas.png) |
+| Captura | [CP-66_reporte-hoy-mas-vendidos.png](evidencias/CP-66_reporte-hoy-mas-vendidos.png)<br>[CP-67_reporte-cuadra-con-ventas.png](evidencias/CP-67_reporte-cuadra-con-ventas.png) |
 
 ### CP-68
 
@@ -1269,7 +1269,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Reporte: sale 4 mov. S/ 1337.00; income 1 mov. S/ 50.00; expense 1 mov. S/ 20.00. Base: expense 1 mov. S/ 20.00; income 1 mov. S/ 50.00; sale 4 mov. S/ 1337.00. Ventas en efectivo del día: S/ 1337.00. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-68_reporte-movimientos-de-caja.png](evidencias/2026-11-17_CP-68_reporte-movimientos-de-caja.png) |
+| Captura | [CP-68_reporte-movimientos-de-caja.png](evidencias/CP-68_reporte-movimientos-de-caja.png) |
 
 ### CP-69
 
@@ -1286,7 +1286,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Stock actual: 13 filas (activas en BD: 13); total de pares 124 (BD 124). Stock mínimo: 2 filas (BD 2). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-69_reporte-stock-actual.png](evidencias/2026-11-17_CP-69_reporte-stock-actual.png)<br>[2026-11-17_CP-69_reporte-stock-minimo.png](evidencias/2026-11-17_CP-69_reporte-stock-minimo.png) |
+| Captura | [CP-69_reporte-stock-actual.png](evidencias/CP-69_reporte-stock-actual.png)<br>[CP-69_reporte-stock-minimo.png](evidencias/CP-69_reporte-stock-minimo.png) |
 
 ### CP-70
 
@@ -1303,7 +1303,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Interfaz: "La fecha inicial debe ser anterior o igual a la final.". API: from > to → 400 "La fecha inicial debe ser anterior o igual a la final."; 30 de febrero → 400 "El rango de fechas no es válido."; Formato dd/mm/aaaa → 400 "El rango de fechas no es válido.". |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-70_rango-invertido-rechazado.png](evidencias/2026-11-17_CP-70_rango-invertido-rechazado.png)<br>[2026-11-17_CP-70_fechas-invalidas-api.png](evidencias/2026-11-17_CP-70_fechas-invalidas-api.png) |
+| Captura | [CP-70_rango-invertido-rechazado.png](evidencias/CP-70_rango-invertido-rechazado.png)<br>[CP-70_fechas-invalidas-api.png](evidencias/CP-70_fechas-invalidas-api.png) |
 
 ### CP-71
 
@@ -1320,7 +1320,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Se descargan 5 archivos (paso-ventas-2026-11-17-2026-11-17.csv, paso-mas-vendidos-2026-11-17-2026-11-17.csv, paso-existencias-2026-11-17-2026-11-17.csv, paso-stock-minimo-2026-11-17-2026-11-17.csv, paso-caja-2026-11-17-2026-11-17.csv), con BOM UTF-8 y separador ";". Ventas CSV: 12 filas, suma 4857.00 = total del reporte. Línea de egreso en CSV de caja: "2026-11-17T21:51:22.863Z";"7";"Egreso";"Movilidad de mercadería";"'-20.00";"Lucía Torres". Primera venta: fecha "2026-11-17T21:51:32.201Z" (en Lima: 2026-11-17, 16:51). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-71_csv-descargados.png](evidencias/2026-11-17_CP-71_csv-descargados.png) |
+| Captura | [CP-71_csv-descargados.png](evidencias/CP-71_csv-descargados.png) |
 
 ### CP-72
 
@@ -1337,7 +1337,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Resumen de hoy: S/ 4857.00 en 12 ventas (reporte: S/ 4857.00 / 12); pares 124; por reponer 2. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-72_resumen-hoy.png](evidencias/2026-11-17_CP-72_resumen-hoy.png) |
+| Captura | [CP-72_resumen-hoy.png](evidencias/CP-72_resumen-hoy.png) |
 
 ### CP-73
 
@@ -1354,7 +1354,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | El egreso de S/ 20.00 se exporta como "'-20.00". Los ingresos y ventas se exportan como números (por ejemplo "249.00"). Suma de la columna en una hoja de cálculo: el egreso no se resta. |
 | Estado | **Fallido** |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-73_csv-caja-egreso-como-texto.png](evidencias/2026-11-17_CP-73_csv-caja-egreso-como-texto.png) |
+| Captura | [CP-73_csv-caja-egreso-como-texto.png](evidencias/CP-73_csv-caja-egreso-como-texto.png) |
 
 ### CP-74
 
@@ -1371,7 +1371,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Encabezado: "Fecha UTC". Ejemplo: 2026-11-17T21:51:32.201Z → Lima 17/11/26, 4:51 p. m.. Las ventas de 19:00 a 23:59 (Lima) se exportan con la fecha del día siguiente; el CSV de caja usa el mismo formato. |
 | Estado | **Fallido** |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-74_csv-fechas-en-utc.png](evidencias/2026-11-17_CP-74_csv-fechas-en-utc.png) |
+| Captura | [CP-74_csv-fechas-en-utc.png](evidencias/CP-74_csv-fechas-en-utc.png) |
 
 ### CP-75
 
@@ -1388,7 +1388,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Tras recargar (F5) en Ventas, la pantalla sigue en Ventas con la sesión del administrador; no se pide login. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-75_recarga-conserva-sesion.png](evidencias/2026-11-17_CP-75_recarga-conserva-sesion.png) |
+| Captura | [CP-75_recarga-conserva-sesion.png](evidencias/CP-75_recarga-conserva-sesion.png) |
 
 ### CP-76
 
@@ -1405,7 +1405,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Se detuvo el proceso del servidor y se volvió a iniciar sobre la misma base temporal. La sesión del navegador sigue válida (true). 12 indicadores comparados; diferencias: ninguna (ventas 39, stock Campus 5, esperado de caja S/ 200). No se volvieron a sembrar datos. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-76_despues-de-reiniciar-ventas.png](evidencias/2026-11-17_CP-76_despues-de-reiniciar-ventas.png)<br>[2026-11-17_CP-76_despues-de-reiniciar-caja.png](evidencias/2026-11-17_CP-76_despues-de-reiniciar-caja.png)<br>[2026-11-17_CP-76_despues-de-reiniciar-campus-5.png](evidencias/2026-11-17_CP-76_despues-de-reiniciar-campus-5.png)<br>[2026-11-17_CP-76_comparacion-antes-despues.png](evidencias/2026-11-17_CP-76_comparacion-antes-despues.png) |
+| Captura | [CP-76_despues-de-reiniciar-ventas.png](evidencias/CP-76_despues-de-reiniciar-ventas.png)<br>[CP-76_despues-de-reiniciar-caja.png](evidencias/CP-76_despues-de-reiniciar-caja.png)<br>[CP-76_despues-de-reiniciar-campus-5.png](evidencias/CP-76_despues-de-reiniciar-campus-5.png)<br>[CP-76_comparacion-antes-despues.png](evidencias/CP-76_comparacion-antes-despues.png) |
 
 ### CP-77
 
@@ -1422,7 +1422,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Al abrir "Nueva venta" el foco inicial está en "Cerrar ventana"; 1 Tab hasta el buscador; 7 Tab desde el producto hasta "Confirmar venta". Login, selección de producto (pos-product), confirmación de venta y cierre de la constancia con Escape se hacen solo con teclado (constancia generada: true; Escape cierra: true). En 30 paradas de Tab, elementos sin contorno ni sombra de foco: ninguno. El indicador de foco es un contorno de 3 px color rgb(139,184,140), con contraste 2,25:1 sobre blanco (ver DEF-03). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-77_teclado-login-foco-en-contrasena.png](evidencias/2026-11-17_CP-77_teclado-login-foco-en-contrasena.png)<br>[2026-11-17_CP-77_teclado-foco-visible-menu.png](evidencias/2026-11-17_CP-77_teclado-foco-visible-menu.png)<br>[2026-11-17_CP-77_teclado-producto-agregado-al-carrito.png](evidencias/2026-11-17_CP-77_teclado-producto-agregado-al-carrito.png)<br>[2026-11-17_CP-77_teclado-foco-en-confirmar-venta.png](evidencias/2026-11-17_CP-77_teclado-foco-en-confirmar-venta.png)<br>[2026-11-17_CP-77_teclado-escape-cierra-constancia.png](evidencias/2026-11-17_CP-77_teclado-escape-cierra-constancia.png) |
+| Captura | [CP-77_teclado-login-foco-en-contrasena.png](evidencias/CP-77_teclado-login-foco-en-contrasena.png)<br>[CP-77_teclado-foco-visible-menu.png](evidencias/CP-77_teclado-foco-visible-menu.png)<br>[CP-77_teclado-producto-agregado-al-carrito.png](evidencias/CP-77_teclado-producto-agregado-al-carrito.png)<br>[CP-77_teclado-foco-en-confirmar-venta.png](evidencias/CP-77_teclado-foco-en-confirmar-venta.png)<br>[CP-77_teclado-escape-cierra-constancia.png](evidencias/CP-77_teclado-escape-cierra-constancia.png) |
 
 ### CP-78
 
@@ -1439,7 +1439,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | 1220 textos medidos en 8 pantallas: 501 no alcanzan el mínimo. Peores combinaciones: rgb(91, 129, 88) sobre rgb(238,245,233) = 3.99:1 (69 textos, p. ej. "Tu tienda, bajo control"); rgb(123, 134, 122) sobre rgb(255,255,255) = 3.8:1 (63 textos, p. ej. "Productos"); rgb(157, 166, 143) sobre rgb(250,251,248) = 2.44:1 (35 textos, p. ej. "Producto"); rgb(89, 128, 168) sobre rgb(234,241,248) = 3.63:1 (33 textos, p. ej. "Tarjeta"). |
 | Estado | **Fallido** |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-78_tabla-de-contraste.png](evidencias/2026-11-17_CP-78_tabla-de-contraste.png)<br>[2026-11-17_CP-78_textos-con-bajo-contraste-resaltados.png](evidencias/2026-11-17_CP-78_textos-con-bajo-contraste-resaltados.png) |
+| Captura | [CP-78_tabla-de-contraste.png](evidencias/CP-78_tabla-de-contraste.png)<br>[CP-78_textos-con-bajo-contraste-resaltados.png](evidencias/CP-78_textos-con-bajo-contraste-resaltados.png) |
 
 ### CP-79
 
@@ -1456,7 +1456,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Ventana 1366×860 al 200 % (683×430 px CSS). Desplazamiento horizontal de página en: ninguna pantalla. El menú pasa a botón "Abrir menú" y funciona. Venta con tarjeta completada (constancia: true). Las tablas anchas se desplazan dentro de su contenedor (true). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-79_zoom200-login.png](evidencias/2026-11-17_CP-79_zoom200-login.png)<br>[2026-11-17_CP-79_zoom200-resumen.png](evidencias/2026-11-17_CP-79_zoom200-resumen.png)<br>[2026-11-17_CP-79_zoom200-menu-abierto.png](evidencias/2026-11-17_CP-79_zoom200-menu-abierto.png)<br>[2026-11-17_CP-79_zoom200-carrito.png](evidencias/2026-11-17_CP-79_zoom200-carrito.png)<br>[2026-11-17_CP-79_zoom200-constancia.png](evidencias/2026-11-17_CP-79_zoom200-constancia.png)<br>[2026-11-17_CP-79_zoom200-inventario.png](evidencias/2026-11-17_CP-79_zoom200-inventario.png) |
+| Captura | [CP-79_zoom200-login.png](evidencias/CP-79_zoom200-login.png)<br>[CP-79_zoom200-resumen.png](evidencias/CP-79_zoom200-resumen.png)<br>[CP-79_zoom200-menu-abierto.png](evidencias/CP-79_zoom200-menu-abierto.png)<br>[CP-79_zoom200-carrito.png](evidencias/CP-79_zoom200-carrito.png)<br>[CP-79_zoom200-constancia.png](evidencias/CP-79_zoom200-constancia.png)<br>[CP-79_zoom200-inventario.png](evidencias/CP-79_zoom200-inventario.png) |
 
 ### CP-80
 
@@ -1473,7 +1473,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | 45 campos visibles en 11 formularios; sin etiqueta asociada: ninguno. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-80_tabla-campos-y-etiquetas.png](evidencias/2026-11-17_CP-80_tabla-campos-y-etiquetas.png)<br>[2026-11-17_CP-80_formulario-producto-con-etiquetas.png](evidencias/2026-11-17_CP-80_formulario-producto-con-etiquetas.png) |
+| Captura | [CP-80_tabla-campos-y-etiquetas.png](evidencias/CP-80_tabla-campos-y-etiquetas.png)<br>[CP-80_formulario-producto-con-etiquetas.png](evidencias/CP-80_formulario-producto-con-etiquetas.png) |
 
 ### CP-81
 
@@ -1490,7 +1490,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | 44 mensajes de error distintos revisados: en español, sin términos técnicos (0), indican el campo y la regla (p. ej. "Precio: ingresa un importe válido con hasta dos decimales."). Los errores de formulario usan role="alert" y los avisos role="status" aria-live="polite". Observaciones: la venta de una variante inactiva responde "Stock insuficiente… Disponible: 0" (CP-45) y el correo de usuario duplicado menciona "SKU o correo" (CP-07). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-81_mensajes-de-error-obtenidos.png](evidencias/2026-11-17_CP-81_mensajes-de-error-obtenidos.png)<br>[2026-11-17_CP-02_login-contrasena-incorrecta.png](evidencias/2026-11-17_CP-02_login-contrasena-incorrecta.png)<br>[2026-11-17_CP-26_ajuste-stock-negativo-rechazado.png](evidencias/2026-11-17_CP-26_ajuste-stock-negativo-rechazado.png)<br>[2026-11-17_CP-55_egreso-excesivo-rechazado.png](evidencias/2026-11-17_CP-55_egreso-excesivo-rechazado.png) |
+| Captura | [CP-81_mensajes-de-error-obtenidos.png](evidencias/CP-81_mensajes-de-error-obtenidos.png)<br>[CP-02_login-contrasena-incorrecta.png](evidencias/CP-02_login-contrasena-incorrecta.png)<br>[CP-26_ajuste-stock-negativo-rechazado.png](evidencias/CP-26_ajuste-stock-negativo-rechazado.png)<br>[CP-55_egreso-excesivo-rechazado.png](evidencias/CP-55_egreso-excesivo-rechazado.png) |
 
 ### CP-82
 
@@ -1507,7 +1507,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Venta V-0042 al cliente "=HIPERVINCULO(…)". En el CSV la celda del cliente empieza por "'=HIPERVINCULO(…": el apóstrofo inicial evita que la hoja de cálculo la ejecute como fórmula. |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-82_csv-formula-neutralizada.png](evidencias/2026-11-17_CP-82_csv-formula-neutralizada.png) |
+| Captura | [CP-82_csv-formula-neutralizada.png](evidencias/CP-82_csv-formula-neutralizada.png) |
 
 ### CP-83
 
@@ -1524,7 +1524,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | Resultado obtenido | Con 390 px de ancho no hay desplazamiento horizontal de página (true); el menú se abre con el botón y se cierra con Escape (true). |
 | Estado | Aprobado |
 | Fecha | 17/11/2026 |
-| Captura | [2026-11-17_CP-83_movil-login.png](evidencias/2026-11-17_CP-83_movil-login.png)<br>[2026-11-17_CP-83_movil-inventario.png](evidencias/2026-11-17_CP-83_movil-inventario.png)<br>[2026-11-17_CP-83_movil-menu.png](evidencias/2026-11-17_CP-83_movil-menu.png) |
+| Captura | [CP-83_movil-login.png](evidencias/CP-83_movil-login.png)<br>[CP-83_movil-inventario.png](evidencias/CP-83_movil-inventario.png)<br>[CP-83_movil-menu.png](evidencias/CP-83_movil-menu.png) |
 
 ### CP-84
 

@@ -2,7 +2,7 @@
 
 **Fecha:** 19/11/2026 (hora de Lima) · **Base:** `v1.3.0-final` · **Origen:** defectos DEF-01 a DEF-05 de la ronda 1 de QA (17/11/2026).
 
-> **Estado (19/11/2026):** plan aplicado en la copia temporal y verificado en la ronda 2: los 5 defectos quedaron corregidos. Resultados en [RONDA2.md](RONDA2.md). Los cambios **no** se llevaron al proyecto real. En DEF-04 se aplicó la opción "rechazar la recepción", pendiente de confirmar por el equipo.
+> **Estado:** plan aplicado y verificado en la ronda 2. Los 5 defectos quedaron corregidos en la versión 1.3.1 (CC-09). Resultados en [RONDA2.md](RONDA2.md). En DEF-04 se aplicó la opción "rechazar la recepción".
 
 ## Cómo se trabaja
 

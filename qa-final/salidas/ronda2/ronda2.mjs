@@ -27,7 +27,7 @@ const newPage = async (opts = {}) => {
   return { ctx, page };
 };
 async function shot(page, cp, desc, full = false) {
-  const name = `${today}_${cp}_R2_${desc}.png`; await sleep(250);
+  const name = `${cp}_R2_${desc}.png`; await sleep(250);
   await page.screenshot({ path: join(EVID, name), fullPage: full }); console.log('SHOT', name); return name;
 }
 async function loginAs(page, role) {

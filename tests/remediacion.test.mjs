@@ -65,3 +65,28 @@ describe('Remediación QA: DEF-01 y DEF-04',()=>{
     assert.equal(db.prepare('SELECT stock FROM products WHERE id=3').get().stock,stock+4);
   });
 });
+
+// DEF-06: en la web publicada no deben mostrarse ni descargarse las cuentas de prueba.
+describe('Remediación QA: DEF-06 cuentas de prueba',()=>{
+  let db,server,base;
+  async function start(options) {db=openDatabase(':memory:');server=createApp(db,options);await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));base=`http://127.0.0.1:${server.address().port}`;}
+  afterEach(async()=>{await new Promise(resolve=>server.close(resolve));db.close();});
+
+  it('DEF-06: sin modo demo, /api/config no entrega cuentas y app.js no contiene contraseñas',async()=>{
+    await start({demo:false});
+    const config=await (await fetch(`${base}/api/config`)).json();
+    assert.deepEqual(config,{demo:false,accounts:[]});
+    const script=await (await fetch(`${base}/app.js`)).text();
+    for (const secret of ['Admin123!','Ventas123!','Almacen123!']) assert.equal(script.includes(secret),false,`app.js contiene ${secret}`);
+  });
+  it('DEF-06: con modo demo, /api/config entrega las tres cuentas y cada una inicia sesión',async()=>{
+    await start({demo:true});
+    const config=await (await fetch(`${base}/api/config`)).json();
+    assert.equal(config.demo,true);
+    assert.deepEqual(config.accounts.map(a=>a.role),['admin','seller','warehouse']);
+    for (const account of config.accounts) {
+      const response=await fetch(`${base}/api/auth/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:account.email,password:account.password})});
+      assert.equal(response.status,200,account.email);
+    }
+  });
+});

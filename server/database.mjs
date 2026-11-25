@@ -56,15 +56,22 @@ function migrateDatabase(db) {
   });
 }
 
+// Cuentas de demostración. Solo se muestran en la pantalla de inicio en modo demo (DEF-06).
+export const DEMO_ACCOUNTS = Object.freeze([
+  { role: 'admin', label: 'Administrador', email: 'admin@paso.pe', password: 'Admin123!' },
+  { role: 'seller', label: 'Vendedor', email: 'ventas@paso.pe', password: 'Ventas123!' },
+  { role: 'warehouse', label: 'Almacén', email: 'almacen@paso.pe', password: 'Almacen123!' },
+]);
+
 function seedDatabase(db) {
   transaction(db, () => {
     const created = now();
     const initialAt = new Date(Date.now() - 7 * 86400000).toISOString();
     const sellerName = 'Lucía Torres';
     const insertUser = db.prepare('INSERT INTO users(name,email,password_hash,role,created_at,cash_access) VALUES(?,?,?,?,?,?)');
-    insertUser.run('César Administrador','admin@paso.pe',hashPassword('Admin123!'),'admin',created,0);
-    insertUser.run(sellerName,'ventas@paso.pe',hashPassword('Ventas123!'),'seller',created,1);
-    insertUser.run('Diego Almacén','almacen@paso.pe',hashPassword('Almacen123!'),'warehouse',created,0);
+    insertUser.run('César Administrador',DEMO_ACCOUNTS[0].email,hashPassword(DEMO_ACCOUNTS[0].password),'admin',created,0);
+    insertUser.run(sellerName,DEMO_ACCOUNTS[1].email,hashPassword(DEMO_ACCOUNTS[1].password),'seller',created,1);
+    insertUser.run('Diego Almacén',DEMO_ACCOUNTS[2].email,hashPassword(DEMO_ACCOUNTS[2].password),'warehouse',created,0);
     const suppliers = [
       ['Distribuidora Urban Sport','20111111111','Andrea Rojas','999 111 201','contacto@urbansport.example'],
       ['Importaciones Andina','20222222222','Carlos Vega','999 111 202','ventas@andina.example'],

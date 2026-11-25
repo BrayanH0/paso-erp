@@ -2,6 +2,27 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones según [SemVer](https://semver.org/lang/es/).
 
+## [1.3.1]
+
+Corrección de los defectos de la ronda 1 de QA y preparación para publicar en la web.
+
+### Corregido
+- DEF-01: si el precio cambia con el carrito abierto, la venta no se registra y se muestra el total nuevo para confirmar de nuevo.
+- DEF-02: los egresos se exportan como número en el CSV de caja.
+- DEF-03: contraste de textos de al menos 4,5:1.
+- DEF-04: no se recibe mercadería de una variante desactivada.
+- DEF-05: los CSV exportan la fecha y hora de Lima.
+
+### Seguridad
+- DEF-06: las cuentas de prueba solo se muestran en modo demo (`PASO_DEMO`). Activo en una PC local y apagado en Railway; `public/app.js` ya no contiene contraseñas.
+
+### Agregado
+- Despliegue en Railway (`docs/DESPLIEGUE_RAILWAY.md`). En Railway el servidor escucha en `0.0.0.0`; en una PC local sigue escuchando solo en `127.0.0.1`.
+- 6 pruebas automáticas nuevas (`tests/remediacion.test.mjs`).
+
+### Pruebas
+- `npm test`: 29/29. Ronda 2 de QA en `qa-final/RONDA2.md`: 83/83 casos aprobados.
+
 ## [1.3.0-final] · 15/11/2026
 
 Versión final del proyecto, entregada por César. Se desarrolló a partir de la base 1.2.0, en paralelo con la versión de avance 1.3.0 de este repositorio, por lo que no incluye sus cambios. Es la versión que se entrega y la que se probó en `qa-final/`.

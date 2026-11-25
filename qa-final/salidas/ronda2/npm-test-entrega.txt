@@ -1,6 +1,5 @@
-Ejecutado: 19/11/2026 15:29 (hora de Lima)
 
-> paso-erp@1.3.0 test:entrega
+> paso-erp@1.3.1 test:entrega
 > node scripts/smoke-distribution.mjs
 
 PASO ERP - Prueba de entrega con servidor y base temporales
@@ -13,4 +12,3 @@ PASO ERP - Prueba de entrega con servidor y base temporales
 [OK] Reinicio conserva inventario, cierre y constancia anterior a la edicion del catalogo.
 
 Entrega comprobada. La base habitual del proyecto no se ha modificado.
-Código de salida: 0

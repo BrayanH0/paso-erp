@@ -1,3 +1,4 @@
+import { DEMO_ACCOUNTS } from './database.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, dirname } from 'node:path';
@@ -26,7 +27,7 @@ async function readBody(req) {
     return value;
   } catch { throw new AppError('El JSON de la solicitud no es válido.'); }
 }
-export function createApp(db, {secureCookie=false} = {}) {
+export function createApp(db, {secureCookie=false, demo=false} = {}) {
   const attempts = new Map();
   const server = createServer(async (req,res) => {
     res.setHeader('X-Content-Type-Options','nosniff');
@@ -47,6 +48,8 @@ export function createApp(db, {secureCookie=false} = {}) {
         return res.end(req.method==='HEAD' ? undefined : content);
       }
       if (req.method === 'GET' && path === '/api/health') return json({ok:true,application:'PASO ERP'});
+      // DEF-06: las cuentas de prueba solo se entregan en modo demo.
+      if (req.method === 'GET' && path === '/api/config') return json({demo:Boolean(demo),accounts:demo ? DEMO_ACCOUNTS : []});
       if (!['GET','HEAD'].includes(req.method)) {
         const origin = req.headers.origin;
         if ((origin && new URL(origin).host !== req.headers.host) || req.headers['sec-fetch-site'] === 'cross-site') throw new AppError('Origen de solicitud no permitido.',403);
