@@ -19,7 +19,12 @@ Guía para publicar PASO ERP en la web con Railway. El sistema es un único serv
    | --- | --- | --- |
    | `DB_PATH` | `/data/erp.sqlite` | Guardar la base en el volumen |
    | `COOKIE_SECURE` | `true` | La cookie de sesión solo viaja por HTTPS |
-   | `PASO_DEMO` | no definir (o `false`) | Oculta los botones de cuentas de prueba del inicio. Definir `true` solo si el equipo quiere mostrarlos en la sustentación |
+   | `PASO_DEMO` | `true` para la demostración en clase | Muestra el recuadro de cuentas de prueba en el inicio para presentar. Sin esta variable (o con `false`) el recuadro se oculta. Acepta `true` o `1` |
+   | `TRUST_PROXY` | `true` | El bloqueo de intentos de acceso usa la IP real del visitante, que Railway entrega en `X-Real-IP`. Sin esta variable todos los visitantes comparten la IP del proxy y 8 intentos fallidos bloquean a todos durante 15 minutos |
+
+   **Variables para la demostración en clase:** `DB_PATH=/data/erp.sqlite`, `COOKIE_SECURE=true`, `TRUST_PROXY=true` y `PASO_DEMO=true`.
+
+   Riesgo aceptado (proyecto académico): Railway documenta `X-Real-IP` como la IP del cliente, pero no aclara si reemplaza un valor enviado por el visitante. Si no lo hiciera, alguien podría cambiar esa cabecera para esquivar el bloqueo de intentos. Con `PASO_DEMO=true` las contraseñas de prueba son públicas; en una publicación real se apagaría el modo demo y se crearía el administrador por variables secretas.
 
    `PORT` lo asigna Railway. `HOST` no hace falta: en Railway el servidor escucha en `0.0.0.0` automáticamente (`server/server.mjs`).
 5. **Dominio público**: *Settings → Networking → Generate Domain*. Railway entrega una dirección `https://….up.railway.app`.

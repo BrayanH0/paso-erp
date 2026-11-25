@@ -7,6 +7,7 @@ import { getSession, verifyPassword, createSession, publicUser, sessionCookie, t
 import { AppError, LIMITS, textValue, dateRange } from './validation.mjs';
 import * as domain from './domain.mjs';
 import { bootstrap, dashboard, report } from './queries.mjs';
+import { clientAddress } from './env.mjs';
 
 const publicDir = resolve(dirname(fileURLToPath(import.meta.url)),'../public');
 const files = new Set(['index.html','app.js','styles.css','icons.js','favicon.svg']);
@@ -27,7 +28,7 @@ async function readBody(req) {
     return value;
   } catch { throw new AppError('El JSON de la solicitud no es válido.'); }
 }
-export function createApp(db, {secureCookie=false, demo=false} = {}) {
+export function createApp(db, {secureCookie=false, demo=false, trustProxy=false} = {}) {
   const attempts = new Map();
   const server = createServer(async (req,res) => {
     res.setHeader('X-Content-Type-Options','nosniff');
@@ -61,8 +62,9 @@ export function createApp(db, {secureCookie=false, demo=false} = {}) {
         const email = textValue(body.email,'Correo',{max:120}).toLowerCase();
         if (typeof body.password !== 'string' || !body.password.length || body.password.length > 128) throw new AppError('Ingresa una contraseña de hasta 128 caracteres.');
         const password = body.password;
-        const key = `${req.socket.remoteAddress}:${email}`;
-        const ipKey = `ip:${req.socket.remoteAddress}`;
+        const address = clientAddress(req,trustProxy);
+        const key = `${address}:${email}`;
+        const ipKey = `ip:${address}`;
         const time = Date.now();
         for (const [k,v] of attempts) if (v.until < time) attempts.delete(k);
         if ((attempts.get(key)?.count ?? 0) >= 8 || (attempts.get(ipKey)?.count ?? 0) >= 40) throw new AppError('Demasiados intentos. Espera 15 minutos antes de volver a ingresar.',429);

@@ -1,3 +1,4 @@
+import { envFlag } from './env.mjs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDatabase } from './database.mjs';
@@ -14,8 +15,10 @@ if(!Number.isInteger(port) || port<0 || port>65535) {
 }
 const db = openDatabase(path);
 // Modo demo (botones de cuentas de prueba en el inicio): activo en una PC local, apagado en Railway salvo PASO_DEMO=true.
-const demo = process.env.PASO_DEMO ? process.env.PASO_DEMO === 'true' : !process.env.RAILWAY_ENVIRONMENT;
-const app = createApp(db,{secureCookie:process.env.COOKIE_SECURE==='true',demo});
+const demo = process.env.PASO_DEMO ? envFlag(process.env.PASO_DEMO) : !process.env.RAILWAY_ENVIRONMENT;
+// Detrás del proxy de Railway: TRUST_PROXY=true para que el bloqueo de intentos use la IP real del visitante (X-Real-IP).
+const trustProxy = envFlag(process.env.TRUST_PROXY);
+const app = createApp(db,{secureCookie:process.env.COOKIE_SECURE==='true',demo,trustProxy});
 app.listen(port,host,() => console.log(`PASO ERP disponible en http://${host}:${app.address().port}\nBase de datos: ${path}\nCtrl+C para detener.`));
 app.on('error',error => {
   console.error(error.code === 'EADDRINUSE' ? `El puerto ${port} está ocupado. Usa otro valor en PORT.` : error.message);
