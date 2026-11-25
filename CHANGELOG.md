@@ -32,9 +32,18 @@ Corrección de los defectos de la ronda 1 de QA y preparación para publicar en 
 - Limitación conocida: no se aplica la regla de SUNAT de DNI obligatorio en boletas mayores a S/ 700 (PASO emite una constancia interna).
 - Pruebas automáticas nuevas: `tests/validaciones.test.mjs`, `tests/validaciones-api.test.mjs`, `tests/validaciones-pantalla.test.mjs`.
 
+### Revisión de código del PR #4 (CC-11)
+- Login: con `TRUST_PROXY=true` el bloqueo de intentos usa la IP real del visitante (`X-Real-IP`). `PASO_DEMO` acepta `1` y `true`.
+- Compras: el aviso de recepción no muestra el costo a quien no es administrador.
+- Venta: el cambio de precio responde con el código `PRICE_CHANGED` y la pantalla ya no busca texto en el error.
+- Duplicados de variante y de documento sin distinguir mayúsculas ni tildes.
+- Pantalla: patrón de talla de 15 a 50, aviso según el tipo de error y textos de ayuda desde los límites del servidor.
+- Documentación en 1.3.1; `docs/DESPLIEGUE_RAILWAY.md` con las variables de la demostración (`DB_PATH`, `COOKIE_SECURE`, `TRUST_PROXY`, `PASO_DEMO`).
+- Riesgos aceptados: cuentas de prueba con contraseñas conocidas (proyecto académico), datos de bases anteriores sin migrar, y `X-Real-IP` sin garantía de la documentación de Railway.
+
 ### Pruebas
 - `npm test`: 29/29. Ronda 2 de QA en `qa-final/RONDA2.md`: 83/83 casos aprobados.
-- Ronda 3 de QA (`qa-final/RONDA3.md`): `npm test` 58/58 (29 nuevas); matriz de validaciones 96/96 (antes 50/96); regresión 83/83 casos.
+- Ronda 3 de QA (`qa-final/RONDA3.md`): `npm test` 71/71 (42 nuevas); matriz de validaciones 96/96 (antes 50/96); regresión 83/83 casos.
 
 ## [1.3.0-final] · 15/11/2026
 

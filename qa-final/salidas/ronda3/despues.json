@@ -518,7 +518,7 @@
   "label": "enviar created_at = 01/01/2020 por la API",
   "esperado": "ignorar y usar la fecha actual",
   "status": 201,
-  "mensaje": "fecha guardada: 2026-11-25T18:03:27.831Z",
+  "mensaje": "fecha guardada: 2026-11-25T20:06:01.388Z",
   "resultado": "OK"
  },
  {
@@ -527,7 +527,7 @@
   "label": "enviar created_at = 01/01/2020 por la API",
   "esperado": "ignorar y usar la fecha actual",
   "status": 201,
-  "mensaje": "fecha guardada: 2026-11-25T18:03:27.838Z",
+  "mensaje": "fecha guardada: 2026-11-25T20:06:01.395Z",
   "resultado": "OK"
  },
  {

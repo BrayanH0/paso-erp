@@ -5,7 +5,7 @@
     "shots": [
       "CP-01_login-admin-correcto.png"
     ],
-    "at": "25/11/26, 1:08:23 p. m."
+    "at": "25/11/26, 3:01:06 p. m."
   },
   "CP-02": {
     "status": "Aprobado",
@@ -13,7 +13,7 @@
     "shots": [
       "CP-02_login-contrasena-incorrecta.png"
     ],
-    "at": "25/11/26, 1:08:24 p. m."
+    "at": "25/11/26, 3:01:07 p. m."
   },
   "CP-03": {
     "status": "Aprobado",
@@ -21,7 +21,7 @@
     "shots": [
       "CP-03_api-sin-sesion-401.png"
     ],
-    "at": "25/11/26, 1:08:24 p. m."
+    "at": "25/11/26, 3:01:07 p. m."
   },
   "CP-04": {
     "status": "Aprobado",
@@ -30,7 +30,7 @@
       "CP-04_logout-vuelve-al-login.png",
       "CP-04_cookie-anterior-rechazada.png"
     ],
-    "at": "25/11/26, 1:08:26 p. m."
+    "at": "25/11/26, 3:01:09 p. m."
   },
   "CP-05": {
     "status": "Aprobado",
@@ -38,7 +38,7 @@
     "shots": [
       "CP-05_bloqueo-tras-8-intentos.png"
     ],
-    "at": "25/11/26, 1:08:31 p. m."
+    "at": "25/11/26, 3:01:14 p. m."
   },
   "CP-06": {
     "status": "Aprobado",
@@ -48,7 +48,7 @@
       "CP-06_formulario-nuevo-vendedor.png",
       "CP-06_usuarios-despues.png"
     ],
-    "at": "25/11/26, 1:08:34 p. m."
+    "at": "25/11/26, 3:01:17 p. m."
   },
   "CP-07": {
     "status": "Aprobado",
@@ -56,7 +56,7 @@
     "shots": [
       "CP-07_correo-duplicado-rechazado.png"
     ],
-    "at": "25/11/26, 1:15:55 p. m."
+    "at": "25/11/26, 3:04:47 p. m."
   },
   "CP-08": {
     "status": "Aprobado",
@@ -65,7 +65,7 @@
       "CP-08_contrasena-corta-formulario.png",
       "CP-08_contrasena-corta-api.png"
     ],
-    "at": "25/11/26, 1:08:36 p. m."
+    "at": "25/11/26, 3:01:19 p. m."
   },
   "CP-09": {
     "status": "Aprobado",
@@ -73,7 +73,7 @@
     "shots": [
       "CP-09_admin-no-puede-desactivarse.png"
     ],
-    "at": "25/11/26, 1:08:37 p. m."
+    "at": "25/11/26, 3:01:19 p. m."
   },
   "CP-10": {
     "status": "Aprobado",
@@ -83,7 +83,7 @@
       "CP-10_usuario-inactivo-en-lista.png",
       "CP-10_usuario-desactivado-no-ingresa.png"
     ],
-    "at": "25/11/26, 1:09:11 p. m."
+    "at": "25/11/26, 3:01:55 p. m."
   },
   "CP-11": {
     "status": "Aprobado",
@@ -94,7 +94,7 @@
       "CP-11_menu-vendedor-sin-caja.png",
       "CP-11_menu-almacen.png"
     ],
-    "at": "25/11/26, 1:09:14 p. m."
+    "at": "25/11/26, 3:01:58 p. m."
   },
   "CP-12": {
     "status": "Aprobado",
@@ -102,7 +102,7 @@
     "shots": [
       "CP-12_vendedor-acciones-prohibidas-403.png"
     ],
-    "at": "25/11/26, 1:09:17 p. m."
+    "at": "25/11/26, 3:02:01 p. m."
   },
   "CP-13": {
     "status": "Aprobado",
@@ -110,7 +110,7 @@
     "shots": [
       "CP-13_almacen-acciones-prohibidas-403.png"
     ],
-    "at": "25/11/26, 1:09:17 p. m."
+    "at": "25/11/26, 3:02:01 p. m."
   },
   "CP-14": {
     "status": "Aprobado",
@@ -119,7 +119,7 @@
       "CP-14_ruta-caja-redirige-a-resumen.png",
       "CP-14_vendedor-sin-caja-403.png"
     ],
-    "at": "25/11/26, 1:09:19 p. m."
+    "at": "25/11/26, 3:02:03 p. m."
   },
   "CP-15": {
     "status": "Aprobado",
@@ -128,7 +128,7 @@
       "CP-15_vendedor-url-usuarios-redirige.png",
       "CP-15_almacen-url-reportes-redirige.png"
     ],
-    "at": "25/11/26, 1:09:21 p. m."
+    "at": "25/11/26, 3:02:05 p. m."
   },
   "CP-16": {
     "status": "Aprobado",
@@ -136,7 +136,7 @@
     "shots": [
       "CP-16_costos-ocultos-vendedor-almacen.png"
     ],
-    "at": "25/11/26, 1:09:21 p. m."
+    "at": "25/11/26, 3:02:05 p. m."
   },
   "CP-17": {
     "status": "Aprobado",
@@ -144,7 +144,7 @@
     "shots": [
       "CP-17_origen-externo-rechazado.png"
     ],
-    "at": "25/11/26, 1:09:22 p. m."
+    "at": "25/11/26, 3:02:06 p. m."
   },
   "CP-18": {
     "status": "Aprobado",
@@ -155,7 +155,7 @@
       "CP-18_productos-despues-campus-5-pares.png"
     ],
     "campId": 13,
-    "at": "25/11/26, 1:09:24 p. m."
+    "at": "25/11/26, 3:02:08 p. m."
   },
   "CP-19": {
     "status": "Aprobado",
@@ -163,7 +163,7 @@
     "shots": [
       "CP-19_sku-duplicado-rechazado.png"
     ],
-    "at": "25/11/26, 1:15:57 p. m."
+    "at": "25/11/26, 3:04:49 p. m."
   },
   "CP-20": {
     "status": "Aprobado",
@@ -172,7 +172,7 @@
       "CP-20_formulario-vacio-bloqueado.png",
       "CP-20_valores-invalidos-api.png"
     ],
-    "at": "25/11/26, 1:09:26 p. m."
+    "at": "25/11/26, 3:02:10 p. m."
   },
   "CP-21": {
     "status": "Aprobado",
@@ -181,7 +181,7 @@
       "CP-21_converse-antes-269.png",
       "CP-21_converse-despues-279.png"
     ],
-    "at": "25/11/26, 1:09:27 p. m."
+    "at": "25/11/26, 3:02:11 p. m."
   },
   "CP-22": {
     "status": "Aprobado",
@@ -191,7 +191,7 @@
       "CP-22_ajuste-producto-inactivo.png"
     ],
     "inactId": 14,
-    "at": "25/11/26, 1:09:29 p. m."
+    "at": "25/11/26, 3:02:13 p. m."
   },
   "CP-23": {
     "status": "Aprobado",
@@ -202,7 +202,7 @@
       "CP-23_busqueda-por-color.png",
       "CP-23_busqueda-por-talla.png"
     ],
-    "at": "25/11/26, 1:09:32 p. m."
+    "at": "25/11/26, 3:02:16 p. m."
   },
   "CP-24": {
     "status": "Aprobado",
@@ -210,7 +210,7 @@
     "shots": [
       "CP-24_stock-bajo.png"
     ],
-    "at": "25/11/26, 1:09:33 p. m."
+    "at": "25/11/26, 3:02:17 p. m."
   },
   "CP-25": {
     "status": "Aprobado",
@@ -221,7 +221,7 @@
       "CP-25_puma-despues-ajuste.png",
       "CP-25_movimiento-registrado.png"
     ],
-    "at": "25/11/26, 1:09:36 p. m."
+    "at": "25/11/26, 3:02:20 p. m."
   },
   "CP-26": {
     "status": "Aprobado",
@@ -229,7 +229,7 @@
     "shots": [
       "CP-26_ajuste-stock-negativo-rechazado.png"
     ],
-    "at": "25/11/26, 1:09:37 p. m."
+    "at": "25/11/26, 3:02:21 p. m."
   },
   "CP-27": {
     "status": "Aprobado",
@@ -238,7 +238,7 @@
       "CP-27_motivo-vacio-bloqueado.png",
       "CP-27_ajustes-invalidos-api.png"
     ],
-    "at": "25/11/26, 1:09:38 p. m."
+    "at": "25/11/26, 3:02:22 p. m."
   },
   "CP-28": {
     "status": "Aprobado",
@@ -248,7 +248,7 @@
       "CP-28_proveedores-despues.png",
       "CP-28_proveedor-editado.png"
     ],
-    "at": "25/11/26, 1:09:41 p. m."
+    "at": "25/11/26, 3:02:26 p. m."
   },
   "CP-29": {
     "status": "Aprobado",
@@ -257,7 +257,7 @@
       "CP-29_correo-invalido-bloqueado.png",
       "CP-29_proveedor-invalido-api.png"
     ],
-    "at": "25/11/26, 1:09:43 p. m."
+    "at": "25/11/26, 3:02:27 p. m."
   },
   "CP-30": {
     "status": "Aprobado",
@@ -269,7 +269,7 @@
       "CP-30_inventario-despues-sigue-5.png"
     ],
     "purchaseId": 2,
-    "at": "25/11/26, 1:09:46 p. m."
+    "at": "25/11/26, 3:02:30 p. m."
   },
   "CP-31": {
     "status": "Aprobado",
@@ -279,7 +279,7 @@
       "CP-31_compra-dos-lineas-registrada.png"
     ],
     "purchase2": 3,
-    "at": "25/11/26, 1:09:48 p. m."
+    "at": "25/11/26, 3:02:32 p. m."
   },
   "CP-32": {
     "status": "Aprobado",
@@ -288,7 +288,7 @@
       "CP-32_compra-sin-proveedor-bloqueada.png",
       "CP-32_compras-invalidas-api.png"
     ],
-    "at": "25/11/26, 1:09:49 p. m."
+    "at": "25/11/26, 3:02:33 p. m."
   },
   "CP-33": {
     "status": "Aprobado",
@@ -299,7 +299,7 @@
       "CP-33_compra-recibida.png",
       "CP-33_inventario-despues-campus-8.png"
     ],
-    "at": "25/11/26, 1:09:51 p. m."
+    "at": "25/11/26, 3:02:35 p. m."
   },
   "CP-34": {
     "status": "Aprobado",
@@ -308,7 +308,7 @@
       "CP-34_sin-boton-recibir.png",
       "CP-34_segunda-recepcion-409.png"
     ],
-    "at": "25/11/26, 1:09:52 p. m."
+    "at": "25/11/26, 3:02:37 p. m."
   },
   "CP-35": {
     "status": "Aprobado",
@@ -316,7 +316,7 @@
     "shots": [
       "CP-35_stock-despues-recepcion-dos-lineas.png"
     ],
-    "at": "25/11/26, 1:09:54 p. m."
+    "at": "25/11/26, 3:02:38 p. m."
   },
   "CP-36": {
     "status": "Aprobado",
@@ -324,7 +324,7 @@
     "shots": [
       "CP-36_recepcion-de-variante-inactiva.png"
     ],
-    "at": "25/11/26, 1:09:54 p. m."
+    "at": "25/11/26, 3:02:39 p. m."
   },
   "CP-49": {
     "status": "Aprobado",
@@ -334,7 +334,7 @@
       "CP-49_formulario-cliente.png",
       "CP-49_clientes-despues.png"
     ],
-    "at": "25/11/26, 1:09:58 p. m."
+    "at": "25/11/26, 3:02:42 p. m."
   },
   "CP-50": {
     "status": "Aprobado",
@@ -342,7 +342,7 @@
     "shots": [
       "CP-50_cliente-editado.png"
     ],
-    "at": "25/11/26, 1:09:58 p. m."
+    "at": "25/11/26, 3:02:43 p. m."
   },
   "CP-51": {
     "status": "Aprobado",
@@ -351,7 +351,7 @@
       "CP-51_cliente-sin-nombre-bloqueado.png",
       "CP-51_cliente-invalido-api.png"
     ],
-    "at": "25/11/26, 1:10:00 p. m."
+    "at": "25/11/26, 3:02:44 p. m."
   },
   "CP-52": {
     "status": "Aprobado",
@@ -359,7 +359,7 @@
     "shots": [
       "CP-52_nombre-con-html-se-muestra-como-texto.png"
     ],
-    "at": "25/11/26, 1:10:01 p. m."
+    "at": "25/11/26, 3:02:45 p. m."
   },
   "CP-37": {
     "status": "Aprobado",
@@ -373,7 +373,7 @@
       "CP-37_despues-caja-mas-300.png"
     ],
     "saleId": 33,
-    "at": "25/11/26, 1:10:06 p. m."
+    "at": "25/11/26, 3:02:50 p. m."
   },
   "CP-38": {
     "status": "Aprobado",
@@ -383,7 +383,7 @@
       "CP-38_constancia-tarjeta.png",
       "CP-38_caja-sin-cambio-tras-tarjeta.png"
     ],
-    "at": "25/11/26, 1:10:08 p. m."
+    "at": "25/11/26, 3:02:53 p. m."
   },
   "CP-39": {
     "status": "Aprobado",
@@ -393,7 +393,7 @@
       "CP-39_constancia-transferencia.png"
     ],
     "saleId": 35,
-    "at": "25/11/26, 1:10:10 p. m."
+    "at": "25/11/26, 3:02:55 p. m."
   },
   "CP-40": {
     "status": "Aprobado",
@@ -402,7 +402,7 @@
       "CP-40_carrito-limita-al-stock.png",
       "CP-40_carrito-vacio-no-confirma.png"
     ],
-    "at": "25/11/26, 1:10:12 p. m."
+    "at": "25/11/26, 3:02:57 p. m."
   },
   "CP-41": {
     "status": "Aprobado",
@@ -410,7 +410,7 @@
     "shots": [
       "CP-41_venta-sin-stock-rollback.png"
     ],
-    "at": "25/11/26, 1:10:13 p. m."
+    "at": "25/11/26, 3:02:57 p. m."
   },
   "CP-42": {
     "status": "Aprobado",
@@ -418,7 +418,7 @@
     "shots": [
       "CP-42_reintento-no-duplica.png"
     ],
-    "at": "25/11/26, 1:10:13 p. m."
+    "at": "25/11/26, 3:02:58 p. m."
   },
   "CP-43": {
     "status": "Aprobado",
@@ -426,7 +426,7 @@
     "shots": [
       "CP-43_precio-manipulado-ignorado.png"
     ],
-    "at": "25/11/26, 1:10:14 p. m."
+    "at": "25/11/26, 3:02:58 p. m."
   },
   "CP-44": {
     "status": "Aprobado",
@@ -434,7 +434,7 @@
     "shots": [
       "CP-44_ventas-invalidas-api.png"
     ],
-    "at": "25/11/26, 1:10:14 p. m."
+    "at": "25/11/26, 3:02:58 p. m."
   },
   "CP-45": {
     "status": "Aprobado",
@@ -443,7 +443,7 @@
       "CP-45_inactiva-no-aparece-en-pos.png",
       "CP-45_venta-inactiva-api.png"
     ],
-    "at": "25/11/26, 1:10:15 p. m."
+    "at": "25/11/26, 3:03:00 p. m."
   },
   "CP-46": {
     "status": "Aprobado",
@@ -453,7 +453,7 @@
       "CP-46_vista-de-impresion.png",
       "2026-11-25_CP-46_constancia-guardada-como.pdf"
     ],
-    "at": "25/11/26, 1:10:17 p. m."
+    "at": "25/11/26, 3:03:01 p. m."
   },
   "CP-47": {
     "status": "Aprobado",
@@ -461,7 +461,7 @@
     "shots": [
       "CP-47_constancia-conserva-datos-originales.png"
     ],
-    "at": "25/11/26, 1:10:17 p. m."
+    "at": "25/11/26, 3:03:02 p. m."
   },
   "CP-53": {
     "status": "Aprobado",
@@ -471,7 +471,7 @@
       "CP-53_formulario-ingreso.png",
       "CP-53_caja-despues-ingreso-mas-50.png"
     ],
-    "at": "25/11/26, 1:10:52 p. m."
+    "at": "25/11/26, 3:03:37 p. m."
   },
   "CP-54": {
     "status": "Aprobado",
@@ -479,7 +479,7 @@
     "shots": [
       "CP-54_caja-despues-egreso-menos-20.png"
     ],
-    "at": "25/11/26, 1:10:53 p. m."
+    "at": "25/11/26, 3:03:37 p. m."
   },
   "CP-55": {
     "status": "Aprobado",
@@ -487,7 +487,7 @@
     "shots": [
       "CP-55_egreso-excesivo-rechazado.png"
     ],
-    "at": "25/11/26, 1:10:54 p. m."
+    "at": "25/11/26, 3:03:38 p. m."
   },
   "CP-56": {
     "status": "Aprobado",
@@ -495,7 +495,7 @@
     "shots": [
       "CP-56_movimientos-caja-invalidos.png"
     ],
-    "at": "25/11/26, 1:10:54 p. m."
+    "at": "25/11/26, 3:03:39 p. m."
   },
   "CP-57": {
     "status": "Aprobado",
@@ -507,7 +507,7 @@
       "CP-57_historial-cierre.png"
     ],
     "session": 7,
-    "at": "25/11/26, 1:10:56 p. m."
+    "at": "25/11/26, 3:03:41 p. m."
   },
   "CP-58": {
     "status": "Aprobado",
@@ -517,7 +517,7 @@
       "CP-58_vendedor-sin-permiso-aviso.png",
       "CP-58_venta-caja-cerrada-api.png"
     ],
-    "at": "25/11/26, 1:11:00 p. m."
+    "at": "25/11/26, 3:03:44 p. m."
   },
   "CP-59": {
     "status": "Aprobado",
@@ -527,7 +527,7 @@
       "CP-59_caja-abierta-fondo-150.png",
       "CP-59_segunda-apertura-rechazada.png"
     ],
-    "at": "25/11/26, 1:11:01 p. m."
+    "at": "25/11/26, 3:03:45 p. m."
   },
   "CP-60": {
     "status": "Aprobado",
@@ -536,7 +536,7 @@
       "CP-60_venta-de-vendedora-sin-permiso.png",
       "CP-60_caja-registra-la-venta.png"
     ],
-    "at": "25/11/26, 1:11:03 p. m."
+    "at": "25/11/26, 3:03:47 p. m."
   },
   "CP-61": {
     "status": "Aprobado",
@@ -545,7 +545,7 @@
       "CP-61_conceder-permiso-caja.png",
       "CP-61_vendedora-ve-caja-tras-reingresar.png"
     ],
-    "at": "25/11/26, 1:11:05 p. m."
+    "at": "25/11/26, 3:03:49 p. m."
   },
   "CP-62": {
     "status": "Aprobado",
@@ -553,7 +553,7 @@
     "shots": [
       "CP-62_cierre-con-faltante.png"
     ],
-    "at": "25/11/26, 1:11:06 p. m."
+    "at": "25/11/26, 3:03:50 p. m."
   },
   "CP-63": {
     "status": "Aprobado",
@@ -562,7 +562,7 @@
       "CP-63_caja-de-otro-dia-aviso.png",
       "CP-63_caja-de-otro-dia-api.png"
     ],
-    "at": "25/11/26, 1:11:08 p. m."
+    "at": "25/11/26, 3:03:52 p. m."
   },
   "CP-64": {
     "status": "Aprobado",
@@ -572,7 +572,7 @@
       "CP-64_campus-despues-ajuste-5.png",
       "CP-64_kardex-campus.png"
     ],
-    "at": "25/11/26, 1:11:13 p. m."
+    "at": "25/11/26, 3:03:57 p. m."
   },
   "CP-65": {
     "status": "Aprobado",
@@ -580,7 +580,7 @@
     "shots": [
       "CP-65_stock-igual-a-movimientos.png"
     ],
-    "at": "25/11/26, 1:11:13 p. m."
+    "at": "25/11/26, 3:03:57 p. m."
   },
   "CP-66": {
     "status": "Aprobado",
@@ -588,7 +588,7 @@
     "shots": [
       "CP-66_reporte-hoy-mas-vendidos.png"
     ],
-    "at": "25/11/26, 1:11:15 p. m."
+    "at": "25/11/26, 3:03:59 p. m."
   },
   "CP-67": {
     "status": "Aprobado",
@@ -597,7 +597,7 @@
       "CP-66_reporte-hoy-mas-vendidos.png",
       "CP-67_reporte-cuadra-con-ventas.png"
     ],
-    "at": "25/11/26, 1:11:15 p. m."
+    "at": "25/11/26, 3:03:59 p. m."
   },
   "CP-68": {
     "status": "Aprobado",
@@ -605,7 +605,7 @@
     "shots": [
       "CP-68_reporte-movimientos-de-caja.png"
     ],
-    "at": "25/11/26, 1:11:16 p. m."
+    "at": "25/11/26, 3:04:00 p. m."
   },
   "CP-69": {
     "status": "Aprobado",
@@ -614,7 +614,7 @@
       "CP-69_reporte-stock-actual.png",
       "CP-69_reporte-stock-minimo.png"
     ],
-    "at": "25/11/26, 1:11:17 p. m."
+    "at": "25/11/26, 3:04:01 p. m."
   },
   "CP-70": {
     "status": "Aprobado",
@@ -623,7 +623,7 @@
       "CP-70_rango-invertido-rechazado.png",
       "CP-70_fechas-invalidas-api.png"
     ],
-    "at": "25/11/26, 1:11:54 p. m."
+    "at": "25/11/26, 3:04:37 p. m."
   },
   "CP-72": {
     "status": "Aprobado",
@@ -631,7 +631,7 @@
     "shots": [
       "CP-72_resumen-hoy.png"
     ],
-    "at": "25/11/26, 1:12:00 p. m."
+    "at": "25/11/26, 3:04:44 p. m."
   },
   "CP-75": {
     "status": "Aprobado",
@@ -639,7 +639,7 @@
     "shots": [
       "CP-75_recarga-conserva-sesion.png"
     ],
-    "at": "25/11/26, 1:12:03 p. m."
+    "at": "25/11/26, 3:04:52 p. m."
   },
   "CP-76": {
     "status": "Aprobado",
@@ -650,7 +650,7 @@
       "CP-76_despues-de-reiniciar-campus-5.png",
       "CP-76_comparacion-antes-despues.png"
     ],
-    "at": "25/11/26, 1:14:34 p. m."
+    "at": "25/11/26, 3:04:59 p. m."
   },
   "CP-73": {
     "status": "Aprobado",
@@ -658,7 +658,7 @@
     "shots": [
       "CP-73_csv-caja-egreso-como-texto.png"
     ],
-    "at": "25/11/26, 1:14:36 p. m."
+    "at": "25/11/26, 3:05:01 p. m."
   },
   "CP-77": {
     "status": "Aprobado",
@@ -670,7 +670,7 @@
       "CP-77_teclado-foco-en-confirmar-venta.png",
       "CP-77_teclado-escape-cierra-constancia.png"
     ],
-    "at": "25/11/26, 1:14:42 p. m."
+    "at": "25/11/26, 3:05:07 p. m."
   },
   "CP-78": {
     "status": "Aprobado",
@@ -679,7 +679,7 @@
       "CP-78_tabla-de-contraste.png",
       "CP-78_textos-con-bajo-contraste-resaltados.png"
     ],
-    "at": "25/11/26, 1:14:48 p. m."
+    "at": "25/11/26, 3:05:14 p. m."
   },
   "CP-79": {
     "status": "Aprobado",
@@ -692,7 +692,7 @@
       "CP-79_zoom200-constancia.png",
       "CP-79_zoom200-inventario.png"
     ],
-    "at": "25/11/26, 1:14:55 p. m."
+    "at": "25/11/26, 3:05:21 p. m."
   },
   "CP-80": {
     "status": "Aprobado",
@@ -701,7 +701,7 @@
       "CP-80_tabla-campos-y-etiquetas.png",
       "CP-80_formulario-producto-con-etiquetas.png"
     ],
-    "at": "25/11/26, 1:15:05 p. m."
+    "at": "25/11/26, 3:05:30 p. m."
   },
   "CP-81": {
     "status": "Aprobado",
@@ -712,7 +712,7 @@
       "2026-11-25_CP-26_ajuste-stock-negativo-rechazado.png",
       "2026-11-25_CP-55_egreso-excesivo-rechazado.png"
     ],
-    "at": "25/11/26, 1:15:07 p. m."
+    "at": "25/11/26, 3:05:33 p. m."
   },
   "CP-82": {
     "status": "Aprobado",
@@ -720,7 +720,7 @@
     "shots": [
       "CP-82_csv-formula-neutralizada.png"
     ],
-    "at": "25/11/26, 1:15:09 p. m."
+    "at": "25/11/26, 3:05:35 p. m."
   },
   "CP-83": {
     "status": "Aprobado",
@@ -730,7 +730,7 @@
       "CP-83_movil-inventario.png",
       "CP-83_movil-menu.png"
     ],
-    "at": "25/11/26, 1:15:12 p. m."
+    "at": "25/11/26, 3:05:37 p. m."
   },
   "OBS-01": {
     "status": "Observación",
@@ -738,6 +738,6 @@
     "shots": [
       "OBS-01_reporte-muestra-nombre-actual.png"
     ],
-    "at": "25/11/26, 1:15:12 p. m."
+    "at": "25/11/26, 3:05:38 p. m."
   }
 }

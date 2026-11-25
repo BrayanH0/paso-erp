@@ -8,7 +8,7 @@
       "CP-48_R2_paso3-aviso-precio-cambiado.png",
       "CP-48_R2_paso4-constancia-con-total-confirmado.png"
     ],
-    "at": "25/11/26, 1:15:19 p. m."
+    "at": "25/11/26, 3:05:45 p. m."
   },
   "CP-37": {
     "status": "Aprobado",
@@ -16,7 +16,7 @@
     "shots": [
       "CP-37_R2_venta-normal-sin-aviso.png"
     ],
-    "at": "25/11/26, 1:15:20 p. m."
+    "at": "25/11/26, 3:05:47 p. m."
   },
   "CP-36": {
     "status": "Aprobado",
@@ -24,7 +24,7 @@
     "shots": [
       "CP-36_R2_recepcion-de-variante-inactiva-rechazada.png"
     ],
-    "at": "25/11/26, 1:15:21 p. m."
+    "at": "25/11/26, 3:05:47 p. m."
   },
   "CP-33": {
     "status": "Aprobado",
@@ -32,12 +32,12 @@
     "shots": [
       "CP-33_R2_recepcion-tras-reactivar.png"
     ],
-    "at": "25/11/26, 1:15:22 p. m."
+    "at": "25/11/26, 3:05:49 p. m."
   },
   "CP-34": {
     "status": "Aprobado",
     "obtained": "Segunda recepción de la misma compra → HTTP 409: \"Esta compra ya fue recibida.\".",
-    "at": "25/11/26, 1:15:22 p. m."
+    "at": "25/11/26, 3:05:49 p. m."
   },
   "CP-73": {
     "status": "Aprobado",
@@ -45,15 +45,15 @@
     "shots": [
       "CP-73_R2_csv-caja-egreso-numerico.png"
     ],
-    "at": "25/11/26, 1:15:25 p. m."
+    "at": "25/11/26, 3:05:52 p. m."
   },
   "CP-74": {
     "status": "Aprobado",
-    "obtained": "Encabezado \"Fecha (Lima)\"; ejemplo \"25/11/2026 13:15\". El CSV de caja usa el mismo formato.",
+    "obtained": "Encabezado \"Fecha (Lima)\"; ejemplo \"25/11/2026 15:05\". El CSV de caja usa el mismo formato.",
     "shots": [
       "CP-74_R2_csv-fechas-en-hora-de-lima.png"
     ],
-    "at": "25/11/26, 1:15:25 p. m."
+    "at": "25/11/26, 3:05:52 p. m."
   },
   "CP-82": {
     "status": "Aprobado",
@@ -61,12 +61,12 @@
     "shots": [
       "CP-82_R2_csv-formula-sigue-neutralizada.png"
     ],
-    "at": "25/11/26, 1:15:26 p. m."
+    "at": "25/11/26, 3:05:52 p. m."
   },
   "CP-71": {
     "status": "Aprobado",
     "obtained": "Las cinco vistas se exportaron: ventas 8 filas, caja 5 filas, all 7 filas, stock 12 filas, low 3 filas.",
-    "at": "25/11/26, 1:15:27 p. m."
+    "at": "25/11/26, 3:05:54 p. m."
   },
   "CP-78": {
     "status": "Aprobado",
@@ -76,6 +76,6 @@
       "CP-78_R2_inventario-con-nuevos-colores.png",
       "CP-78_R2_resultado-medicion.png"
     ],
-    "at": "25/11/26, 1:15:33 p. m."
+    "at": "25/11/26, 3:06:00 p. m."
   }
 }

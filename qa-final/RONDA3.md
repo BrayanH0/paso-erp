@@ -11,7 +11,7 @@ Tipos: **SIS** = falla o mejora del sistema · **SCR** = problema del script de 
 | Matriz original: 61 validaciones | 36 correctas, 25 por revisar | **61 de 61 correctas** |
 | Matriz ampliada (61 + 35 filas nuevas: topes por rol, par repetido, compra con costo mayor al precio, etc.) | 50 correctas, 46 por revisar | **96 de 96 correctas** |
 | Casos de la regresión (CP-01 a CP-83) | 83 de 83 | **83 de 83** (CP-84 y CP-85 siguen sin poder ejecutarse: papel y lector de pantalla) |
-| Pruebas automáticas (`npm test`) | 29 de 29 | **58 de 58** (29 nuevas) |
+| Pruebas automáticas (`npm test`) | 29 de 29 | **71 de 71** (42 nuevas) |
 | `npm run check` y `npm run test:entrega` | Correctos | Correctos |
 
 ## Hallazgos
@@ -49,7 +49,7 @@ Tipos: **SIS** = falla o mejora del sistema · **SCR** = problema del script de 
 
 1. **Matriz de validaciones:** `salidas/ronda3/validaciones.mjs` (61 filas originales y 35 nuevas). Resultado "antes" en `salidas/ronda3/antes.json` y "después" en `despues.json`. Cada fila indica si el servidor debía aceptar o rechazar. Las filas de control (datos válidos) deben aceptarse, para comprobar que las reglas no bloquean lo correcto.
 2. **Regresión de los 83 casos:** se repitieron los scripts de la ronda 1 (80 casos) y de la ronda 2 (10 casos, entre ellos CP-48, CP-71 y CP-74) sobre una base temporal nueva y un servidor con el código actual. Resultados en `salidas/ronda3/regresion-ronda1-resultados.json` y `regresion-ronda2-resultados.json`: 83 de 83 casos aprobados. OBS-01 sigue siendo la misma observación de antes.
-3. **Pruebas automáticas:** `salidas/ronda3/npm-test.txt` (58 de 58), `npm-run-check.txt` y `npm-test-entrega.txt`.
+3. **Pruebas automáticas:** `salidas/ronda3/npm-test.txt` (71 de 71), `npm-run-check.txt` y `npm-test-entrega.txt`.
 4. **Pantalla:** capturas en `evidencias/ronda3/` (talla "abc" con aviso por campo y motivo corto en caja). El campo Modelo corta en 100 caracteres.
 
 ### Cambios hechos a las pruebas y scripts
@@ -60,8 +60,31 @@ Regla del equipo: si algo falla por usar datos que ahora son inválidos, se corr
 - Scripts: ver H-17 y H-18.
 - Los scripts p1, p4 y p6 siguen terminando con error en los mismos puntos que el 25/11 (H-01, H-02, H-03: problemas del script, no del sistema); esos casos se cubren con p1b y con `ronda2.mjs`.
 
+## Revisión de código del PR #4 (puntos A a M)
+
+Después de la ronda 3 se hizo una revisión de código del PR #4 completo (`/code-review high 4` y `/code-review ultra 4`). Quedaron 12 puntos únicos más uno nuevo (M). El coordinador decidió qué se corrige y qué se acepta, porque es un proyecto académico para demostrar en clase y no se rediseña la seguridad.
+
+| Punto | Problema | Decisión | Estado | Prueba |
+| --- | --- | --- | --- | --- |
+| A | Con el modo demo apagado, la base nueva crea igual las cuentas de prueba con contraseñas conocidas (README). | **Riesgo aceptado.** En una publicación real irían por variables secretas. En clase se usa `PASO_DEMO=true`. | Aceptada | — |
+| B | `PASO_DEMO=1` o `TRUE` apagaba el modo demo sin avisar. | Se aceptan `1` y `true` sin distinguir mayúsculas. El valor por defecto fuera de Railway no se cambia (solo se despliega en Railway). | Cerrada | `tests/ronda4.test.mjs` (B) |
+| C | El bloqueo de login usaba la IP del proxy de Railway: 8 intentos fallidos bloqueaban a todos. | Con `TRUST_PROXY=true` se usa `X-Real-IP` (solo si es una IP válida; si falta, la IP de la conexión). Sin `TRUST_PROXY` todo sigue igual. **Riesgo residual aceptado:** la documentación de Railway no aclara si reemplaza un `X-Real-IP` enviado por el visitante. | Cerrada | `tests/ronda4.test.mjs` (C, 3 pruebas) |
+| D | Las validaciones estrictas se aplican al editar datos de una base anterior. | **Sin cambio.** Los datos de bases anteriores no se migran; Railway arranca con base nueva (D4 de CC-10). | Aceptada | — |
+| E | Al recibir una compra con costo mayor que el precio, el almacén veía el costo (oculto para su rol). | Se mantiene el bloqueo. Para quien no es administrador el mensaje no muestra el costo y pide que el administrador actualice el precio. | Cerrada | `tests/ronda4.test.mjs` (E) |
+| F | La recuperación de DEF-01 dependía del texto del error. | Código estable `PRICE_CHANGED`; el refresco del carrito tiene su propio `try/catch`. | Cerrada | `tests/ronda4.test.mjs` (F) |
+| G | El duplicado de variante y de documento no detectaba mayúsculas ni tildes. | Comparación normalizada en JS (`toLocaleLowerCase('es')`). | Cerrada | `tests/ronda4.test.mjs` (G, 2 pruebas) |
+| H | La documentación seguía en 1.3.0 y `AVANCE.md` no registraba la remediación. | Versión 1.3.1 en README, DESARROLLO, ENTREGA e INSTALACION_OTRA_PC; sección nueva en AVANCE. Los nombres de archivo `PASO-ERP-1.3.0-…zip` no se renombraron (son los de la entrega del 15/11; se reportaron al equipo). | Cerrada | `tests/ronda4.test.mjs` (H) |
+| I | El patrón de talla de la pantalla aceptaba 10–14 y 51–99. | Patrón de 15 a 50 con medias tallas, comprobado contra el servidor para las tallas de 0 a 99. | Cerrada | `tests/ronda4.test.mjs` (I) y revisión en navegador |
+| J | El aviso del formulario mostraba la regla del campo aunque el problema fuera un campo vacío. | La regla solo se muestra si falla el formato; un campo vacío usa el aviso del navegador. | Cerrada | `tests/ronda4.test.mjs` (J) y revisión en navegador |
+| K | Límites escritos a mano (observación 250, correo 120, textos de ayuda, 1096 días). | Salen de `LIMITS`; el comentario nombra `/api/limits`. | Cerrada | `tests/ronda4.test.mjs` (K, 2 pruebas) |
+| L | `boot()` pide `/api/config`, `/api/limits` y `/auth/me` en serie. | **Omitido** por decisión del coordinador. | Omitida | — |
+| M | La prueba de reportes usaba el rango fijo 2024-01-01 a 2026-12-31 y desde 2027 pasaría vacía. | El rango se calcula desde la fecha actual y la prueba exige que haya ventas. Se comprobó que falla con un rango sin ventas. | Cerrada | `tests/erp.test.mjs` (reportes) |
+
+Resultado tras las correcciones: `npm test` 71 de 71, matriz de validaciones 96 de 96 y regresión de los 83 casos (ver `salidas/ronda3/`). Los nombres de archivo de entrega (`PASO-ERP-<versión>-fuente.zip`, `PASO-ERP-<versión>-instalar-Windows.zip`) los arman `scripts/crear-entrega.ps1` y `scripts/crear-instalador.ps1` a partir de la versión de `package.json`: la próxima vez que se generen saldrán con 1.3.1 sin cambiar nada.
+
 ## Limitaciones conocidas
 
 - **SUNAT:** no se exige DNI en ventas mayores a S/ 700. PASO emite una constancia interna, no comprobantes SUNAT (LIM-01 en `registro/INCIDENCIAS.md`).
 - **Datos antiguos (D4):** un producto o contacto guardado antes de estas reglas y que no las cumpla se rechazará al editarlo hasta corregirlo.
 - CP-84 (impresión en papel) y CP-85 (lector de pantalla) siguen sin ejecutarse.
+- **Revisión de código:** riesgos aceptados A (cuentas de prueba con contraseñas conocidas), C (`X-Real-IP` no garantizado por la documentación de Railway) y D (datos de bases anteriores); L omitido.
