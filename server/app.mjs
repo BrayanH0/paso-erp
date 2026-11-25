@@ -118,7 +118,7 @@ export function createApp(db, {secureCookie=false, demo=false, trustProxy=false}
       throw new AppError('Operación no encontrada.',404);
     } catch (error) {
       if (res.headersSent) return res.end();
-      if (error instanceof AppError) return json({error:error.message},error.status);
+      if (error instanceof AppError) return json({error:error.message,...(error.code ? {code:error.code} : {})},error.status);
       if (String(error.message).includes('UNIQUE constraint failed')) return json({error:'Ya existe un registro con ese SKU o correo. Revisa los datos.'},409);
       if (String(error.message).includes('FOREIGN KEY constraint failed')) return json({error:'Uno de los registros relacionados ya no está disponible.'},409);
       console.error('Error de aplicación:',error.message);

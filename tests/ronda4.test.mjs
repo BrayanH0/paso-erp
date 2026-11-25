@@ -52,4 +52,55 @@ describe('Revisión de código del PR #4', () => {
       err(await request('/auth/login', { body: { email: 'admin@paso.pe', password: accounts.admin[1] }, headers: { 'X-Real-IP': '203.0.113.2' } }), 429);
     });
   });
+
+  describe('E: aviso al recibir una compra según el rol', () => {
+    it('el bloqueo se mantiene; el almacén no ve el costo y el administrador sí', async () => {
+      await start({});
+      const admin = await login('admin'), warehouse = await login('warehouse');
+      const made = await request('/products', { cookie: admin, body: product({ cost: 100, price: 150 }) });
+      err(made, 201);
+      const purchase = await request('/purchases', { cookie: admin, body: { supplier_id: 1, items: [{ product_id: made.body.id, quantity: 2, unit_cost: 140 }] } });
+      err(purchase, 201);
+      db.prepare('UPDATE products SET price=12000 WHERE id=?').run(made.body.id);
+      const before = db.prepare('SELECT stock,cost FROM products WHERE id=?').get(made.body.id);
+      const byWarehouse = await request(`/purchases/${purchase.body.id}/receive`, { cookie: warehouse, body: {} });
+      err(byWarehouse, 400, /precio de venta está por debajo del costo/);
+      assert.match(byWarehouse.body.error, /administrador/);
+      assert.doesNotMatch(byWarehouse.body.error, /140/);
+      const byAdmin = await request(`/purchases/${purchase.body.id}/receive`, { cookie: admin, body: {} });
+      err(byAdmin, 400, /S\/ 140\.00/);
+      assert.deepEqual(db.prepare('SELECT stock,cost FROM products WHERE id=?').get(made.body.id), before);
+      assert.equal(db.prepare('SELECT status FROM purchases WHERE id=?').get(purchase.body.id).status, 'pending');
+    });
+  });
+
+  describe('F: código estable PRICE_CHANGED', () => {
+    it('el 409 de precio cambiado trae code y la pantalla ya no busca texto en el error', async () => {
+      await start({});
+      const seller = await login('seller');
+      const { price } = db.prepare('SELECT price FROM products WHERE id=1').get();
+      const r = await request('/sales', { cookie: seller, body: { items: [{ product_id: 1, quantity: 1 }], payment_method: 'cash', request_id: randomUUID(), expected_total: price + 100 } });
+      err(r, 409, /precio/);
+      assert.equal(r.body.code, 'PRICE_CHANGED');
+      assert.ok(!appJs.includes('/precio/.test'), 'app.js todavía busca texto en el error');
+      assert.match(appJs, /error\.code==='PRICE_CHANGED'/);
+    });
+  });
+
+  describe('G: duplicados sin distinguir mayúsculas ni tildes', () => {
+    it('variante con otra mayúscula o tilde se rechaza', async () => {
+      await start({});
+      const admin = await login('admin');
+      for (const [a, b] of [['Águila', 'ÁGUILA'], ['Ñandú', 'ñandú']]) {
+        err(await request('/products', { cookie: admin, body: product({ brand: 'Adidas', model: a, color: 'Negro' }) }), 201);
+        err(await request('/products', { cookie: admin, body: product({ brand: 'adidas', model: b, color: 'NEGRO' }) }), 409, /Ya existe esa variante/);
+      }
+    });
+    it('documento guardado en minúsculas se detecta como repetido', async () => {
+      await start({});
+      const admin = await login('admin');
+      db.prepare("INSERT INTO customers(name,document,created_at) VALUES('Cliente viejo','ab1234567',?)").run(new Date().toISOString());
+      err(await request('/customers', { cookie: admin, body: { name: 'Cliente nuevo', document: 'AB1234567' } }), 409, /Documento: ya está registrado/);
+    });
+  });
 });

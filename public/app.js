@@ -36,7 +36,7 @@ async function api(path,body,method='POST') {
   try { result=await response.json(); } catch { throw new Error('El servidor devolvió una respuesta inesperada.'); }
   if (!response.ok) {
     if (response.status===401 && !path.includes('/auth/login')) { state.user=null;state.data=null;if(modal.open)modal.close();renderLogin(); }
-    throw Object.assign(new Error(result.error || 'No se pudo completar la operación.'),{status:response.status});
+    throw Object.assign(new Error(result.error || 'No se pudo completar la operación.'),{status:response.status,code:result.code});
   }
   return result;
 }
@@ -385,7 +385,7 @@ document.addEventListener('submit',async event=>{
       let result;
       try {result=await api('/sales',{items:state.cart,customer_id:values.customer_id?Number(values.customer_id):null,payment_method:values.payment_method,request_id:state.cartRequest,expected_total});}
       catch(error) {
-        if(error.status===409&&/precio/.test(error.message)) {state.data=await api(`/bootstrap?${periodQuery()}`);renderCart();}
+        if(error.code==='PRICE_CHANGED') {try {state.data=await api(`/bootstrap?${periodQuery()}`);renderCart();} catch {}}
         throw error;
       }
       modal.close();state.cart=[];

@@ -3,6 +3,8 @@ import { transaction, now, businessDate } from './database.mjs';
 import { AppError, LIMITS, textValue, intValue, moneyValue, enumValue, emailValue, reasonValue, skuValue, sizeValue, colorValue, personNameValue, documentValue, phoneValue, passwordValue } from './validation.mjs';
 import { canManageCash, hashPassword, roles } from './auth.mjs';
 
+// G: comparación sin distinguir mayúsculas ni tildes (lower() de SQLite solo conoce ASCII).
+const norm = text => String(text ?? '').trim().toLocaleLowerCase('es');
 export function requireRole(user, ...allowed) {
   if (!allowed.includes(user.role)) throw new AppError('Tu rol no tiene permiso para esta acción.',403);
 }
@@ -33,7 +35,8 @@ export function saveProduct(db,user,body,id) {
   return transaction(db,() => {
     if (db.prepare('SELECT id FROM products WHERE sku=? COLLATE NOCASE AND id IS NOT ?').get(values[0],id ? Number(id) : null)) throw new AppError(`SKU: ya existe en otra variante (${values[0]}). Usa un SKU distinto.`,409);
     // H-08: una misma marca, modelo, talla y color no puede repartirse en dos SKU.
-    const twin = db.prepare('SELECT sku FROM products WHERE lower(trim(brand))=lower(?) AND lower(trim(model))=lower(?) AND lower(trim(size))=lower(?) AND lower(trim(color))=lower(?) AND id IS NOT ?').get(brand,model,size,color,id ? Number(id) : null);
+    const same = [brand,model,size,color].map(norm);
+    const twin = db.prepare('SELECT id,sku,brand,model,size,color FROM products').all().find(p => p.id !== (id ? Number(id) : null) && [p.brand,p.model,p.size,p.color].map(norm).every((v,k) => v === same[k]));
     if (twin) throw new AppError(`Ya existe esa variante (marca, modelo, talla y color) con el SKU ${twin.sku}. Usa esa variante o cambia la talla o el color.`,409);
     if (id) {
       const product = row(db,'products',id);
@@ -68,7 +71,7 @@ export function saveContact(db,user,kind,body,id) {
   if (kind === 'suppliers') values.push(textValue(body.contact,'Contacto',{max:LIMITS.text.contact,optional:true}));
   // H-11: el documento, si se ingresa, no se repite dentro de la misma lista (clientes o proveedores).
   if (values[1]) {
-    const twin = db.prepare(`SELECT name FROM ${kind} WHERE document=? AND id IS NOT ?`).get(values[1],id ? Number(id) : null);
+    const twin = db.prepare(`SELECT id,name,document FROM ${kind}`).all().find(c => c.id !== (id ? Number(id) : null) && norm(c.document) === norm(values[1]));
     if (twin) throw new AppError(`Documento: ya está registrado en ${kind === 'suppliers' ? 'el proveedor' : 'el cliente'} «${twin.name}».`,409);
   }
   const fields = kind === 'suppliers' ? 'name,document,phone,email,contact' : 'name,document,phone,email';
@@ -86,8 +89,11 @@ function parseItems(body, type) {
   });
 }
 // D1: el costo de una compra no puede quedar por encima del precio de venta (regla precio ≥ costo).
-function checkCostBelowPrice(product,unitCost) {
-  if (unitCost > product.price) throw new AppError(`Costo unitario: S/ ${(unitCost/100).toFixed(2)} es mayor que el precio de venta vigente de ${product.model}, talla ${product.size} (S/ ${(product.price/100).toFixed(2)}). Sube primero el precio de venta de esa variante.`);
+function checkCostBelowPrice(product,unitCost,role) {
+  if (unitCost <= product.price) return;
+  // El costo está oculto para quien no es administrador (CP-16): ese rol no ve el importe y no puede cambiar precios.
+  if (role !== 'admin') throw new AppError(`${product.model}, talla ${product.size}: el precio de venta está por debajo del costo de esta compra. Pide al administrador que actualice el precio de venta y vuelve a intentar.`);
+  throw new AppError(`Costo unitario: S/ ${(unitCost/100).toFixed(2)} es mayor que el precio de venta vigente de ${product.model}, talla ${product.size} (S/ ${(product.price/100).toFixed(2)}). Sube primero el precio de venta de esa variante.`);
 }
 export function createPurchase(db,user,body) {
   requireRole(user,'admin');
@@ -99,7 +105,7 @@ export function createPurchase(db,user,body) {
     for (const item of items) {
       const product = row(db,'products',item.product_id);
       if (!product.active) throw new AppError('La compra contiene un producto inactivo.');
-      checkCostBelowPrice(product,item.unit_cost);
+      checkCostBelowPrice(product,item.unit_cost,user.role);
     }
     const total = items.reduce((s,i)=>s+i.quantity*i.unit_cost,0);
     if (!Number.isSafeInteger(total) || total > 1000000000) throw new AppError('El importe de la compra excede el límite permitido.');
@@ -118,7 +124,7 @@ export function receivePurchase(db,user,id) {
     for (const item of items) {
       const product = db.prepare('SELECT active,model,size,color,price FROM products WHERE id=?').get(item.product_id);
       if (!product?.active) throw new AppError(`La variante ${product?.model ?? ''}, talla ${product?.size ?? ''}, ${product?.color ?? ''}, está desactivada. Reactívala antes de recibir la compra.`);
-      checkCostBelowPrice(product,item.unit_cost);
+      checkCostBelowPrice(product,item.unit_cost,user.role);
     }
     for (const item of items) {
       db.prepare('UPDATE products SET stock=stock+?,cost=? WHERE id=?').run(item.quantity,item.unit_cost,item.product_id);
@@ -180,7 +186,7 @@ export function createSale(db,user,body) {
     if (body.expected_total !== undefined && body.expected_total !== null) {
       const expected = Number(body.expected_total);
       if (!Number.isSafeInteger(expected) || expected < 0) throw new AppError('El total mostrado no es válido.');
-      if (expected !== total) throw new AppError(`El precio de uno o más productos cambió. Nuevo total: S/ ${(total/100).toFixed(2)}. Revisa el carrito y confirma de nuevo.`,409);
+      if (expected !== total) throw new AppError(`El precio de uno o más productos cambió. Nuevo total: S/ ${(total/100).toFixed(2)}. Revisa el carrito y confirma de nuevo.`,409,'PRICE_CHANGED');
     }
     const at = now();
     const id = Number(db.prepare(`INSERT INTO sales(customer_id,user_id,cash_session_id,payment_method,total,request_id,request_hash,created_at,customer_name,customer_document,seller_name)

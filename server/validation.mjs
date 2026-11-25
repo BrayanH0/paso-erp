@@ -1,5 +1,5 @@
 export class AppError extends Error {
-  constructor(message, status = 400) { super(message); this.status = status; }
+  constructor(message, status = 400, code) { super(message); this.status = status; if (code) this.code = code; }
 }
 export function textValue(value, label, { max = 160, optional = false } = {}) {
   if (optional && (value === undefined || value === null || value === '')) return '';
