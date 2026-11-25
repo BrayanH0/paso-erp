@@ -1,3 +1,4 @@
+# Entrega local 1.3.0 (15/11/2026), reemplazada por la publicación web en Railway (CC-08). Se conserva por historia; ya no es la forma de publicar PASO.
 param(
     [Parameter(Mandatory)][string]$Fuente,
     [Parameter(Mandatory)][string]$CarpetaNode
@@ -77,7 +78,7 @@ internal static class DatosPaquete
     try {
         [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$exe,'Instalar-PASO-ERP.exe') | Out-Null
         [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$sourceZip,'PASO-ERP-fuente.zip') | Out-Null
-        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,(Join-Path $projectRoot 'docs/INSTALADOR_WINDOWS.md'),'LEEME_INSTALACION.md') | Out-Null
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,(Join-Path $projectRoot 'docs/historico/INSTALADOR_WINDOWS.md'),'LEEME_INSTALACION.md') | Out-Null
         foreach ($nodeName in $nodeFiles.Keys) {
             [IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
                 $zip,(Join-Path $nodeRoot $nodeName),"requisitos/$nodeName",[IO.Compression.CompressionLevel]::NoCompression

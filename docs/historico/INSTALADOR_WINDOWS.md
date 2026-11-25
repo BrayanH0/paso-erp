@@ -1,3 +1,5 @@
+> **Entrega local 1.3.0 del 15/11/2026, reemplazada por la publicación web (CC-08).** Este documento se conserva como histórico: las rutas y pasos que menciona son los de aquella entrega. El producto vigente está en el [README](../../README.md) y en [DESPLIEGUE_RAILWAY.md](../DESPLIEGUE_RAILWAY.md).
+
 # Instalar PASO ERP en Windows
 
 Entrega para Windows de 64 bits, x64 o ARM64. El ZIP trae el instalador de PASO, una copia editable del código y los MSI oficiales de Node.js con npm.

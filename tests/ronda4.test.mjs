@@ -122,7 +122,7 @@ describe('Revisión de código del PR #4', () => {
   describe('H: versión en la documentación', () => {
     it('los documentos de la entrega actual indican la versión de package.json', () => {
       const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
-      for (const f of ['README.md', 'docs/DESARROLLO.md', 'docs/ENTREGA.md', 'docs/INSTALACION_OTRA_PC.md']) assert.ok(readFileSync(f, 'utf8').includes(version), `${f} no menciona ${version}`);
+      for (const f of ['README.md', 'docs/DESARROLLO.md']) assert.ok(readFileSync(f, 'utf8').includes(version), `${f} no menciona ${version}`);
       assert.match(readFileSync('docs/AVANCE.md', 'utf8'), new RegExp(`Versión ${version.replaceAll('.', '\\.')}`));
     });
   });

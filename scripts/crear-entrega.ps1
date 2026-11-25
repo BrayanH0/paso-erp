@@ -1,3 +1,5 @@
+# Entrega local 1.3.0 (15/11/2026), reemplazada por la publicación web en Railway (CC-08). Se conserva por historia; ya no es la forma de publicar PASO.
+# LEEME_PRIMERO.md y GUIA_RAPIDA.html viven ahora en docs/historico/ y entran con el resto de docs/.
 param([string]$Nombre)
 $ErrorActionPreference = 'Stop'
 $projectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -14,7 +16,7 @@ $zipPath = Join-Path $outputRoot $Nombre
 if (Test-Path -LiteralPath $zipPath) { throw "Ya existe $zipPath. Usa otro -Nombre para conservar las entregas anteriores." }
 
 # Lista permitida: no se recorre el proyecto completo ni se incluyen bases de otra PC.
-$rootFiles = @('package.json','.editorconfig','.gitignore','.env.example','AGENTS.md','README.md','LEEME_PRIMERO.md','GUIA_RAPIDA.html','TareaSemana4.docx','data/README.md')
+$rootFiles = @('package.json','.editorconfig','.gitignore','.env.example','AGENTS.md','README.md','TareaSemana4.docx','data/README.md')
 $sourceFiles = @()
 foreach ($relativePath in $rootFiles) {
     $absolutePath = Join-Path $projectRoot $relativePath

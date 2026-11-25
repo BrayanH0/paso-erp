@@ -6,6 +6,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 Corrección de los defectos de la ronda 1 de QA y preparación para publicar en la web.
 
+### Documentación
+- El README presenta la web (Railway) como producto y la ejecución local como entorno de desarrollo y pruebas; la entrega local 1.3.0 (ZIP, instalador, guía rápida) pasa a `docs/historico/` (CC-13).
+
 ### Corregido
 - Carrito, inventario, productos, recepción y ajuste dicen "1 par" y "N pares"; el tope de ajuste de inventario muestra el mensaje propio de PASO en lugar del texto del navegador (H-F2).
 - DEF-01: si el precio cambia con el carrito abierto, la venta no se registra y se muestra el total nuevo para confirmar de nuevo.

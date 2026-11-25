@@ -1,3 +1,4 @@
+// Entrega local 1.3.0 (15/11/2026), reemplazada por la publicación web en Railway (CC-08). Se conserva por historia; ya no es la forma de publicar PASO.
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
