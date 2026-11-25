@@ -8,6 +8,7 @@ Corrección de los defectos de la ronda 1 de QA y preparación para publicar en 
 
 ### Documentación
 - El README presenta la web (Railway) como producto y la ejecución local como entorno de desarrollo y pruebas; la entrega local 1.3.0 (ZIP, instalador, guía rápida) pasa a `docs/historico/` (CC-13).
+- `docs/REQUISITOS.md` pasa a RF01 a RF17, iguales a los del informe del curso, y los casos de `qa-final/` se reetiquetan sin cambiar resultados; la cobertura queda en 17 de 17 (CC-14).
 
 ### Corregido
 - Carrito, inventario, productos, recepción y ajuste dicen "1 par" y "N pares"; el tope de ajuste de inventario muestra el mensaje propio de PASO en lugar del texto del navegador (H-F2).

@@ -61,9 +61,11 @@ Cada caso se cuenta una vez, con el resultado de su última ejecución.
 | 1 | Casos de prueba aprobados | ≥ 95 % | 78 / 83 = 93,98 % | 83 / 83 = **100 %** | Sí |
 | 2 | Casos críticos aprobados | 100 % | 51 / 53 = 96,23 % | 53 / 53 = **100 %** | Sí |
 | 3 | Defectos críticos abiertos | 0 | 0 | **0** | Sí |
-| 4 | Cobertura de requisitos | 100 % | 13 / 13 | 13 / 13 = **100 %** | Sí |
+| 4 | Cobertura de requisitos | 100 % | 17 / 17 | 17 / 17 = **100 %** | Sí |
 
 **Resultado: 4 de 4 metas cumplidas en la versión 1.3.1.**
+
+Nota (CC-14): la cobertura se recalculó sobre RF01 a RF17, los requisitos del informe; antes se contaban 13 (RF01 a RF13 del repositorio). Todos tienen al menos un caso ejecutado y no cambió ningún resultado.
 
 Límite de esta medición: en la ronda 2 se repitieron en el navegador los 5 casos fallidos y 5 relacionados. Los otros 73 casos no se repitieron uno por uno; la regresión se apoya en las 27 pruebas automáticas y en la prueba de entrega, que recorren ventas, compras, inventario, caja, reportes, permisos y persistencia. Los casos no ejecutados de la ronda 1 (CP-84 impresión física y CP-85 lector de pantalla) siguen sin ejecutar.
 

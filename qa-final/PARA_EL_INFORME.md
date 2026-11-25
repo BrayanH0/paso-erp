@@ -20,7 +20,7 @@ La calidad de PASO ERP se controló con las metas del plan de calidad (tarea de 
 | Casos de prueba aprobados | ≥ 95 % | Casos aprobados / casos ejecutados |
 | Casos críticos aprobados (ventas, stock, caja, permisos) | 100 % | Casos críticos aprobados / casos críticos ejecutados |
 | Defectos críticos abiertos | 0 | Defectos de severidad crítica sin cerrar |
-| Cobertura de requisitos | 100 % | Requisitos RF01–RF13 con al menos un caso ejecutado |
+| Cobertura de requisitos | 100 % | Requisitos RF01–RF17 con al menos un caso ejecutado |
 | Contraste de textos (accesibilidad) | ≥ 4,5:1 | Medición automática en 8 pantallas |
 | Pruebas automáticas | 100 % aprobadas | `npm test` y `npm run test:entrega` en cada cambio (GitHub Actions) |
 
@@ -28,7 +28,7 @@ Severidad de los defectos: **crítica** (impide vender, cobrar, recibir o contro
 
 ### A.2 Proceso aplicado
 
-1. **Ronda 1:** se definieron 85 casos a partir de RF01–RF13, los criterios CA01–CA27 y los requisitos no funcionales. Se ejecutaron 83 en el navegador y contra la API; 2 no se pudieron ejecutar (impresión en papel y lector de pantalla).
+1. **Ronda 1:** se definieron 85 casos a partir de RF01–RF17, los criterios CA01–CA27 y los requisitos no funcionales. Se ejecutaron 83 en el navegador y contra la API; 2 no se pudieron ejecutar (impresión en papel y lector de pantalla).
 2. **Registro de defectos:** 5 defectos (3 medios y 2 bajos), ninguno crítico ni alto.
 3. **Corrección:** plan de remediación y corrección de los 5 defectos, cada uno con su prueba automática o caso de regresión.
 4. **Ronda 2:** se repitieron los casos fallidos y sus casos relacionados, y la regresión automática completa.
@@ -66,7 +66,7 @@ Selección de 17 de los 85 casos (más DEF-06): al menos uno por módulo, los cr
 | Casos aprobados | ≥ 95 % | 78 / 83 = 93,98 % | 83 / 83 = 100 % | 83 / 83 = 100 % | Sí |
 | Casos críticos aprobados | 100 % | 51 / 53 = 96,23 % | 53 / 53 = 100 % | 53 / 53 = 100 % | Sí |
 | Defectos críticos abiertos | 0 | 0 | 0 | 0 | Sí |
-| Cobertura de requisitos | 100 % | 13 / 13 | 13 / 13 | 13 / 13 | Sí |
+| Cobertura de requisitos | 100 % | 17 / 17 | 17 / 17 | 17 / 17 | Sí |
 | Textos bajo el contraste mínimo | 0 | 501 de 1 220 | 0 de 1 166 | 0 de 1 166 | Sí |
 | Pruebas automáticas | 100 % | 23 / 23 | 29 / 29 | 77 / 77 | Sí |
 | Validaciones de entrada que el servidor rechaza como manda la regla | 100 % | — | 36 / 61 = 59,02 % (25 por revisar, H-06 a H-14) | 61 / 61 = 100 % (matriz ampliada: 96 / 96) | Sí |
@@ -78,7 +78,7 @@ Nota: cada caso se cuenta una vez, con el resultado de su última ejecución. En
 | N.º | Verificación | Resultado | Evidencia |
 | --- | --- | --- | --- |
 | 1 | ¿El entregable corresponde al alcance y a la EDT aprobada? | Cumple | Los paquetes 1.4.1 a 1.4.7 existen y funcionan (CP-01 a CP-72). |
-| 2 | ¿Los requisitos cuentan con criterios de aceptación claros? | Cumple | RF01–RF13 con criterio de aceptación; RF13 (Clientes) se agregó al documento de requisitos. |
+| 2 | ¿Los requisitos cuentan con criterios de aceptación claros? | Cumple | RF01–RF17 con criterio de aceptación, iguales a los del informe (CC-14); RF13 (Clientes) se agregó al documento de requisitos. |
 | 3 | ¿Las compras y ventas actualizan correctamente el inventario por modelo, talla y color? | Cumple | Compra pendiente sin cambio (CP-30); recepción una sola vez (CP-33, CP-34); venta descuenta (CP-37); stock igual a la suma de movimientos en 15 de 15 variantes (CP-65). |
 | 4 | ¿Los totales de ventas, movimientos de caja y reportes son consistentes? | Cumple | Fórmula del efectivo esperado (CP-57); tarjeta y transferencia no alteran el efectivo (CP-38); el reporte coincide con la base de datos (CP-67). |
 | 5 | ¿Los permisos restringen las funciones según el rol? | Cumple | 17 de 17 peticiones prohibidas rechazadas con 403 (CP-12 a CP-14). |

@@ -66,7 +66,7 @@ Se incluyen 12 variantes, 5 clientes, 3 proveedores, un historial ficticio de ve
 | `docs/DESARROLLO.md` | Cómo editar, ejecutar y verificar cambios en equipo. |
 | `AGENTS.md` | Instrucciones para que Codex continúe el proyecto. |
 | `docs/CONTEXTO.md` | Origen, decisiones y alcance académico. |
-| `docs/REQUISITOS.md` | RF01–RF12 y criterios de aceptación. |
+| `docs/REQUISITOS.md` | RF01–RF17 (los del informe) y criterios de aceptación. |
 | `docs/ARQUITECTURA.md` | Componentes, modelo de datos, permisos y reglas. |
 | `docs/MANUAL.md` | Uso paso a paso y guion de sustentación. |
 | `docs/PRUEBAS.md` | Validación automática y comprobación manual. |

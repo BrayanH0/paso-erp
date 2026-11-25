@@ -15,7 +15,7 @@ Los casos automáticos están en `tests/erp.test.mjs` (se ejecutan con `npm test
 | CP-09 | A5 | Vendedor registra S/ 9,999,999; cierre con diferencia sin nota | Montos y nota vacía | 400 en ambos | Correcto | Automático | Claude (agente) | 07/11/2026 |
 | CP-10 | A6 | Almacén ajusta 100,000 pares con motivo "x" | Ajuste | 400 | Correcto | Automático | Claude (agente) | 07/11/2026 |
 | CP-11 | M1–M5, B1–B3 | Validaciones de formato | Talla "abc", DNI "123", clave "12345678", rango de 100 años, `application/json-falso` | 400 en todos | Correcto | Automático | Claude (agente) | 07/11/2026 |
-| CP-12 | RF01–RF12 | Suite original | `npm test` (20 casos) | Todo pasa | 20/20 | Automático | Claude (agente) | 07/11/2026 |
+| CP-12 | RF01–RF12 (numeración de la versión de avance; desde CC-14 los requisitos son RF01–RF17) | Suite original | `npm test` (20 casos) | Todo pasa | 20/20 | Automático | Claude (agente) | 07/11/2026 |
 | CP-13 | Entrega | Prueba de distribución | `npm run test:entrega` | 6 comprobaciones OK | 6/6 | Automático | Claude (agente) | 07/11/2026 |
 | CP-14 | Migración | Abrir una base creada con v1.2.0 | Base con 32 ventas | Conserva datos, `user_version` 4, reapertura sin cambios | Correcto | Manual asistido | Claude (agente) | 07/11/2026 |
 | CP-15 | Interfaz | Flujos nuevos en navegador (Chromium) | Anular venta y compra, talla inválida, permiso de caja, cierre con nota, vendedor sin botón anular | Mensajes claros y sin errores de JavaScript | Correcto, capturas en `evidencias/` | Manual asistido | Claude (agente) | 07/11/2026 |

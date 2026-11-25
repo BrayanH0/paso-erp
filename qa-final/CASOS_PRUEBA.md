@@ -2,6 +2,8 @@
 
 > **Ronda 2:** los 5 defectos se corrigieron en la versión 1.3.1 y se verificaron. Ver [RONDA2.md](RONDA2.md). Este archivo conserva el resultado de la ronda 1 tal como se obtuvo.
 
+> **Numeración de requisitos (CC-14):** la columna Requisito usa los RF01 a RF17 del informe del curso. Se reetiquetaron sin cambiar ningún resultado: CP-28 y CP-29 (proveedores) de RF06 a RF15; CP-59 (apertura de caja) de RF11 a RF16; CP-53 a CP-56 (ingresos y egresos) de RF11 a RF17; CP-72 (resumen) de RF12 a RF14; y CP-58 (vender con la caja cerrada) de RF11 a RF09, porque la comprobación de la caja abierta es parte de RF09 en el informe.
+
 **Ejecución:** 17/11/2026, de 16:39 a 16:59 (hora de Lima); CP-48 se repitió a las 17:17 sobre una base temporal nueva (ver el caso) · **Responsable:** QA del proyecto
 **Versión evaluada:** `C:\Users\braya\Downloads\PASO-ERP-repo` (1.3.0, 15/11/2026), sin modificar el código.
 **Entorno:** Windows 11 · Node.js 24.18.0 · Google Chrome (automatizado con Playwright) · servidor `npm start` equivalente en el puerto 3210.
@@ -53,8 +55,8 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | [CP-25](#cp-25) | RF05 | Sí (stock) | Ajuste negativo con motivo (almacén) | Aprobado |
 | [CP-26](#cp-26) | RF05 | Sí (stock) | Ajuste que dejaría stock negativo | Aprobado |
 | [CP-27](#cp-27) | RF05 | Sí (stock) | Ajuste sin motivo, cantidad 0 o decimal | Aprobado |
-| [CP-28](#cp-28) | RF06 | No | Alta y edición de proveedor | Aprobado |
-| [CP-29](#cp-29) | RF06 | No | Proveedor con datos inválidos | Aprobado |
+| [CP-28](#cp-28) | RF15 | No | Alta y edición de proveedor | Aprobado |
+| [CP-29](#cp-29) | RF15 | No | Proveedor con datos inválidos | Aprobado |
 | [CP-30](#cp-30) | RF06 | Sí (stock) | Compra pendiente no cambia el stock | Aprobado |
 | [CP-31](#cp-31) | RF06 | No | Compra con varias líneas | Aprobado |
 | [CP-32](#cp-32) | RF06 | No | Compras inválidas | Aprobado |
@@ -78,13 +80,13 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | [CP-50](#cp-50) | RF13 | No | Edición de cliente | Aprobado |
 | [CP-51](#cp-51) | RF13 | No | Cliente con datos inválidos | Aprobado |
 | [CP-52](#cp-52) | RF13 | No | Nombre con código HTML (riesgo adicional) | Aprobado |
-| [CP-53](#cp-53) | RF11 | Sí (caja) | Ingreso de efectivo | Aprobado |
-| [CP-54](#cp-54) | RF11 | Sí (caja) | Egreso de efectivo | Aprobado |
-| [CP-55](#cp-55) | RF11 | Sí (caja) | Egreso mayor al efectivo disponible | Aprobado |
-| [CP-56](#cp-56) | RF11 | Sí (caja) | Movimientos de caja inválidos | Aprobado |
+| [CP-53](#cp-53) | RF17 | Sí (caja) | Ingreso de efectivo | Aprobado |
+| [CP-54](#cp-54) | RF17 | Sí (caja) | Egreso de efectivo | Aprobado |
+| [CP-55](#cp-55) | RF17 | Sí (caja) | Egreso mayor al efectivo disponible | Aprobado |
+| [CP-56](#cp-56) | RF17 | Sí (caja) | Movimientos de caja inválidos | Aprobado |
 | [CP-57](#cp-57) | RF11 | Sí (caja) | Cierre cuadrado y fórmula del esperado | Aprobado |
-| [CP-58](#cp-58) | RF11 | Sí (caja) | Vender con la caja cerrada | Aprobado |
-| [CP-59](#cp-59) | RF11 | Sí (caja) | Apertura de caja | Aprobado |
+| [CP-58](#cp-58) | RF09 | Sí (caja) | Vender con la caja cerrada | Aprobado |
+| [CP-59](#cp-59) | RF16 | Sí (caja) | Apertura de caja | Aprobado |
 | [CP-60](#cp-60) | RF11 | Sí (caja) | Venta en efectivo de vendedora sin permiso de caja | Aprobado |
 | [CP-61](#cp-61) | RF11 | Sí (permisos) | Conceder y retirar permiso de caja | Aprobado |
 | [CP-62](#cp-62) | RF11 | Sí (caja) | Cierre con faltante | Aprobado |
@@ -97,7 +99,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 | [CP-69](#cp-69) | RF12 | No | Stock actual y stock mínimo del reporte | Aprobado |
 | [CP-70](#cp-70) | RF12 | No | Rangos de fecha inválidos | Aprobado |
 | [CP-71](#cp-71) | RF12 | No | Exportación CSV de las cinco vistas | Aprobado |
-| [CP-72](#cp-72) | RF12 | No | Resumen general frente al reporte | Aprobado |
+| [CP-72](#cp-72) | RF14 | No | Resumen general frente al reporte | Aprobado |
 | [CP-73](#cp-73) | RF12 | No | Importe de egresos en el CSV de caja | **Fallido** |
 | [CP-74](#cp-74) | RF12 | No | Fechas del CSV en hora de Lima | **Fallido** |
 | [CP-75](#cp-75) | Transversal | No | Recargar la página conserva la sesión | Aprobado |
@@ -579,7 +581,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 
 | Campo | Contenido |
 | --- | --- |
-| Requisito | RF06 |
+| Requisito | RF15 |
 | Caso crítico | No |
 | Precondición | Sesión de administrador. |
 | Pasos | 1. Proveedores → Nuevo proveedor. 2. Guardar. 3. Editar el teléfono. |
@@ -596,7 +598,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 
 | Campo | Contenido |
 | --- | --- |
-| Requisito | RF06 |
+| Requisito | RF15 |
 | Caso crítico | No |
 | Precondición | Sesión de administrador. |
 | Pasos | 1. Formulario con correo sin @. 2. API con nombre vacío y correo inválido. |
@@ -1005,7 +1007,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 
 | Campo | Contenido |
 | --- | --- |
-| Requisito | RF11 |
+| Requisito | RF17 |
 | Caso crítico | Sí (caja) |
 | Precondición | Caja del día abierta; vendedor con permiso. |
 | Pasos | 1. Caja → Registrar movimiento. 2. Ingreso. 3. Registrar. |
@@ -1022,7 +1024,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 
 | Campo | Contenido |
 | --- | --- |
-| Requisito | RF11 |
+| Requisito | RF17 |
 | Caso crítico | Sí (caja) |
 | Precondición | Caja abierta. |
 | Pasos | 1. Registrar movimiento tipo Egreso. |
@@ -1039,7 +1041,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 
 | Campo | Contenido |
 | --- | --- |
-| Requisito | RF11 |
+| Requisito | RF17 |
 | Caso crítico | Sí (caja) |
 | Precondición | Esperado S/ 1 318.00. |
 | Pasos | 1. Registrar un egreso de S/ 1 319.00. |
@@ -1056,7 +1058,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 
 | Campo | Contenido |
 | --- | --- |
-| Requisito | RF11 |
+| Requisito | RF17 |
 | Caso crítico | Sí (caja) |
 | Precondición | Caja abierta. |
 | Pasos | 1. Enviar a la API: importe 0, negativo, con 3 decimales, motivo vacío, tipo "sale" manual, segunda apertura. |
@@ -1090,7 +1092,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 
 | Campo | Contenido |
 | --- | --- |
-| Requisito | RF11 |
+| Requisito | RF09 |
 | Caso crítico | Sí (caja) |
 | Precondición | Caja cerrada. |
 | Pasos | 1. Vendedor autorizado pulsa Nueva venta. 2. Vendedora sin permiso pulsa Nueva venta. 3. Venta por API. |
@@ -1107,7 +1109,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 
 | Campo | Contenido |
 | --- | --- |
-| Requisito | RF11 |
+| Requisito | RF16 |
 | Caso crítico | Sí (caja) |
 | Precondición | Caja cerrada; sesión de administrador. |
 | Pasos | 1. Caja → Abrir caja. 2. Intentar abrir otra por API. 3. Fondo negativo. |
@@ -1328,7 +1330,7 @@ Los casos se ejecutaron en orden y comparten la misma base. El estado de cada ca
 
 | Campo | Contenido |
 | --- | --- |
-| Requisito | RF12 |
+| Requisito | RF14 |
 | Caso crítico | No |
 | Precondición | Ventas del día. |
 | Pasos | 1. Resumen con período Hoy. 2. Comparar con el reporte y la base. |

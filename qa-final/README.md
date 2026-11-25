@@ -8,7 +8,7 @@ Revisión de calidad de la versión 1.3.0 (15/11/2026), ejecutada el **17/11/202
 
 1. Se definieron **85 casos** y se ejecutaron **83**: **78 aprobados y 5 fallidos** (93,98 %, meta ≥ 95 %: no se cumple).
 2. `npm run check` es correcto y `npm test` aprueba **23 de 23** pruebas automáticas.
-3. Los 13 requisitos (RF01–RF13) tienen al menos un caso ejecutado: cobertura **100 %**.
+3. Los 17 requisitos (RF01–RF17, numeración del informe, CC-14) tienen al menos un caso ejecutado: cobertura **100 %**. En la ronda 1 se contaban 13.
 4. Casos críticos (ventas, stock, caja, permisos): **51 de 53** aprobados (96,23 %, meta 100 %: no se cumple).
 5. **No hay defectos críticos ni altos.** Hay 3 medios y 2 bajos, todos abiertos.
 6. Defectos medios: un precio que cambia con el carrito abierto se cobra sin aviso (DEF-01); el CSV de caja exporta los egresos como texto (DEF-02); el 41 % de los textos medidos no alcanza el contraste 4,5:1 (DEF-03).

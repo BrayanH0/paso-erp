@@ -4,7 +4,7 @@
 1. `README.md`: qué es PASO, cuentas de la demostración y cómo ejecutarlo en una PC.
    Para publicarlo en la web: `docs/DESPLIEGUE_RAILWAY.md`. La entrega local 1.3.0 (ZIP e instalador) está en `docs/historico/`.
 2. `docs/CONTEXTO.md`: decisiones, referencia Delvet y alcance.
-3. `docs/REQUISITOS.md`: RF01–RF12 y criterios de aceptación.
+3. `docs/REQUISITOS.md`: RF01–RF17 (los del informe) y criterios de aceptación.
 4. `docs/ARQUITECTURA.md`: estructura, reglas de negocio y datos.
 5. `docs/AVANCE.md`: estado verificado y siguientes pasos.
 
