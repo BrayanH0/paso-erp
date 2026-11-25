@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { transaction, now, businessDate } from './database.mjs';
-import { AppError, textValue, intValue, moneyValue, enumValue, emailValue } from './validation.mjs';
+import { AppError, LIMITS, textValue, intValue, moneyValue, enumValue, emailValue, reasonValue, skuValue, sizeValue, colorValue, personNameValue, documentValue, phoneValue, passwordValue } from './validation.mjs';
 import { canManageCash, hashPassword, roles } from './auth.mjs';
 
 export function requireRole(user, ...allowed) {
@@ -26,15 +26,20 @@ export function listProducts(db,user) {
 }
 export function saveProduct(db,user,body,id) {
   requireRole(user,'admin');
-  const values = [textValue(body.sku,'SKU',{max:40}).toUpperCase(),textValue(body.brand,'Marca',{max:60}),textValue(body.model,'Modelo',{max:100}),enumValue(body.category,['Urbanas','Running','Lifestyle','Basketball','Training'],'Categoría'),textValue(body.size,'Talla',{max:8}),textValue(body.color,'Color',{max:40}),moneyValue(body.cost,'Costo',true),moneyValue(body.price,'Precio'),intValue(body.min_stock,'Stock mínimo',0,10000)];
+  const values = [skuValue(body.sku),textValue(body.brand,'Marca',{max:LIMITS.text.brand}),textValue(body.model,'Modelo',{max:LIMITS.text.model}),enumValue(body.category,['Urbanas','Running','Lifestyle','Basketball','Training'],'Categoría'),sizeValue(body.size),colorValue(body.color),moneyValue(body.cost,'Costo',true,LIMITS.costMax),moneyValue(body.price,'Precio',false,LIMITS.priceMax),intValue(body.min_stock,'Stock mínimo',0,10000)];
+  const [,brand,model,,size,color,cost,price] = values;
+  if (price < cost) throw new AppError(`Precio: debe ser igual o mayor que el costo (S/ ${(cost/100).toFixed(2)}).`);
+  const initial = id ? 0 : intValue(body.initial_stock ?? 0,'Stock inicial',0,LIMITS.initialStockMax);
   return transaction(db,() => {
+    // H-08: una misma marca, modelo, talla y color no puede repartirse en dos SKU.
+    const twin = db.prepare('SELECT sku FROM products WHERE lower(trim(brand))=lower(?) AND lower(trim(model))=lower(?) AND lower(trim(size))=lower(?) AND lower(trim(color))=lower(?) AND id IS NOT ?').get(brand,model,size,color,id ? Number(id) : null);
+    if (twin) throw new AppError(`Ya existe esa variante (marca, modelo, talla y color) con el SKU ${twin.sku}. Usa esa variante o cambia la talla o el color.`,409);
     if (id) {
       const product = row(db,'products',id);
       const active = body.active === undefined ? product.active : intValue(body.active,'Estado',0,1);
       db.prepare('UPDATE products SET sku=?,brand=?,model=?,category=?,size=?,color=?,cost=?,price=?,min_stock=?,active=? WHERE id=?').run(...values,active,product.id);
       return { id:product.id };
     }
-    const initial = intValue(body.initial_stock ?? 0,'Stock inicial',0,100000);
     const productId = Number(db.prepare('INSERT INTO products(sku,brand,model,category,size,color,cost,price,min_stock,stock,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(...values,initial,now()).lastInsertRowid);
     if (initial) db.prepare("INSERT INTO stock_movements(product_id,user_id,type,quantity,reason,created_at) VALUES(?,?,'initial',?,'Stock inicial del producto',?)").run(productId,user.id,initial,now());
     return { id:productId };
@@ -43,9 +48,10 @@ export function saveProduct(db,user,body,id) {
 export function adjustStock(db,user,body) {
   requireRole(user,'admin','warehouse');
   const productId = intValue(body.product_id,'Producto',1);
-  const quantity = intValue(body.quantity,'Cantidad',-100000,100000);
+  const maxPairs = LIMITS.adjustMax[user.role];
+  const quantity = intValue(body.quantity,'Cantidad',-maxPairs,maxPairs);
   if (!quantity) throw new AppError('La cantidad debe ser distinta de cero.');
-  const reason = textValue(body.reason,'Motivo',{max:250});
+  const reason = reasonValue(body.reason,'Motivo');
   return transaction(db,() => {
     const product = row(db,'products',productId);
     if (!product.active) throw new AppError('El producto está inactivo.');
@@ -70,8 +76,12 @@ function parseItems(body, type) {
     const productId = intValue(item.product_id,'Producto',1);
     if (seen.has(productId)) throw new AppError('Combina las cantidades de un mismo producto en una sola línea.');
     seen.add(productId);
-    return { product_id:productId, quantity:intValue(item.quantity,'Cantidad',1,10000), ...(type==='purchase' ? { unit_cost:moneyValue(item.unit_cost,'Costo unitario') } : {}) };
+    return { product_id:productId, quantity:intValue(item.quantity,'Cantidad',1,10000), ...(type==='purchase' ? { unit_cost:moneyValue(item.unit_cost,'Costo unitario',false,LIMITS.purchaseUnitCostMax) } : {}) };
   });
+}
+// D1: el costo de una compra no puede quedar por encima del precio de venta (regla precio ≥ costo).
+function checkCostBelowPrice(product,unitCost) {
+  if (unitCost > product.price) throw new AppError(`Costo unitario: S/ ${(unitCost/100).toFixed(2)} es mayor que el precio de venta vigente de ${product.model}, talla ${product.size} (S/ ${(product.price/100).toFixed(2)}). Sube primero el precio de venta de esa variante.`);
 }
 export function createPurchase(db,user,body) {
   requireRole(user,'admin');
@@ -80,7 +90,11 @@ export function createPurchase(db,user,body) {
   const note = textValue(body.note,'Observación',{max:250,optional:true});
   return transaction(db,() => {
     row(db,'suppliers',supplierId);
-    for (const item of items) if (!row(db,'products',item.product_id).active) throw new AppError('La compra contiene un producto inactivo.');
+    for (const item of items) {
+      const product = row(db,'products',item.product_id);
+      if (!product.active) throw new AppError('La compra contiene un producto inactivo.');
+      checkCostBelowPrice(product,item.unit_cost);
+    }
     const total = items.reduce((s,i)=>s+i.quantity*i.unit_cost,0);
     if (!Number.isSafeInteger(total) || total > 1000000000) throw new AppError('El importe de la compra excede el límite permitido.');
     const id = Number(db.prepare('INSERT INTO purchases(supplier_id,user_id,total,note,created_at) VALUES(?,?,?,?,?)').run(supplierId,user.id,total,note,now()).lastInsertRowid);
@@ -96,8 +110,9 @@ export function receivePurchase(db,user,id) {
     const items = db.prepare('SELECT * FROM purchase_items WHERE purchase_id=?').all(p.id);
     // DEF-04: no se recibe mercadería de una variante desactivada después de comprarla.
     for (const item of items) {
-      const product = db.prepare('SELECT active,model,size,color FROM products WHERE id=?').get(item.product_id);
+      const product = db.prepare('SELECT active,model,size,color,price FROM products WHERE id=?').get(item.product_id);
       if (!product?.active) throw new AppError(`La variante ${product?.model ?? ''}, talla ${product?.size ?? ''}, ${product?.color ?? ''}, está desactivada. Reactívala antes de recibir la compra.`);
+      checkCostBelowPrice(product,item.unit_cost);
     }
     for (const item of items) {
       db.prepare('UPDATE products SET stock=stock+?,cost=? WHERE id=?').run(item.quantity,item.unit_cost,item.product_id);
@@ -183,7 +198,7 @@ export function saleDetail(db,user,id) {
 }
 export function openCash(db,user,body) {
   requireCashAccess(user);
-  const amount = moneyValue(body.opening_amount,'Fondo inicial',true);
+  const amount = moneyValue(body.opening_amount,'Fondo inicial',true,LIMITS.cashOpeningMax);
   return transaction(db,() => {
     if (cashStatus(db)) throw new AppError('Ya hay una caja abierta.',409);
     const id = Number(db.prepare('INSERT INTO cash_sessions(opened_by,opened_at,opening_amount) VALUES(?,?,?)').run(user.id,now(),amount).lastInsertRowid);
@@ -193,8 +208,8 @@ export function openCash(db,user,body) {
 export function moveCash(db,user,body) {
   requireCashAccess(user);
   const type = enumValue(body.type,['income','expense'],'Tipo de movimiento');
-  const amount = moneyValue(body.amount);
-  const reason = textValue(body.reason,'Motivo',{max:250});
+  const amount = moneyValue(body.amount,'Importe',false,user.role === 'admin' ? LIMITS.cashMoveMax.admin : LIMITS.cashMoveMax.seller);
+  const reason = reasonValue(body.reason,'Motivo');
   return transaction(db,() => {
     const cash = cashStatus(db);
     if (!cash) throw new AppError('Primero abre la caja.');
@@ -205,7 +220,7 @@ export function moveCash(db,user,body) {
 }
 export function closeCash(db,user,body) {
   requireCashAccess(user);
-  const counted = moneyValue(body.counted_amount,'Efectivo contado',true);
+  const counted = moneyValue(body.counted_amount,'Efectivo contado',true,LIMITS.cashCountedMax);
   return transaction(db,() => {
     const cash = cashStatus(db);
     if (!cash) throw new AppError('No hay una caja abierta.');
