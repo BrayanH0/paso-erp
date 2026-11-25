@@ -55,7 +55,10 @@ export function createApp(db, {secureCookie=false, demo=false, trustProxy=false}
       if (req.method === 'GET' && path === '/api/config') return json({demo:Boolean(demo),accounts:demo ? DEMO_ACCOUNTS : []});
       if (!['GET','HEAD'].includes(req.method)) {
         const origin = req.headers.origin;
-        if ((origin && new URL(origin).host !== req.headers.host) || req.headers['sec-fetch-site'] === 'cross-site') throw new AppError('Origen de solicitud no permitido.',403);
+        // Un Origin que no es una dirección (por ejemplo "null") se rechaza con 403 en lugar de fallar con 500.
+        let originHost;
+        if (origin) { try { originHost = new URL(origin).host; } catch { throw new AppError('Origen no permitido.',403); } }
+        if ((origin && originHost !== req.headers.host) || req.headers['sec-fetch-site'] === 'cross-site') throw new AppError('Origen de solicitud no permitido.',403);
       }
       if (req.method === 'POST' && path === '/api/auth/login') {
         const body = await readBody(req);
