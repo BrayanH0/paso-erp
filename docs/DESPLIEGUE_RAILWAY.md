@@ -51,3 +51,10 @@ La primera vez que arranca con una base vacía, el sistema crea tres cuentas de 
 ## Datos de prueba
 
 No ejecutar la batería de pruebas de `qa-final/` contra la web publicada: crea ventas, compras y clientes de prueba en la base real. Las pruebas se hacen en local con una base temporal (`DB_PATH`). En la web solo se hace la verificación corta descrita en `qa-final/`.
+
+## Publicación realizada
+
+- **Enlace:** <https://paso-erp.up.railway.app> (dominio de Railway renombrado desde el generado automáticamente).
+- **Proyecto en Railway:** `paso-erp` (plan gratuito, entorno `production`), servicio `paso-erp` conectado a `main` de este repositorio, volumen `paso-datos` montado en `/data`.
+- **Variables:** `DB_PATH=/data/erp.sqlite`, `COOKIE_SECURE=true`, `TRUST_PROXY=true`, `PASO_DEMO=true`.
+- **Verificación corta en la web** (sin crear datos): `/api/health` correcto; inicio de sesión de los 3 roles; recuadro de cuentas de prueba visible; `http://` redirige a `https://` y la cookie de sesión lleva `Secure`; tras reiniciar el servicio se conservaron los 12 productos, las 32 ventas, los 3 usuarios y la sesión abierta (el volumen guarda la base).

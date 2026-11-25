@@ -4,7 +4,7 @@
 
 ## Usar PASO en la web
 
-- **Enlace de la aplicación:** <!-- ENLACE-WEB --> _(se agrega aquí después de desplegar en Railway)_
+- **Enlace de la aplicación:** <https://paso-erp.up.railway.app> <!-- ENLACE-WEB -->
 - **Publicarla en Railway:** paso a paso, variables y comprobaciones en [docs/DESPLIEGUE_RAILWAY.md](docs/DESPLIEGUE_RAILWAY.md).
 - Un servicio Node.js entrega las pantallas y la API; la base SQLite vive en un volumen de Railway.
 
