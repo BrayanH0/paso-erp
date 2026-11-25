@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getSession, verifyPassword, createSession, publicUser, sessionCookie, tokenHash, hashPassword } from './auth.mjs';
-import { AppError, textValue, dateRange } from './validation.mjs';
+import { AppError, LIMITS, textValue, dateRange } from './validation.mjs';
 import * as domain from './domain.mjs';
 import { bootstrap, dashboard, report } from './queries.mjs';
 
@@ -49,6 +49,8 @@ export function createApp(db, {secureCookie=false, demo=false} = {}) {
       }
       if (req.method === 'GET' && path === '/api/health') return json({ok:true,application:'PASO ERP'});
       // DEF-06: las cuentas de prueba solo se entregan en modo demo.
+      // H-15: la pantalla toma de aquí sus límites, para que sean los mismos que valida el servidor.
+      if (req.method === 'GET' && path === '/api/limits') return json(LIMITS);
       if (req.method === 'GET' && path === '/api/config') return json({demo:Boolean(demo),accounts:demo ? DEMO_ACCOUNTS : []});
       if (!['GET','HEAD'].includes(req.method)) {
         const origin = req.headers.origin;

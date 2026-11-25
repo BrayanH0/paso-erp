@@ -13,13 +13,15 @@ const paymentNames = {cash:'Efectivo',card:'Tarjeta',transfer:'Transferencia'};
 const roleNames = {admin:'Administrador',seller:'Vendedor',warehouse:'Almacén'};
 const movementNames = {initial:'Carga inicial',sale:'Venta',purchase:'Compra',adjustment:'Ajuste',income:'Ingreso',expense:'Egreso'};
 const pages = {dashboard:['Resumen general','grid'],products:['Productos','shoe'],inventory:['Inventario','box'],sales:['Ventas','cart'],customers:['Clientes','users'],purchases:['Compras','bag'],suppliers:['Proveedores','truck'],cash:['Caja','wallet'],reports:['Reportes','chart'],users:['Usuarios y roles','shield'],help:['Guía del sistema','help']};
-const state = {config:{demo:false,accounts:[]},user:null,data:null,route:'dashboard',search:'',tab:'all',period:'7',from:day(new Date(Date.now()-6*86400000)),to:day(),report:null,cart:[],cartRequest:null,busy:false};
+const state = {config:{demo:false,accounts:[]},limits:null,user:null,data:null,route:'dashboard',search:'',tab:'all',period:'7',from:day(new Date(Date.now()-6*86400000)),to:day(),report:null,cart:[],cartRequest:null,busy:false};
 const brand = () => '<div class="brand"><span class="brand-mark">P</span><div><div class="brand-name">paso<span style="color:#799e51">.</span></div><div class="brand-sub">Gestión que avanza</div></div></div>';
 const badge = (label,color='',dot=false) => `<span class="badge ${color}">${dot?'<i class="dot"></i>':''}${e(label)}</span>`;
 const button = (label,action,ic='plus',cls='primary',extra='') => `<button type="button" class="btn ${cls}" data-action="${action}" ${extra}>${icon(ic)}${e(label)}</button>`;
 const empty = (title='No hay registros',copy='Los nuevos registros aparecerán aquí.',ic='box') => `<div class="empty">${icon(ic)}<strong>${e(title)}</strong>${e(copy)}</div>`;
 const stat = (label,value,caption,ic,cls='') => `<article class="stat ${cls}"><div class="stat-top"><span>${e(label)}</span><span class="stat-icon">${icon(ic)}</span></div><div class="stat-value">${value}</div><div class="stat-caption">${e(caption)}</div></article>`;
 const match = (...values) => values.join(' ').toLocaleLowerCase('es').includes(state.search.toLocaleLowerCase('es'));
+// H-15: límites que entrega el servidor (/api/limits). Si no llegaran, el campo queda sin tope propio y el servidor valida igual.
+const limit = (...path) => path.reduce((value,key)=>value?.[key],state.limits);
 const allowed = route => route==='help' || state.user?.permissions.includes(route);
 const admin = () => state.user?.role==='admin';
 const periodQuery = () => `from=${state.from}&to=${state.to}`;
@@ -215,7 +217,7 @@ function openModal(title,description,body,footer='',wide=false) {
 const cancelButton=()=>button('Cancelar','close-modal','close','');
 const saveButton=(label='Guardar',form='editor')=>`<button type="submit" form="${form}" class="btn primary">${icon('check')}${e(label)}</button>`;
 function field(label,name,value='',type='text',options={}) {
-  return `<label class="field ${options.wide?'span-2':''}"><span>${e(label)}${options.optional?' <span class="label-required">(opcional)</span>':''}</span><input type="${type}" name="${name}" value="${e(value)}" ${options.optional?'':'required'} ${type==='number'?`min="${options.min??0}" max="${options.max??10000000}" step="${options.step??1}"`:''} ${type==='password'?'autocomplete="new-password" minlength="8" maxlength="128"':`maxlength="${options.maxLength??120}"`} ${options.extra||''}>${options.hint?`<small>${e(options.hint)}</small>`:''}</label>`;
+  return `<label class="field ${options.wide?'span-2':''}"><span>${e(label)}${options.optional?' <span class="label-required">(opcional)</span>':''}</span><input type="${type}" name="${name}" value="${e(value)}" ${options.optional?'':'required'} ${type==='number'?`min="${options.min??0}" ${options.max!==undefined?`max="${options.max}"`:''} step="${options.step??1}"`:''} ${type==='password'?`autocomplete="new-password" minlength="${limit('passwordMin')??8}" maxlength="128"`:`maxlength="${options.maxLength??120}"`} ${options.minLength?`minlength="${options.minLength}"`:''} ${options.pattern?`pattern="${options.pattern}"`:''} ${options.title?`title="${e(options.title)}"`:''} ${options.extra||''}>${options.hint?`<small>${e(options.hint)}</small>`:''}</label>`;
 }
 function selectField(label,name,value,options,wide=false) {
   return `<label class="field ${wide?'span-2':''}"><span>${e(label)}</span><select name="${name}" required>${options.map(([key,label])=>`<option value="${e(key)}" ${String(key)===String(value)?'selected':''}>${e(label)}</option>`).join('')}</select></label>`;
@@ -226,39 +228,41 @@ function editorForm(kind,id,fields) {
 function productEditor(id) {
   const p=state.data.products.find(p=>p.id===id)||{category:'Urbanas',min_stock:5,cost:0,price:0,active:1};
   openModal(id?'Editar variante':'Nuevo producto','Cada combinación de modelo, talla y color tiene su propio SKU.',editorForm('product',id,
-    field('SKU','sku',p.sku,'text',{maxLength:40})+field('Marca','brand',p.brand,'text',{maxLength:60})+field('Modelo','model',p.model)+selectField('Categoría','category',p.category,['Urbanas','Running','Lifestyle','Basketball','Training'].map(v=>[v,v]))+field('Talla','size',p.size,'text',{maxLength:8})+field('Color','color',p.color,'text',{maxLength:40})+field('Costo unitario (S/)','cost',p.cost/100,'number',{step:'.01'})+field('Precio de venta (S/)','price',p.price/100,'number',{min:.01,step:'.01'})+field('Stock mínimo','min_stock',p.min_stock,'number',{max:10000})+(id?selectField('Estado','active',p.active,[[1,'Activo'],[0,'Inactivo']]):field('Stock inicial','initial_stock',0,'number',{max:100000}))),cancelButton()+saveButton());
+    field('SKU','sku',p.sku,'text',{maxLength:limit('text','sku'),title:'Letras, números, guion, punto o guion bajo, sin espacios.'})+field('Marca','brand',p.brand,'text',{maxLength:limit('text','brand')})+field('Modelo','model',p.model,'text',{maxLength:limit('text','model')})+selectField('Categoría','category',p.category,['Urbanas','Running','Lifestyle','Basketball','Training'].map(v=>[v,v]))+field('Talla','size',p.size,'text',{maxLength:4,pattern:'[0-9]{2}([.]5)?',title:`De ${limit('sizeMin')??15} a ${limit('sizeMax')??50}; se permiten medias tallas, ej. 40.5.`,hint:'De 15 a 50; medias tallas con punto (40.5).'})+field('Color','color',p.color,'text',{maxLength:limit('text','color'),title:'Solo letras, espacios, / o -.'})+field('Costo unitario (S/)','cost',p.cost/100,'number',{step:'.01',max:limit('costMax'),hint:`Hasta S/ ${limit('costMax')??''}. El precio debe ser igual o mayor.`})+field('Precio de venta (S/)','price',p.price/100,'number',{min:.01,step:'.01',max:limit('priceMax')})+field('Stock mínimo','min_stock',p.min_stock,'number',{max:10000})+(id?selectField('Estado','active',p.active,[[1,'Activo'],[0,'Inactivo']]):field('Stock inicial','initial_stock',0,'number',{max:limit('initialStockMax')}))),cancelButton()+saveButton());
 }
 function contactEditor(kind,id) {
   const c=state.data[kind].find(c=>c.id===id)||{};
   const supplier=kind==='suppliers';
-  openModal(`${id?'Editar':'Nuevo'} ${supplier?'proveedor':'cliente'}`,'Datos de contacto de la tienda.',editorForm(kind,id,field(supplier?'Razón social / nombre':'Nombre completo','name',c.name,'text',{wide:true})+field('Documento','document',c.document,'text',{optional:true,maxLength:20})+field('Teléfono','phone',c.phone,'text',{optional:true,maxLength:30})+field('Correo','email',c.email,'email',{optional:true,wide:!supplier})+(supplier?field('Persona de contacto','contact',c.contact,'text',{optional:true}):'')),cancelButton()+saveButton());
+  openModal(`${id?'Editar':'Nuevo'} ${supplier?'proveedor':'cliente'}`,'Datos de contacto de la tienda.',editorForm(kind,id,field(supplier?'Razón social / nombre':'Nombre completo','name',c.name,'text',{wide:true,maxLength:limit('text','name')})+field('Documento','document',c.document,'text',{optional:true,maxLength:limit('text','document'),hint:'DNI de 8 dígitos, RUC de 11 (10, 15, 17 o 20) o carné de extranjería.'})+field('Teléfono','phone',c.phone,'text',{optional:true,maxLength:limit('text','phone'),hint:'De 7 a 15 dígitos.'})+field('Correo','email',c.email,'email',{optional:true,wide:!supplier,maxLength:limit('text','email')})+(supplier?field('Persona de contacto','contact',c.contact,'text',{optional:true,maxLength:limit('text','contact')}):'')),cancelButton()+saveButton());
 }
 function userEditor(id) {
   const u=state.data.users.find(u=>u.id===id)||{role:'seller',active:1,cash_access:0};
   const cashPermission=selectField('Permiso de caja','cash_access',u.cash_access,[[0,'Sin acceso'],[1,'Autorizado']]);
   const cashField=`<div class="span-2" data-cash-permission ${u.role==='seller'?'':'hidden'}>${cashPermission}</div>`;
-  openModal(id?'Editar usuario':'Nuevo usuario','El permiso de caja se asigna por vendedor.',editorForm('user',id,field('Nombre completo','name',u.name,'text',{wide:true,maxLength:100})+field('Correo de acceso','email',u.email,'email',{wide:true})+field(id?'Nueva contraseña':'Contraseña','password','','password',{optional:!!id,wide:true,hint:id?'Déjala vacía para conservar la actual. Mínimo 8 caracteres.':'Mínimo 8 caracteres.'})+selectField('Rol','role',u.role,Object.entries(roleNames))+selectField('Estado','active',u.active,[[1,'Activo'],[0,'Inactivo']])+cashField),cancelButton()+saveButton());
+  openModal(id?'Editar usuario':'Nuevo usuario','El permiso de caja se asigna por vendedor.',editorForm('user',id,field('Nombre completo','name',u.name,'text',{wide:true,maxLength:limit('text','userName')})+field('Correo de acceso','email',u.email,'email',{wide:true,maxLength:limit('text','email')})+field(id?'Nueva contraseña':'Contraseña','password','','password',{optional:!!id,wide:true,hint:id?'Déjala vacía para conservar la actual. Mínimo 8 caracteres, con al menos una letra y un número.':'Mínimo 8 caracteres, con al menos una letra y un número.'})+selectField('Rol','role',u.role,Object.entries(roleNames))+selectField('Estado','active',u.active,[[1,'Activo'],[0,'Inactivo']])+cashField),cancelButton()+saveButton());
 }
 function adjustmentEditor() {
   const products=state.data.products.filter(p=>p.active);
   if(!products.length)return toast('Primero registra un producto activo.',true);
-  openModal('Ajustar inventario','Cada ajuste guarda su motivo y la persona responsable.',editorForm('adjustment',null,selectField('Variante','product_id',products[0].id,products.map(p=>[p.id,`${p.brand} ${p.model} · ${p.size} / ${p.color} · ${p.stock} pares`]),true)+field('Cantidad a sumar o restar','quantity',1,'number',{min:-100000,max:100000,wide:true,hint:'Positivo para entrada, negativo para salida. Ejemplo: −2 por merma.'})+field('Motivo del ajuste','reason','','text',{wide:true,maxLength:250})),cancelButton()+saveButton('Registrar ajuste'));
+  const adjustMax=limit('adjustMax',admin()?'admin':'warehouse');
+  openModal('Ajustar inventario','Cada ajuste guarda su motivo y la persona responsable.',editorForm('adjustment',null,selectField('Variante','product_id',products[0].id,products.map(p=>[p.id,`${p.brand} ${p.model} · ${p.size} / ${p.color} · ${p.stock} pares`]),true)+field('Cantidad a sumar o restar','quantity',1,'number',{min:-(adjustMax??100),max:adjustMax,wide:true,hint:`Positivo para entrada, negativo para salida; hasta ${adjustMax??''} pares por ajuste. Ejemplo: −2 por merma.`})+field('Motivo del ajuste','reason','','text',{wide:true,maxLength:limit('text','reason'),minLength:limit('reasonMin'),hint:'Al menos 5 caracteres.'})),cancelButton()+saveButton('Registrar ajuste'));
 }
 function cashEditor(kind) {
   let fields,title,desc,submit;
-  if(kind==='open') {title='Abrir caja';desc='Registra el efectivo inicial para la jornada.';fields=field('Fondo inicial (S/)','opening_amount',0,'number',{wide:true,step:'.01'});submit='Confirmar apertura';}
-  if(kind==='move') {title='Registrar movimiento';desc='Solo se registran movimientos de efectivo.';fields=selectField('Tipo de movimiento','type','income',[['income','Ingreso'],['expense','Egreso']],true)+field('Importe (S/)','amount','','number',{wide:true,min:.01,step:'.01'})+field('Motivo','reason','','text',{wide:true,maxLength:250});submit='Registrar movimiento';}
-  if(kind==='close') {title='Cerrar caja';desc=`Efectivo esperado: ${money(state.data.cash.current.expected)}. Cuenta el dinero físico.`;fields=field('Efectivo contado (S/)','counted_amount','','number',{wide:true,step:'.01',hint:'Se registrará la diferencia entre lo contado y lo esperado.'});submit='Confirmar cierre';}
+  const moveMax=limit('cashMoveMax',admin()?'admin':'seller');
+  if(kind==='open') {title='Abrir caja';desc='Registra el efectivo inicial para la jornada.';fields=field('Fondo inicial (S/)','opening_amount',0,'number',{wide:true,step:'.01',max:limit('cashOpeningMax'),hint:`Hasta S/ ${limit('cashOpeningMax')??''}.`});submit='Confirmar apertura';}
+  if(kind==='move') {title='Registrar movimiento';desc='Solo se registran movimientos de efectivo.';fields=selectField('Tipo de movimiento','type','income',[['income','Ingreso'],['expense','Egreso']],true)+field('Importe (S/)','amount','','number',{wide:true,min:.01,step:'.01',max:moveMax,hint:`Hasta S/ ${moveMax??''} por movimiento.`})+field('Motivo','reason','','text',{wide:true,maxLength:limit('text','reason'),minLength:limit('reasonMin'),hint:'Al menos 5 caracteres.'});submit='Registrar movimiento';}
+  if(kind==='close') {title='Cerrar caja';desc=`Efectivo esperado: ${money(state.data.cash.current.expected)}. Cuenta el dinero físico.`;fields=field('Efectivo contado (S/)','counted_amount','','number',{wide:true,step:'.01',max:limit('cashCountedMax'),hint:'Se registrará la diferencia entre lo contado y lo esperado.'});submit='Confirmar cierre';}
   openModal(title,desc,editorForm(`cash-${kind}`,null,fields),cancelButton()+saveButton(submit));
 }
 function purchaseLine() {
   const products=state.data.products.filter(p=>p.active);
-  return `<div class="purchase-line"><select name="product_id" data-purchase-product required aria-label="Producto"><option value="">Selecciona una variante</option>${products.map(p=>`<option value="${p.id}">${e(p.brand)} ${e(p.model)} · ${e(p.size)} / ${e(p.color)}</option>`).join('')}</select><input name="quantity" type="number" min="1" max="10000" step="1" value="1" required aria-label="Cantidad"><input name="unit_cost" type="number" min="0.01" max="10000000" step=".01" value="0" required aria-label="Costo unitario en soles"><button class="icon-btn" type="button" data-action="remove-purchase-line" aria-label="Eliminar línea">${icon('close')}</button></div>`;
+  return `<div class="purchase-line"><select name="product_id" data-purchase-product required aria-label="Producto"><option value="">Selecciona una variante</option>${products.map(p=>`<option value="${p.id}">${e(p.brand)} ${e(p.model)} · ${e(p.size)} / ${e(p.color)}</option>`).join('')}</select><input name="quantity" type="number" min="1" max="10000" step="1" value="1" required aria-label="Cantidad"><input name="unit_cost" type="number" min="0.01" ${limit('purchaseUnitCostMax')?`max="${limit('purchaseUnitCostMax')}"`:''} step=".01" value="0" required aria-label="Costo unitario en soles"><button class="icon-btn" type="button" data-action="remove-purchase-line" aria-label="Eliminar línea">${icon('close')}</button></div>`;
 }
 function purchaseEditor() {
   if(!state.data.suppliers.length)return toast('Registra un proveedor antes de crear una compra.',true);
   if(!state.data.products.some(p=>p.active))return toast('Registra un producto activo antes de crear una compra.',true);
-  openModal('Nueva compra','Las existencias se actualizan al confirmar la recepción.',`<form id="editor" data-form="purchase" class="modal-body"><div class="form-error" role="alert"></div><div class="form-grid">${selectField('Proveedor','supplier_id','', [['','Selecciona un proveedor'],...state.data.suppliers.map(s=>[s.id,s.name])],true)}${field('Observación','note','','text',{optional:true,wide:true,maxLength:250})}<div class="span-2"><div class="line-labels"><span>Variante</span><span>Pares</span><span>Costo S/</span></div><div class="purchase-lines">${purchaseLine()}</div><div style="margin-top:12px">${button('Agregar producto','add-purchase-line','plus','sm')}</div><div class="purchase-total">Total de compra <strong id="purchase-total">${money(0)}</strong></div></div></div></form>`,cancelButton()+saveButton('Registrar compra'));
+  openModal('Nueva compra','Las existencias se actualizan al confirmar la recepción.',`<form id="editor" data-form="purchase" class="modal-body"><div class="form-error" role="alert"></div><div class="form-grid">${selectField('Proveedor','supplier_id','', [['','Selecciona un proveedor'],...state.data.suppliers.map(s=>[s.id,s.name])],true)}${field('Observación','note','','text',{optional:true,wide:true,maxLength:limit('text','note')})}<div class="span-2"><div class="line-labels"><span>Variante</span><span>Pares</span><span>Costo S/</span></div><div class="purchase-lines">${purchaseLine()}</div><div style="margin-top:12px">${button('Agregar producto','add-purchase-line','plus','sm')}</div><div class="purchase-total">Total de compra <strong id="purchase-total">${money(0)}</strong></div></div></div></form>`,cancelButton()+saveButton('Registrar compra'));
 }
 function purchaseTotal() {
   const total=[...modal.querySelectorAll('.purchase-line')].reduce((sum,line)=>sum+(Number(line.querySelector('[name=quantity]').value)||0)*(Number(line.querySelector('[name=unit_cost]').value)||0),0);
@@ -340,6 +344,16 @@ async function saveAndRefresh(path,body,method,message) {
   try {await refresh();toast(message);}catch(error){toast(`${message} No se pudo actualizar la pantalla: ${error.message}`,true);}
   return result;
 }
+// H-04/H-05: si un campo no cumple, el aviso dice cuál es y qué se espera (en lugar del globo genérico del navegador).
+document.addEventListener('invalid',event=>{
+  const input=event.target,form=input.closest('form[data-form]');if(!form)return;
+  event.preventDefault();
+  if(form.dataset.invalidShown)return;
+  form.dataset.invalidShown='1';setTimeout(()=>delete form.dataset.invalidShown,0);
+  const name=(input.closest('label')?.querySelector('span')?.textContent||input.getAttribute('aria-label')||'Campo').replace('(opcional)','').trim();
+  formError(`${name}: ${input.title||input.validationMessage}`,form);
+  input.focus();
+},true);
 document.addEventListener('submit',async event=>{
   const form=event.target.closest('form[data-form]');if(!form)return;
   event.preventDefault();if(state.busy)return;
@@ -438,6 +452,7 @@ window.addEventListener('hashchange',()=>navigate());
 window.addEventListener('keydown',event=>{if(event.key==='Escape'){document.querySelector('.sidebar')?.classList.remove('open');document.querySelector('.sidebar-overlay')?.classList.remove('open');}});
 async function boot() {
   try {const response=await fetch('/api/config');if(response.ok)state.config=await response.json();} catch {}
+  try {const response=await fetch('/api/limits');if(response.ok)state.limits=await response.json();} catch {}
   try {const result=await api('/auth/me');state.user=result.user;state.route=getRoute();await refresh();}
   catch(error) {renderLogin();if(!error.message.includes('Inicia sesión'))toast(error.message,true);}
 }
