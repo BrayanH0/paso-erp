@@ -1,5 +1,7 @@
 # QA final · PASO ERP 1.3.0
 
+> **Ronda 2:** los 5 defectos se corrigieron en la versión 1.3.1 y se verificaron. Ver [RONDA2.md](RONDA2.md). Este archivo conserva el resultado de la ronda 1 tal como se obtuvo.
+
 Revisión de calidad de la versión 1.3.0 (15/11/2026), ejecutada el **17/11/2026 entre las 16:39 y las 16:59 (hora de Lima)**. No se modificó el código del sistema ni `data/erp.sqlite`.
 
 ## Resumen
@@ -21,11 +23,15 @@ Revisión de calidad de la versión 1.3.0 (15/11/2026), ejecutada el **17/11/202
 
 | Archivo | Qué contiene |
 | --- | --- |
+| [PARA_EL_INFORME.md](PARA_EL_INFORME.md) | **Material para el informe final:** sección XVII lista para pasar, capturas para 22.3 y lo que hay que corregir en el informe |
+| [RONDA2.md](RONDA2.md) | Ronda 2: verificación de las correcciones (versión 1.3.1) y DEF-06 |
+| [RECORRIDO_FINAL.md](RECORRIDO_FINAL.md) | Recorrido final antes de desplegar en Railway: simulación de Railway, guion de la demo con los 3 perfiles, bloqueo de login, celular y veredicto |
+| [evidencias/funcionamiento/](evidencias/funcionamiento/) | 16 capturas de funcionamiento por módulo y perfil (versión 1.3.1) |
 | [CASOS_PRUEBA.md](CASOS_PRUEBA.md) | 85 casos con requisito, precondición, pasos, datos, resultado esperado y obtenido, estado y captura |
 | [DEFECTOS.md](DEFECTOS.md) | 5 defectos y 5 observaciones, con severidad, pasos, captura y tratamiento propuesto |
 | [CHECKLIST.md](CHECKLIST.md) | Las 10 verificaciones de la semana 7, con evidencia |
 | [METRICAS.md](METRICAS.md) | Métricas calculadas frente a sus metas |
-| [evidencias/](evidencias/) | 176 archivos: capturas `AAAA-MM-DD_CP-XX_descripcion.png` y el PDF de la constancia. Las dos de la primera ejecución de CP-48 llevan el sufijo `_ejecucion1` |
+| [evidencias/](evidencias/) | 176 archivos: capturas `CP-XX_descripcion.png` y el PDF de la constancia. Las dos de la primera ejecución de CP-48 llevan el sufijo `_ejecucion1` |
 | [salidas/npm-run-check.txt](salidas/npm-run-check.txt) | Salida completa de `npm run check` |
 | [salidas/npm-test.txt](salidas/npm-test.txt) | Salida completa de `npm test` |
 | [salidas/registro-api.jsonl](salidas/registro-api.jsonl) | Las 146 peticiones HTTP enviadas por QA, con su respuesta |

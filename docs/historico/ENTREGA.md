@@ -1,3 +1,5 @@
+> **Entrega local 1.3.0 del 15/11/2026, reemplazada por la publicación web (CC-08).** Este documento se conserva como histórico: las rutas y pasos que menciona son los de aquella entrega. El producto vigente está en el [README](../../README.md) y en [DESPLIEGUE_RAILWAY.md](../DESPLIEGUE_RAILWAY.md).
+
 # Entrega para compartir
 
 En Windows de 64 bits se puede usar `PASO-ERP-1.3.0-instalar-Windows.zip`, que incluye el asistente, el código editable y los MSI oficiales de Node.js. Comparte el manual de usuario PDF como archivo separado. [Guía del instalador](INSTALADOR_WINDOWS.md).
@@ -5,7 +7,7 @@ En Windows de 64 bits se puede usar `PASO-ERP-1.3.0-instalar-Windows.zip`, que i
 ## Identificación
 
 - Proyecto: PASO ERP académico para una tienda de zapatillas.
-- Versión del código: **1.3.0**.
+- Versión del código: **1.3.1**. Los archivos `PASO-ERP-1.3.0-…zip` de esta guía son los de la entrega del 15 de noviembre de 2026 (1.3.0); la versión 1.3.1 se publica en Railway (`docs/DESPLIEGUE_RAILWAY.md`) y aún no tiene instalador propio.
 - Fecha: **15 de noviembre de 2026**, America/Lima.
 - Archivo: `PASO-ERP-1.3.0-fuente.zip`.
 - Carpeta de primer nivel al extraer: **`PASO-ERP/`**.

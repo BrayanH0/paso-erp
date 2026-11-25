@@ -1,27 +1,37 @@
-# PASO · ERP académico para una tienda de zapatillas
+# PASO · ERP para una tienda de zapatillas
 
-**Código fuente editable · versión 1.3.0.** Abre la carpeta completa en tu editor y ejecuta los comandos desde la terminal. Consulta [la guía de desarrollo](docs/DESARROLLO.md) para modificar el sistema en equipo.
+**PASO es una aplicación web**, versión 1.3.1: se publica en internet con Railway y se usa desde el navegador, sin instalar nada. Es un ERP para una sola tienda: inicio de sesión, tres roles, productos por talla y color, inventario, clientes, proveedores, compras y recepción, ventas, constancias internas, caja y reportes CSV. Se hizo como proyecto académico a partir del alcance de `TareaSemana4.docx` y tomó como referencia funcional Delvet V4; los proyectos Delvet no fueron modificados ni se copiaron sus datos o credenciales.
 
-Sistema web local para una sola tienda. Incluye inicio de sesión, tres roles, productos por talla/color, inventario, clientes, proveedores, compras y recepción, ventas, constancias internas, caja y reportes CSV.
+## Usar PASO en la web
 
-Se tomó como referencia funcional Delvet V4 y como alcance el documento `TareaSemana4.docx`. Los proyectos Delvet no fueron modificados ni se copiaron sus datos o credenciales.
+- **Enlace de la aplicación:** <!-- ENLACE-WEB --> _(se agrega aquí después de desplegar en Railway)_
+- **Publicarla en Railway:** paso a paso, variables y comprobaciones en [docs/DESPLIEGUE_RAILWAY.md](docs/DESPLIEGUE_RAILWAY.md).
+- Un servicio Node.js entrega las pantallas y la API; la base SQLite vive en un volumen de Railway.
 
-**¿Recibiste este proyecto en un ZIP?** Empieza por [LEEME_PRIMERO.md](LEEME_PRIMERO.md), abre [GUIA_RAPIDA.html](GUIA_RAPIDA.html) en tu navegador y consulta la [instalación en otra PC](docs/INSTALACION_OTRA_PC.md). El proyecto se puede extraer en cualquier carpeta propia; no depende de la unidad `D:`.
+### Cuentas de la demostración
 
-Si recibiste el ZIP con `Instalar-PASO-ERP.exe`, usa la [guía del instalador de Windows](docs/INSTALADOR_WINDOWS.md). Este paquete incluye Node.js para equipos que lo necesiten.
+Con la demostración activa (`PASO_DEMO=true`), el inicio de sesión muestra el recuadro **Cuentas de prueba**: sus botones completan los datos y luego se pulsa **Entrar a mi tienda**.
 
-## Iniciar
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Administrador | `admin@paso.pe` | `Admin123!` |
+| Vendedor | `ventas@paso.pe` | `Ventas123!` |
+| Almacén | `almacen@paso.pe` | `Almacen123!` |
 
-Requisito: **Node.js 22.14 o superior con `node:sqlite`**. La versión instalada al desarrollar fue 22.14.0. No requiere instalar paquetes, PostgreSQL, Redis ni un servicio de base de datos.
+Son cuentas ficticias para presentar el sistema. Los botones usan estas contraseñas, así que **se cambian después de la exposición**, junto con apagar `PASO_DEMO` (ver la guía de despliegue). Sin `PASO_DEMO`, el recuadro no aparece.
 
-Abre una terminal PowerShell **dentro de la carpeta donde está `package.json`** y ejecuta:
+## Ejecutar en tu PC (desarrollo y pruebas)
+
+Ejecutarlo en una PC es el **entorno de desarrollo y pruebas**: ahí se programó y se hizo todo el QA (`qa-final/`). No es la forma de publicar el producto.
+
+Requisito: **Node.js 22.14 o superior con `node:sqlite`**. No requiere instalar paquetes, PostgreSQL, Redis ni un servicio de base de datos. Abre la carpeta completa en tu editor, una terminal PowerShell **dentro de la carpeta donde está `package.json`**, y ejecuta:
 
 ```powershell
 npm run diagnostico
 npm start
 ```
 
-Abrir **http://127.0.0.1:3100**. Mantener la terminal abierta; `Ctrl+C` detiene el servidor. La base SQLite se crea automáticamente en el primer inicio, en `data/erp.sqlite`.
+Abrir **http://127.0.0.1:3100**. Mantener la terminal abierta; `Ctrl+C` detiene el servidor. La base SQLite se crea automáticamente en el primer inicio, en `data/erp.sqlite`. En una PC el recuadro de cuentas de prueba aparece solo, con las cuentas de la tabla anterior.
 
 `npm run diagnostico` comprueba Node, SQLite, archivos, permisos y puerto. Si el puerto está ocupado, usa otra terminal dentro del proyecto:
 
@@ -30,17 +40,7 @@ $env:PORT = '3101'
 npm start
 ```
 
-Si PowerShell bloquea `npm.ps1`, puedes iniciar directamente con `node server/server.mjs`, sin cambiar la política de ejecución. La advertencia `ExperimentalWarning: SQLite` de Node 22.14 no impide ejecutar el proyecto.
-
-## Accesos de demostración
-
-| Rol | Correo | Contraseña |
-| --- | --- | --- |
-| Administrador | `admin@paso.pe` | `Admin123!` |
-| Vendedor | `ventas@paso.pe` | `Ventas123!` |
-| Almacén | `almacen@paso.pe` | `Almacen123!` |
-
-Los botones de demostración del login completan los campos. Luego se debe pulsar **Entrar a mi tienda**. Son cuentas ficticias para la presentación local.
+Si PowerShell bloquea `npm.ps1`, puedes iniciar directamente con `node server/server.mjs`, sin cambiar la política de ejecución. La advertencia `ExperimentalWarning: SQLite` de Node no impide ejecutar el proyecto. Para modificar el sistema en equipo, consulta [la guía de desarrollo](docs/DESARROLLO.md).
 
 ## Qué puedes demostrar
 
@@ -60,10 +60,9 @@ Se incluyen 12 variantes, 5 clientes, 3 proveedores, un historial ficticio de ve
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `LEEME_PRIMERO.md` / `GUIA_RAPIDA.html` | Primeros pasos y guía visual para quien recibe el ZIP. |
-| `docs/INSTALACION_OTRA_PC.md` | Instalación detallada, solución de problemas y respaldo. |
+| `docs/DESPLIEGUE_RAILWAY.md` | Publicar en Railway: variables, volumen y comprobaciones. |
 | `docs/FUNCIONALIDADES.md` | Recorrido por los módulos con ejercicio y resultados esperados. |
-| `docs/ENTREGA.md` | Contenido, integridad y generación del ZIP. |
+| `docs/historico/` | Entrega local 1.3.0 del 15/11/2026 (ZIP, instalador de Windows, guía rápida), reemplazada por la publicación web (CC-08). |
 | `docs/DESARROLLO.md` | Cómo editar, ejecutar y verificar cambios en equipo. |
 | `AGENTS.md` | Instrucciones para que Codex continúe el proyecto. |
 | `docs/CONTEXTO.md` | Origen, decisiones y alcance académico. |
@@ -92,6 +91,6 @@ npm run test:entrega
 - Importes guardados en céntimos enteros; moneda PEN. Las pantallas muestran soles.
 - Persistencia en `data/erp.sqlite`; no se usa localStorage como base de datos.
 - Para respaldar, detener el servidor y copiar la carpeta `data/`. No borrar ni reemplazar la base para actualizar el código.
-- Servidor ligado a `127.0.0.1`, destinado a demostración en esta PC. No se ha publicado en internet.
+- En una PC, el servidor escucha solo en `127.0.0.1` (desarrollo y pruebas). En Railway escucha en `0.0.0.0` y la publicación se hace según `docs/DESPLIEGUE_RAILWAY.md`.
 - Constancias sin valor tributario. No incluye SUNAT, comercio electrónico, múltiples tiendas, contabilidad integral, devoluciones automatizadas ni recuperación por correo.
 - Las compras gestionan abastecimiento y recepción. No implementan pagos a proveedores ni cuentas por pagar; un gasto efectivo se registra expresamente en caja.

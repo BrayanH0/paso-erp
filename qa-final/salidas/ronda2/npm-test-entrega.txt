@@ -1,0 +1,14 @@
+
+> paso-erp@1.3.1 test:entrega
+> node scripts/smoke-distribution.mjs
+
+PASO ERP - Prueba de entrega con servidor y base temporales
+
+[OK] Arranque desde una carpeta distinta, con espacios; recursos web completos.
+[OK] Instalacion limpia: 3 roles, 12 variantes, 32 ventas ficticias y compra pendiente.
+[OK] Venta real HTTP, constancia, stock, efectivo e idempotencia.
+[OK] Compra, recepcion unica y ajuste de almacen integrados con el inventario.
+[OK] Egreso, cierre cuadrado y reportes coherentes.
+[OK] Reinicio conserva inventario, cierre y constancia anterior a la edicion del catalogo.
+
+Entrega comprobada. La base habitual del proyecto no se ha modificado.

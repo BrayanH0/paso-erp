@@ -16,6 +16,7 @@ Fuente: sección 1.4 de `TareaSemana4.docx`. Implementación inicial para demost
 | RF10 | Constancia interna | Venta confirmada genera detalle consultable e imprimible, claramente sin valor tributario. El detalle conserva los datos de la operación. | `saleDetail`, modal de constancia |
 | RF11 | Apertura, ingresos/egresos y cierre | Administrador y vendedores con permiso individual pueden consultar y operar caja. Fondo + ventas en efectivo + otros ingresos − egresos = esperado; se guarda contado y diferencia. | Caja, Usuarios y roles, `openCash`, `moveCash`, `closeCash` |
 | RF12 | Reportes | Fechas inclusivas de Lima filtran ventas, productos más vendidos y caja; existencias/mínimos muestran stock actual; CSV exporta vistas. | Reportes, `queries.mjs` |
+| RF13 | Clientes | Administrador y vendedor registran, consultan y editan clientes (nombre obligatorio; documento, teléfono y correo opcionales; el correo debe tener formato válido) y los asocian a una venta; también se puede vender como cliente general. Los clientes no se eliminan. | Clientes, `POST/PUT /api/customers`, modal de venta |
 
 ## Matriz de acceso
 

@@ -1,5 +1,7 @@
 # Lista de verificación de calidad · PASO ERP 1.3.0
 
+> **Ronda 2:** los 5 defectos se corrigieron en la versión 1.3.1 y se verificaron. Ver [RONDA2.md](RONDA2.md). Este archivo conserva el resultado de la ronda 1 tal como se obtuvo.
+
 **Fuente:** tarea de la semana 7, sección 1.3 "Lista de verificación de calidad".
 **Aplicada el:** 17/11/2026 (hora de Lima) · **Por:** QA del proyecto · **Versión:** 1.3.0 (15/11/2026)
 

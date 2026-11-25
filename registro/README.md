@@ -15,4 +15,4 @@ Reglas:
 - Fechas en formato `DD/MM/AAAA` y hora de Lima.
 - No marcar nada como verificado sin la prueba o la evidencia que lo respalde. Si algo no se pudo verificar, se escribe así.
 - Las horas reales son las que de verdad se trabajaron. Si no se midieron, se deja la celda vacía con una nota, no se inventa un número.
-- Las capturas van en `evidencias/` con el nombre `AAAA-MM-DD_descripcion.png`.
+- Las capturas van en `evidencias/` (versión de avance) o en `qa-final/evidencias/` (versión final) con el nombre `descripcion.png` o `CP-XX_descripcion.png`, sin fecha. La fecha de cada caso se anota en su registro.

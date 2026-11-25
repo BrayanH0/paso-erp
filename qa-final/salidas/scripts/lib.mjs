@@ -22,7 +22,7 @@ export async function launch(opts = {}) {
   return { browser, context, page };
 }
 export async function shot(page, cp, desc, opts = {}) {
-  const name = `${today}_${cp}_${desc}.png`;
+  const name = `${cp}_${desc}.png`;
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${EVID}/${name}`, fullPage: opts.full ?? false });
   console.log('SHOT', name);

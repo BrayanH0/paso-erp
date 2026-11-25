@@ -1,11 +1,13 @@
+import { DEMO_ACCOUNTS } from './database.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getSession, verifyPassword, createSession, publicUser, sessionCookie, tokenHash, hashPassword } from './auth.mjs';
-import { AppError, textValue, dateRange } from './validation.mjs';
+import { AppError, LIMITS, textValue, dateRange } from './validation.mjs';
 import * as domain from './domain.mjs';
 import { bootstrap, dashboard, report } from './queries.mjs';
+import { clientAddress } from './env.mjs';
 
 const publicDir = resolve(dirname(fileURLToPath(import.meta.url)),'../public');
 const files = new Set(['index.html','app.js','styles.css','icons.js','favicon.svg']);
@@ -26,7 +28,7 @@ async function readBody(req) {
     return value;
   } catch { throw new AppError('El JSON de la solicitud no es válido.'); }
 }
-export function createApp(db, {secureCookie=false} = {}) {
+export function createApp(db, {secureCookie=false, demo=false, trustProxy=false} = {}) {
   const attempts = new Map();
   const server = createServer(async (req,res) => {
     res.setHeader('X-Content-Type-Options','nosniff');
@@ -47,17 +49,25 @@ export function createApp(db, {secureCookie=false} = {}) {
         return res.end(req.method==='HEAD' ? undefined : content);
       }
       if (req.method === 'GET' && path === '/api/health') return json({ok:true,application:'PASO ERP'});
+      // DEF-06: las cuentas de prueba solo se entregan en modo demo.
+      // H-15: la pantalla toma de aquí sus límites, para que sean los mismos que valida el servidor.
+      if (req.method === 'GET' && path === '/api/limits') return json(LIMITS);
+      if (req.method === 'GET' && path === '/api/config') return json({demo:Boolean(demo),accounts:demo ? DEMO_ACCOUNTS : []});
       if (!['GET','HEAD'].includes(req.method)) {
         const origin = req.headers.origin;
-        if ((origin && new URL(origin).host !== req.headers.host) || req.headers['sec-fetch-site'] === 'cross-site') throw new AppError('Origen de solicitud no permitido.',403);
+        // Un Origin que no es una dirección (por ejemplo "null") se rechaza con 403 en lugar de fallar con 500.
+        let originHost;
+        if (origin) { try { originHost = new URL(origin).host; } catch { throw new AppError('Origen no permitido.',403); } }
+        if ((origin && originHost !== req.headers.host) || req.headers['sec-fetch-site'] === 'cross-site') throw new AppError('Origen de solicitud no permitido.',403);
       }
       if (req.method === 'POST' && path === '/api/auth/login') {
         const body = await readBody(req);
-        const email = textValue(body.email,'Correo',{max:120}).toLowerCase();
+        const email = textValue(body.email,'Correo',{max:LIMITS.text.email}).toLowerCase();
         if (typeof body.password !== 'string' || !body.password.length || body.password.length > 128) throw new AppError('Ingresa una contraseña de hasta 128 caracteres.');
         const password = body.password;
-        const key = `${req.socket.remoteAddress}:${email}`;
-        const ipKey = `ip:${req.socket.remoteAddress}`;
+        const address = clientAddress(req,trustProxy);
+        const key = `${address}:${email}`;
+        const ipKey = `ip:${address}`;
         const time = Date.now();
         for (const [k,v] of attempts) if (v.until < time) attempts.delete(k);
         if ((attempts.get(key)?.count ?? 0) >= 8 || (attempts.get(ipKey)?.count ?? 0) >= 40) throw new AppError('Demasiados intentos. Espera 15 minutos antes de volver a ingresar.',429);
@@ -111,7 +121,7 @@ export function createApp(db, {secureCookie=false} = {}) {
       throw new AppError('Operación no encontrada.',404);
     } catch (error) {
       if (res.headersSent) return res.end();
-      if (error instanceof AppError) return json({error:error.message},error.status);
+      if (error instanceof AppError) return json({error:error.message,...(error.code ? {code:error.code} : {})},error.status);
       if (String(error.message).includes('UNIQUE constraint failed')) return json({error:'Ya existe un registro con ese SKU o correo. Revisa los datos.'},409);
       if (String(error.message).includes('FOREIGN KEY constraint failed')) return json({error:'Uno de los registros relacionados ya no está disponible.'},409);
       console.error('Error de aplicación:',error.message);

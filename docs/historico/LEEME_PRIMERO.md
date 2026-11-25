@@ -1,3 +1,5 @@
+> **Entrega local 1.3.0 del 15/11/2026, reemplazada por la publicación web (CC-08).** Este documento se conserva como histórico: las rutas y pasos que menciona son los de aquella entrega. El producto vigente está en el [README](../../README.md) y en [DESPLIEGUE_RAILWAY.md](../DESPLIEGUE_RAILWAY.md).
+
 # PASO ERP — código fuente editable
 
 Este paquete contiene todo el código de la interfaz y del servidor, pruebas y guías. Abre la carpeta completa en Visual Studio Code u otro editor para modificarlo. Se ejecuta con comandos de consola y no depende de las carpetas de Delvet.

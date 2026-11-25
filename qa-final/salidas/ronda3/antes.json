@@ -1,0 +1,866 @@
+[
+ {
+  "form": "Producto",
+  "field": "SKU",
+  "label": "vacío",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "SKU: ingresa un texto de 1 a 40 caracteres.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "SKU",
+  "label": "con espacios \"NK AF 1\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "SKU",
+  "label": "41 caracteres",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "SKU: ingresa un texto de 1 a 40 caracteres.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Marca",
+  "label": "solo espacios",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Marca: ingresa un texto de 1 a 60 caracteres.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Modelo",
+  "label": "101 caracteres (pantalla permite 120)",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Modelo: ingresa un texto de 1 a 100 caracteres.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Talla",
+  "label": "\"abc\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Talla",
+  "label": "\"-5\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Talla",
+  "label": "\"0\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Talla",
+  "label": "\"40.5\" (media talla válida)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Color",
+  "label": "solo números \"123\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Color",
+  "label": "emoji \"🔥\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Categoría",
+  "label": "fuera de la lista",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Categoría: selecciona una opción válida.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Precio",
+  "label": "0",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Precio: ingresa un importe válido con hasta dos decimales.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Precio",
+  "label": "negativo",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Precio: ingresa un importe válido con hasta dos decimales.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Precio",
+  "label": "3 decimales 10.555",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Precio: ingresa un importe válido con hasta dos decimales.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Precio",
+  "label": "menor que el costo (costo 100, precio 50)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Precio",
+  "label": "S/ 9 999 999",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Precio",
+  "label": "texto \"150\"",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Precio: ingresa un importe válido con hasta dos decimales.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Costo",
+  "label": "negativo",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Costo: ingresa un importe válido con hasta dos decimales.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Stock inicial",
+  "label": "negativo",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Stock inicial: debe ser un entero entre 0 y 100000.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Stock inicial",
+  "label": "decimal 2.5",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Stock inicial: debe ser un entero entre 0 y 100000.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Stock mínimo",
+  "label": "negativo",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Stock mínimo: debe ser un entero entre 0 y 10000.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Variante repetida",
+  "label": "misma marca, modelo, talla y color con otro SKU",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Control",
+  "label": "producto válido",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Ajuste",
+  "field": "Cantidad",
+  "label": "0",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "La cantidad debe ser distinta de cero.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Ajuste",
+  "field": "Cantidad",
+  "label": "decimal 1.5",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Cantidad: debe ser un entero entre -100000 y 100000.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Ajuste",
+  "field": "Cantidad",
+  "label": "+100 000 pares (almacén)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Ajuste",
+  "field": "Motivo",
+  "label": "una letra \"x\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Ajuste",
+  "field": "Motivo",
+  "label": "vacío",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Motivo: ingresa un texto de 1 a 250 caracteres.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Cliente",
+  "field": "Nombre",
+  "label": "vacío",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Nombre: ingresa un texto de 1 a 120 caracteres.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Cliente",
+  "field": "Nombre",
+  "label": "solo números \"12345\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Cliente",
+  "field": "Documento",
+  "label": "letras \"ABCDEFGH\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Cliente",
+  "field": "Documento",
+  "label": "DNI de 5 dígitos",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Cliente",
+  "field": "Documento",
+  "label": "DNI válido (control para la fila siguiente)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Cliente",
+  "field": "Documento",
+  "label": "DNI repetido",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Cliente",
+  "field": "Teléfono",
+  "label": "letras \"abc\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Cliente",
+  "field": "Teléfono",
+  "label": "3 dígitos",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Cliente",
+  "field": "Correo",
+  "label": "sin arroba",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Ingresa un correo electrónico válido.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Cliente",
+  "field": "Correo",
+  "label": "\"a@b\" sin dominio",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Ingresa un correo electrónico válido.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Cliente",
+  "field": "Control",
+  "label": "solo nombre (opcionales vacíos)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Proveedor",
+  "field": "RUC",
+  "label": "5 dígitos",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Proveedor",
+  "field": "Contacto",
+  "label": "101 caracteres (pantalla permite 120)",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Contacto: ingresa un texto de 1 a 100 caracteres.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Usuario",
+  "field": "Contraseña",
+  "label": "solo números \"12345678\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Usuario",
+  "field": "Contraseña",
+  "label": "solo espacios (8)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Usuario",
+  "field": "Contraseña",
+  "label": "7 caracteres",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "La contraseña debe tener entre 8 y 128 caracteres.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Usuario",
+  "field": "Nombre",
+  "label": "solo números",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Usuario",
+  "field": "Rol",
+  "label": "inexistente \"root\"",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Rol: selecciona una opción válida.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Usuario",
+  "field": "Control",
+  "label": "usuario válido",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Compra",
+  "field": "Proveedor",
+  "label": "vacío",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Proveedor: debe ser un entero entre 1 y 1000000.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Compra",
+  "field": "Cantidad",
+  "label": "0",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Cantidad: debe ser un entero entre 1 y 10000.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Compra",
+  "field": "Costo unitario",
+  "label": "S/ 9 999 999",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Compra",
+  "field": "Observación",
+  "label": "251 caracteres",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Observación: ingresa un texto de 1 a 250 caracteres.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Caja",
+  "field": "Fondo inicial",
+  "label": "segunda apertura",
+  "esperado": "rechazar",
+  "status": 409,
+  "mensaje": "Ya hay una caja abierta.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Caja",
+  "field": "Importe",
+  "label": "ingreso de S/ 9 999 999",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Caja",
+  "field": "Motivo",
+  "label": "una letra \"x\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Caja",
+  "field": "Importe",
+  "label": "0",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Importe: ingresa un importe válido con hasta dos decimales.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Caja",
+  "field": "Tipo",
+  "label": "inexistente",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "Tipo de movimiento: selecciona una opción válida.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Venta",
+  "field": "Fecha",
+  "label": "enviar created_at = 01/01/2020 por la API",
+  "esperado": "ignorar y usar la fecha actual",
+  "status": 201,
+  "mensaje": "fecha guardada: 2026-11-25T17:56:51.009Z",
+  "resultado": "OK"
+ },
+ {
+  "form": "Compra",
+  "field": "Fecha",
+  "label": "enviar created_at = 01/01/2020 por la API",
+  "esperado": "ignorar y usar la fecha actual",
+  "status": 201,
+  "mensaje": "fecha guardada: 2026-11-25T17:56:51.017Z",
+  "resultado": "OK"
+ },
+ {
+  "form": "Reportes",
+  "field": "Rango",
+  "label": "desde > hasta",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "La fecha inicial debe ser anterior o igual a la final.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Reportes",
+  "field": "Rango",
+  "label": "fecha inexistente 2026-02-30",
+  "esperado": "rechazar",
+  "status": 400,
+  "mensaje": "El rango de fechas no es válido.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Reportes",
+  "field": "Rango",
+  "label": "50 años (2000–2050)",
+  "esperado": "rechazar",
+  "status": 200,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Ajuste",
+  "field": "Cantidad",
+  "label": "+201 pares (almacén, tope 200)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Ajuste",
+  "field": "Cantidad",
+  "label": "+200 pares (almacén, tope exacto)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Ajuste",
+  "field": "Cantidad",
+  "label": "+2001 pares (administrador, tope 2000)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Ajuste",
+  "field": "Cantidad",
+  "label": "+2000 pares (administrador, tope exacto)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Talla",
+  "label": "\"14.5\" (menor que 15)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Talla",
+  "label": "\"50.5\" (mayor que 50)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Precio",
+  "label": "menor que el costo (costo 100, precio 50)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Precio",
+  "label": "igual al costo (permitido)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Precio",
+  "label": "S/ 20 000,01 (tope 20 000)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Costo",
+  "label": "S/ 20 000,01 (tope 20 000)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Stock inicial",
+  "label": "2001 pares (tope 2000)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "Variante",
+  "label": "primera variante del par (control)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Variante",
+  "label": "misma marca, modelo, talla y color con otro SKU",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Producto",
+  "field": "SKU",
+  "label": "repetido (mensaje debe nombrar el SKU)",
+  "esperado": "rechazar",
+  "status": 409,
+  "mensaje": "Ya existe un registro con ese SKU o correo. Revisa los datos.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Producto",
+  "field": "Control",
+  "label": "producto para probar compras (costo 100, precio 150)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Compra",
+  "field": "Costo unitario",
+  "label": "mayor que el precio vigente (D1)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Compra",
+  "field": "Costo unitario",
+  "label": "menor o igual al precio vigente (D1)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Compra",
+  "field": "Costo unitario",
+  "label": "S/ 20 000,01 (tope 20 000)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Cliente",
+  "field": "Documento",
+  "label": "RUC que empieza con 30",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Cliente",
+  "field": "Teléfono",
+  "label": "16 dígitos",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Proveedor",
+  "field": "Documento",
+  "label": "RUC que empieza con 30",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Proveedor",
+  "field": "Documento",
+  "label": "DNI válido de 8 dígitos (permitido)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Proveedor",
+  "field": "Documento",
+  "label": "DNI repetido entre proveedores",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Proveedor",
+  "field": "Documento",
+  "label": "RUC válido que empieza con 20 (control)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Usuario",
+  "field": "Contraseña",
+  "label": "solo letras \"abcdefgh\"",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Usuario",
+  "field": "Correo",
+  "label": "repetido (mensaje debe nombrar el correo)",
+  "esperado": "rechazar",
+  "status": 409,
+  "mensaje": "Ya existe un registro con ese SKU o correo. Revisa los datos.",
+  "resultado": "OK"
+ },
+ {
+  "form": "Caja",
+  "field": "Importe",
+  "label": "vendedor S/ 2 000,01 (tope 2 000)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Caja",
+  "field": "Importe",
+  "label": "vendedor S/ 2 000 (tope exacto)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Caja",
+  "field": "Importe",
+  "label": "administrador S/ 20 000,01 (tope 20 000)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Caja",
+  "field": "Importe",
+  "label": "administrador S/ 20 000 (tope exacto)",
+  "esperado": "aceptar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Reportes",
+  "field": "Rango",
+  "label": "3 años y un día",
+  "esperado": "rechazar",
+  "status": 200,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Reportes",
+  "field": "Rango",
+  "label": "3 años exactos (permitido)",
+  "esperado": "aceptar",
+  "status": 200,
+  "mensaje": "",
+  "resultado": "OK"
+ },
+ {
+  "form": "Caja",
+  "field": "Fondo inicial",
+  "label": "S/ 10 000,01 (tope 10 000)",
+  "esperado": "rechazar",
+  "status": 201,
+  "mensaje": "",
+  "resultado": "REVISAR"
+ },
+ {
+  "form": "Caja",
+  "field": "Fondo inicial",
+  "label": "S/ 10 000 (tope exacto)",
+  "esperado": "aceptar",
+  "status": 409,
+  "mensaje": "Ya hay una caja abierta.",
+  "resultado": "REVISAR"
+ }
+]

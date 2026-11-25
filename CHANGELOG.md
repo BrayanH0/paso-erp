@@ -2,6 +2,58 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones según [SemVer](https://semver.org/lang/es/).
 
+## [1.3.1]
+
+Corrección de los defectos de la ronda 1 de QA y preparación para publicar en la web.
+
+### Documentación
+- El README presenta la web (Railway) como producto y la ejecución local como entorno de desarrollo y pruebas; la entrega local 1.3.0 (ZIP, instalador, guía rápida) pasa a `docs/historico/` (CC-13).
+
+### Corregido
+- Carrito, inventario, productos, recepción y ajuste dicen "1 par" y "N pares"; el tope de ajuste de inventario muestra el mensaje propio de PASO en lugar del texto del navegador (H-F2).
+- DEF-01: si el precio cambia con el carrito abierto, la venta no se registra y se muestra el total nuevo para confirmar de nuevo.
+- DEF-02: los egresos se exportan como número en el CSV de caja.
+- DEF-03: contraste de textos de al menos 4,5:1.
+- DEF-04: no se recibe mercadería de una variante desactivada.
+- DEF-05: los CSV exportan la fecha y hora de Lima.
+
+### Seguridad
+- DEF-06: las cuentas de prueba solo se muestran en modo demo (`PASO_DEMO`). Activo en una PC local y apagado en Railway; `public/app.js` ya no contiene contraseñas.
+
+### Agregado
+- Despliegue en Railway (`docs/DESPLIEGUE_RAILWAY.md`). En Railway el servidor escucha en `0.0.0.0`; en una PC local sigue escuchando solo en `127.0.0.1`.
+- 6 pruebas automáticas nuevas (`tests/remediacion.test.mjs`).
+
+### Validaciones de la ronda 3 de QA (H-04 a H-15, CC-10)
+- Producto: talla de 15 a 50 con medias tallas; SKU sin espacios; color con letras; no se repite marca, modelo, talla y color con otro SKU; precio igual o mayor que el costo; precio, costo y costo de compra hasta S/ 20 000; stock inicial hasta 2 000.
+- Compras: se rechaza una compra cuyo costo unitario supera el precio de venta vigente (también al recibirla).
+- Inventario y caja: ajuste hasta 200 pares (almacén) o 2 000 (administrador); fondo de apertura hasta S/ 10 000; movimiento manual hasta S/ 2 000 (vendedor) o S/ 20 000 (administrador); motivo de al menos 5 caracteres.
+- Clientes y proveedores: documento opcional pero válido (DNI, RUC o carné) y sin repetirse; teléfono de 7 a 15 dígitos; nombre con letras.
+- Usuarios: contraseña de 8 o más con letra y número; nombre con letras.
+- Reportes: rango máximo de 3 años.
+- Mensajes: un SKU, correo o documento repetido dice qué campo falla; una variante inactiva ya no se informa como "stock insuficiente".
+- Pantalla: los campos usan los mismos límites que el servidor (`/api/limits`) y el aviso nombra el campo que falla.
+- Limitación conocida: no se aplica la regla de SUNAT de DNI obligatorio en boletas mayores a S/ 700 (PASO emite una constancia interna).
+- Pruebas automáticas nuevas: `tests/validaciones.test.mjs`, `tests/validaciones-api.test.mjs`, `tests/validaciones-pantalla.test.mjs`.
+
+### Revisión de código del PR #4 (CC-11)
+- Login: con `TRUST_PROXY=true` el bloqueo de intentos usa la IP real del visitante (`X-Real-IP`). `PASO_DEMO` acepta `1` y `true`.
+- Compras: el aviso de recepción no muestra el costo a quien no es administrador.
+- Venta: el cambio de precio responde con el código `PRICE_CHANGED` y la pantalla ya no busca texto en el error.
+- Duplicados de variante y de documento sin distinguir mayúsculas ni tildes.
+- Pantalla: patrón de talla de 15 a 50, aviso según el tipo de error y textos de ayuda desde los límites del servidor.
+- Documentación en 1.3.1; `docs/DESPLIEGUE_RAILWAY.md` con las variables de la demostración (`DB_PATH`, `COOKIE_SECURE`, `TRUST_PROXY`, `PASO_DEMO`).
+- Riesgos aceptados: cuentas de prueba con contraseñas conocidas (proyecto académico), datos de bases anteriores sin migrar, y `X-Real-IP` sin garantía de la documentación de Railway.
+
+### Revisión de código, segunda pasada
+- En Railway (`RAILWAY_ENVIRONMENT` definido), `TRUST_PROXY` y `COOKIE_SECURE` quedan activos por defecto; `false` o `0` explícitos los apagan. Fuera de Railway no cambia nada.
+- Una cabecera `Origin` mal formada (por ejemplo `null`) responde 403 "Origen no permitido." en lugar de 500.
+- Omitidos como menores: `expected_total` opcional, búsqueda de duplicados en JS y tamaño del PR.
+
+### Pruebas
+- `npm test`: 29/29. Ronda 2 de QA en `qa-final/RONDA2.md`: 83/83 casos aprobados.
+- Ronda 3 de QA (`qa-final/RONDA3.md`): `npm test` 77/77 (48 nuevas); matriz de validaciones 96/96 (antes 50/96); regresión 83/83 casos.
+
 ## [1.3.0-final] · 15/11/2026
 
 Versión final del proyecto, entregada por César. Se desarrolló a partir de la base 1.2.0, en paralelo con la versión de avance 1.3.0 de este repositorio, por lo que no incluye sus cambios. Es la versión que se entrega y la que se probó en `qa-final/`.

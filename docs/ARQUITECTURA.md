@@ -119,4 +119,4 @@ Entrega local en esta PC. No se creó un Site alojado ni se publicaron bases o c
 
 Las rutas se resuelven desde los módulos, no desde la letra de disco de origen. La carpeta extraída puede cambiar de ubicación. Para usar npm, abrir una terminal en la carpeta que contiene `package.json`: `npm start` inicia el servidor y `npm run dev` activa el seguimiento de cambios. Se distribuye código fuente editable con una guía de desarrollo para colaborar.
 
-El ZIP incluye una carpeta `PASO-ERP/`, documentación de instalación y funcionalidad, una guía HTML autónoma y el documento académico original. Solo lleva `data/README.md`; la base se genera en destino, conservando la de la PC original. El empaquetador añade un manifiesto por archivo y un hash del ZIP. Ver `ENTREGA.md`.
+(Entrega 1.3.0, histórica; ver `docs/historico/`.) El ZIP incluye una carpeta `PASO-ERP/`, documentación de instalación y funcionalidad, una guía HTML autónoma y el documento académico original. Solo lleva `data/README.md`; la base se genera en destino, conservando la de la PC original. El empaquetador añade un manifiesto por archivo y un hash del ZIP. Ver `ENTREGA.md`.

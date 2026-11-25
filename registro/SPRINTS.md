@@ -1,5 +1,7 @@
 # Sprints
 
+> **Nota (25/11/2026):** este archivo corresponde a la planificación de la versión de avance (07/11/2026), con sprints de una semana y una sustentación prevista para el 06/12/2026. Desde CC-07 la versión del proyecto es la final, y la planificación oficial del proyecto (sprints de dos semanas, cierre en noviembre) es la del informe final. Se conserva como historial.
+
 Duración: 1 semana por sprint, por el tiempo que queda hasta la sustentación (06/12/2026).
 
 ## Sprint 1 · 07/11/2026 a 13/11/2026
