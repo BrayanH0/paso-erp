@@ -1,6 +1,6 @@
 # Instalación en otra PC
 
-Versión de entrega: **1.3.0**, preparada el **15 de noviembre de 2026**. Se distribuye código fuente editable; el arranque y las verificaciones se realizan desde consola.
+Versión de entrega: **1.3.1** (la entrega anterior, del **15 de noviembre de 2026**, fue la 1.3.0). Se distribuye código fuente editable; el arranque y las verificaciones se realizan desde consola.
 
 ## 1. Requisitos
 

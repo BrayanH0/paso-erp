@@ -5,7 +5,7 @@ En Windows de 64 bits se puede usar `PASO-ERP-1.3.0-instalar-Windows.zip`, que i
 ## Identificación
 
 - Proyecto: PASO ERP académico para una tienda de zapatillas.
-- Versión del código: **1.3.0**.
+- Versión del código: **1.3.1**. Los archivos `PASO-ERP-1.3.0-…zip` de esta guía son los de la entrega del 15 de noviembre de 2026 (1.3.0); la versión 1.3.1 se publica en Railway (`docs/DESPLIEGUE_RAILWAY.md`) y aún no tiene instalador propio.
 - Fecha: **15 de noviembre de 2026**, America/Lima.
 - Archivo: `PASO-ERP-1.3.0-fuente.zip`.
 - Carpeta de primer nivel al extraer: **`PASO-ERP/`**.

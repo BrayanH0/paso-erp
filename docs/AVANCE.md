@@ -7,6 +7,15 @@
 - Desde la instalación de prueba pasaron el diagnóstico, la sintaxis, las **23 pruebas** y la integración con reinicio. La PC de prueba ya tenía Node compatible. La instalación del MSI en una PC sin Node queda por comprobar.
 - Se preparó un manual PDF separado de 16 páginas. Las capturas se obtuvieron en Chrome con una base aislada y un ejercicio de 5 pares iniciales, compra y recepción de 3, venta de 2 en efectivo, cierre de caja y ajuste de 1. También se verificaron una constancia PDF y la descarga CSV.
 
+## Versión 1.3.1 — 25 de noviembre de 2026 (Lima)
+
+- Corrección de los defectos DEF-01 a DEF-06 de la ronda 1 de QA (aviso si cambia el precio, CSV, contraste, recepción de variantes desactivadas, fechas de Lima y cuentas de prueba solo en modo demo). Ver `qa-final/RONDA2.md`.
+- Despliegue en Railway: el servidor escucha en `0.0.0.0` en Railway, la base SQLite va en un volumen y el bloqueo de intentos de acceso usa la IP real con `TRUST_PROXY=true`. Ver `docs/DESPLIEGUE_RAILWAY.md`.
+- Ronda 3 de QA (H-04 a H-15): validaciones de talla, SKU, color, precio y costo, topes de caja e inventario, documentos, teléfonos y contraseñas, con los mismos límites en la pantalla (`/api/limits`). Ver `qa-final/RONDA3.md` y CC-10.
+- Revisión de código del PR #4 (puntos A a M, CC-11): aviso de recepción según el rol, código `PRICE_CHANGED`, duplicados sin distinguir mayúsculas ni tildes, patrón de talla y avisos de formulario. Los riesgos aceptados están en `qa-final/RONDA3.md`.
+- Pruebas: `npm test`, matriz de validaciones y regresión de 83 casos en `qa-final/`.
+- Las instrucciones de instalación local y los archivos `PASO-ERP-1.3.0-…zip` siguen siendo los de la entrega del 15 de noviembre (sección siguiente); la versión 1.3.1 aún no tiene instalador propio.
+
 ## Entrega local 1.3.0 — 15 de noviembre de 2026 (Lima)
 
 - La constancia y el historial conservan los datos guardados al confirmar una venta. Los cambios de cliente, vendedor o variante se aplican a las siguientes operaciones.

@@ -1,6 +1,6 @@
 # PASO · ERP académico para una tienda de zapatillas
 
-**Código fuente editable · versión 1.3.0.** Abre la carpeta completa en tu editor y ejecuta los comandos desde la terminal. Consulta [la guía de desarrollo](docs/DESARROLLO.md) para modificar el sistema en equipo.
+**Código fuente editable · versión 1.3.1.** Abre la carpeta completa en tu editor y ejecuta los comandos desde la terminal. Consulta [la guía de desarrollo](docs/DESARROLLO.md) para modificar el sistema en equipo.
 
 Sistema web local para una sola tienda. Incluye inicio de sesión, tres roles, productos por talla/color, inventario, clientes, proveedores, compras y recepción, ventas, constancias internas, caja y reportes CSV.
 
