@@ -205,8 +205,13 @@ describe('ERP académico: integración HTTP, permisos y operaciones',()=>{
     assert.equal((await request('/users/1',{cookie,method:'PUT',body:{name:'Admin',email:'admin@paso.pe',role:'seller',active:0}})).status,400);
   });
   it('mantiene coherentes reportes y existencias y valida las fechas',async()=>{
-    const cookie=await login();const result=await request('/reports?from=2024-01-01&to=2026-12-31',{cookie});
+    const cookie=await login();
+    // M: el rango sale de la fecha actual (un rango fijo quedaría vacío con el tiempo y la prueba pasaría sin comprobar nada).
+    const day=offset=>new Date(Date.now()+offset*86400000).toISOString().slice(0,10);
+    const range=`from=${day(-999)}&to=${day(1)}`;
+    const result=await request(`/reports?${range}`,{cookie});
     assert.equal(result.status,200);const r=result.body;
+    assert.ok(r.totals.count>0,'el rango de la prueba no contiene ventas: la prueba no comprobaría nada');
     assert.equal(r.totals.sales,r.payments.reduce((s,i)=>s+i.total,0));assert.equal(r.totals.sales,r.top.reduce((s,i)=>s+i.revenue,0));
     assert.equal(r.totals.count,r.sales.length);
     for(const p of db.prepare('SELECT * FROM products').all())assert.equal(p.stock,db.prepare('SELECT SUM(quantity) AS n FROM stock_movements WHERE product_id=?').get(p.id).n);
