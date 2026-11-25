@@ -41,9 +41,14 @@ Corrección de los defectos de la ronda 1 de QA y preparación para publicar en 
 - Documentación en 1.3.1; `docs/DESPLIEGUE_RAILWAY.md` con las variables de la demostración (`DB_PATH`, `COOKIE_SECURE`, `TRUST_PROXY`, `PASO_DEMO`).
 - Riesgos aceptados: cuentas de prueba con contraseñas conocidas (proyecto académico), datos de bases anteriores sin migrar, y `X-Real-IP` sin garantía de la documentación de Railway.
 
+### Revisión de código, segunda pasada
+- En Railway (`RAILWAY_ENVIRONMENT` definido), `TRUST_PROXY` y `COOKIE_SECURE` quedan activos por defecto; `false` o `0` explícitos los apagan. Fuera de Railway no cambia nada.
+- Una cabecera `Origin` mal formada (por ejemplo `null`) responde 403 "Origen no permitido." en lugar de 500.
+- Omitidos como menores: `expected_total` opcional, búsqueda de duplicados en JS y tamaño del PR.
+
 ### Pruebas
 - `npm test`: 29/29. Ronda 2 de QA en `qa-final/RONDA2.md`: 83/83 casos aprobados.
-- Ronda 3 de QA (`qa-final/RONDA3.md`): `npm test` 71/71 (42 nuevas); matriz de validaciones 96/96 (antes 50/96); regresión 83/83 casos.
+- Ronda 3 de QA (`qa-final/RONDA3.md`): `npm test` 77/77 (48 nuevas); matriz de validaciones 96/96 (antes 50/96); regresión 83/83 casos.
 
 ## [1.3.0-final] · 15/11/2026
 

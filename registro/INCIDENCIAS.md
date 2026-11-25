@@ -85,6 +85,11 @@ Origen de los hallazgos IDs C*, A*, M* y B*: `docs/PRUEBAS_DESTRUCTIVAS.md` (05/
 | CR-K | 25/11/2026 | Menor | Límites y textos de ayuda escritos a mano. | Valores repetidos fuera de `LIMITS`. | Salen de `LIMITS`. | `tests/ronda4.test.mjs` (K) | Cerrada | 25/11/2026 |
 | CR-L | 25/11/2026 | Menor | `boot()` pide tres recursos en serie. | Mejora de rendimiento sin impacto funcional. | Omitido por decisión del coordinador. | — | Omitida | — |
 | CR-M | 25/11/2026 | Menor | La prueba de reportes usaba un rango fijo y desde 2027 pasaría vacía. | Fechas fijas en la prueba. | Rango calculado desde la fecha actual y exigencia de que haya ventas. | `tests/erp.test.mjs` (reportes) | Cerrada | 25/11/2026 |
+| CR-N | 25/11/2026 | Media (revisión de código, segunda pasada) | En Railway, olvidar `TRUST_PROXY` o `COOKIE_SECURE` dejaba el bloqueo de login global y la cookie sin la marca de HTTPS. | Las dos dependían de variables que debían definirse a mano. | Con `RAILWAY_ENVIRONMENT` definido quedan activas por defecto; una variable explícita `false` o `0` las apaga. Fuera de Railway todo igual. `docs/DESPLIEGUE_RAILWAY.md` actualizado. | `tests/ronda5.test.mjs` (valores por defecto) | Cerrada | 25/11/2026 |
+| CR-O | 25/11/2026 | Media | Una cabecera `Origin` que no es una dirección (por ejemplo `null`) hacía fallar la comprobación con error 500. | `new URL(origin)` lanzaba una excepción sin controlar. | Se responde 403 "Origen no permitido." | `tests/ronda5.test.mjs` (Origin) | Cerrada | 25/11/2026 |
+| CR-P | 25/11/2026 | Menor | `expected_total` es opcional en la venta; una llamada directa a la API sin él cobra al precio nuevo. | Se mantuvo opcional por compatibilidad: la pantalla siempre lo envía. | Sin cambio: omitido por decisión del coordinador. | — | Aceptada | — |
+| CR-Q | 25/11/2026 | Menor | La búsqueda de variantes y documentos repetidos se hace en JS sobre todas las filas. | Necesario para comparar sin distinguir tildes. | Sin cambio: con el tamaño de una tienda es irrelevante; omitido por decisión del coordinador. | — | Aceptada | — |
+| CR-R | 25/11/2026 | Menor | El PR #4 es grande (cerca de 300 archivos), lo que dificulta revisarlo completo. | Incluye capturas, resultados de QA y scripts. | Sin cambio: omitido por decisión del coordinador. | — | Aceptada | — |
 
 Notas:
 

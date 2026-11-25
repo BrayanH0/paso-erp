@@ -11,7 +11,7 @@ Tipos: **SIS** = falla o mejora del sistema · **SCR** = problema del script de 
 | Matriz original: 61 validaciones | 36 correctas, 25 por revisar | **61 de 61 correctas** |
 | Matriz ampliada (61 + 35 filas nuevas: topes por rol, par repetido, compra con costo mayor al precio, etc.) | 50 correctas, 46 por revisar | **96 de 96 correctas** |
 | Casos de la regresión (CP-01 a CP-83) | 83 de 83 | **83 de 83** (CP-84 y CP-85 siguen sin poder ejecutarse: papel y lector de pantalla) |
-| Pruebas automáticas (`npm test`) | 29 de 29 | **71 de 71** (42 nuevas) |
+| Pruebas automáticas (`npm test`) | 29 de 29 | **77 de 77** (48 nuevas) |
 | `npm run check` y `npm run test:entrega` | Correctos | Correctos |
 
 ## Hallazgos
@@ -49,7 +49,7 @@ Tipos: **SIS** = falla o mejora del sistema · **SCR** = problema del script de 
 
 1. **Matriz de validaciones:** `salidas/ronda3/validaciones.mjs` (61 filas originales y 35 nuevas). Resultado "antes" en `salidas/ronda3/antes.json` y "después" en `despues.json`. Cada fila indica si el servidor debía aceptar o rechazar. Las filas de control (datos válidos) deben aceptarse, para comprobar que las reglas no bloquean lo correcto.
 2. **Regresión de los 83 casos:** se repitieron los scripts de la ronda 1 (80 casos) y de la ronda 2 (10 casos, entre ellos CP-48, CP-71 y CP-74) sobre una base temporal nueva y un servidor con el código actual. Resultados en `salidas/ronda3/regresion-ronda1-resultados.json` y `regresion-ronda2-resultados.json`: 83 de 83 casos aprobados. OBS-01 sigue siendo la misma observación de antes.
-3. **Pruebas automáticas:** `salidas/ronda3/npm-test.txt` (71 de 71), `npm-run-check.txt` y `npm-test-entrega.txt`.
+3. **Pruebas automáticas:** `salidas/ronda3/npm-test.txt` (77 de 77), `npm-run-check.txt` y `npm-test-entrega.txt`.
 4. **Pantalla:** capturas en `evidencias/ronda3/` (talla "abc" con aviso por campo y motivo corto en caja). El campo Modelo corta en 100 caracteres.
 
 ### Cambios hechos a las pruebas y scripts
@@ -81,6 +81,20 @@ Después de la ronda 3 se hizo una revisión de código del PR #4 completo (`/co
 | M | La prueba de reportes usaba el rango fijo 2024-01-01 a 2026-12-31 y desde 2027 pasaría vacía. | El rango se calcula desde la fecha actual y la prueba exige que haya ventas. Se comprobó que falla con un rango sin ventas. | Cerrada | `tests/erp.test.mjs` (reportes) |
 
 Resultado tras las correcciones: `npm test` 71 de 71, matriz de validaciones 96 de 96 y regresión de los 83 casos (ver `salidas/ronda3/`). Los nombres de archivo de entrega (`PASO-ERP-<versión>-fuente.zip`, `PASO-ERP-<versión>-instalar-Windows.zip`) los arman `scripts/crear-entrega.ps1` y `scripts/crear-instalador.ps1` a partir de la versión de `package.json`: la próxima vez que se generen saldrán con 1.3.1 sin cambiar nada.
+
+### Revisión de código, segunda pasada
+
+| Punto | Problema | Decisión | Estado | Prueba |
+| --- | --- | --- | --- | --- |
+| CR-N | En Railway, olvidar `TRUST_PROXY` o `COOKIE_SECURE` dejaba el bloqueo de login global y la cookie sin HTTPS. | Con `RAILWAY_ENVIRONMENT` definido quedan activas por defecto; `false` o `0` explícitos las apagan. Fuera de Railway todo igual. | Cerrada | `tests/ronda5.test.mjs` |
+| CR-O | Un `Origin` mal formado (por ejemplo `null`) respondía 500. | Responde 403 "Origen no permitido." | Cerrada | `tests/ronda5.test.mjs` |
+| CR-P | `expected_total` es opcional en la venta. | **Omitido (menor).** La pantalla siempre lo envía. | Aceptada | — |
+| CR-Q | Los duplicados se buscan en JS sobre todas las filas. | **Omitido (menor).** Irrelevante con el tamaño de una tienda. | Aceptada | — |
+| CR-R | El PR #4 es grande. | **Omitido (menor).** | Aceptada | — |
+
+Riesgos que el coordinador ya había aceptado y siguen sin cambio: contraseñas de las cuentas de prueba (A), modo demo fuera de Railway (B), datos de bases anteriores (D) y recepción de compras por el almacén (E).
+
+Resultado: `npm test` 77 de 77, matriz de validaciones 96 de 96 y regresión de los 83 casos (ver `salidas/ronda3/`).
 
 ## Limitaciones conocidas
 

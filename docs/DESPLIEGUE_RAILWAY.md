@@ -18,11 +18,11 @@ Guía para publicar PASO ERP en la web con Railway. El sistema es un único serv
    | Variable | Valor | Para qué |
    | --- | --- | --- |
    | `DB_PATH` | `/data/erp.sqlite` | Guardar la base en el volumen |
-   | `COOKIE_SECURE` | `true` | La cookie de sesión solo viaja por HTTPS |
+   | `COOKIE_SECURE` | `true` (recomendada) | La cookie de sesión solo viaja por HTTPS. **En Railway ya está activa por defecto**; no es grave olvidarla. Una variable explícita `false` o `0` la apaga |
    | `PASO_DEMO` | `true` para la demostración en clase | Muestra el recuadro de cuentas de prueba en el inicio para presentar. Sin esta variable (o con `false`) el recuadro se oculta. Acepta `true` o `1` |
-   | `TRUST_PROXY` | `true` | El bloqueo de intentos de acceso usa la IP real del visitante, que Railway entrega en `X-Real-IP`. Sin esta variable todos los visitantes comparten la IP del proxy y 8 intentos fallidos bloquean a todos durante 15 minutos |
+   | `TRUST_PROXY` | `true` (recomendada) | El bloqueo de intentos de acceso usa la IP real del visitante, que Railway entrega en `X-Real-IP`. **En Railway ya está activa por defecto**; no es grave olvidarla. Una variable explícita `false` o `0` la apaga, y entonces todos los visitantes comparten la IP del proxy y 8 intentos fallidos bloquean a todos durante 15 minutos. Fuera de Railway está apagada salvo que se active |
 
-   **Variables para la demostración en clase:** `DB_PATH=/data/erp.sqlite`, `COOKIE_SECURE=true`, `TRUST_PROXY=true` y `PASO_DEMO=true`.
+   **Variables para la demostración en clase:** `DB_PATH=/data/erp.sqlite`, `COOKIE_SECURE=true`, `TRUST_PROXY=true` y `PASO_DEMO=true`. Las dos primeras de seguridad se recomiendan aunque Railway ya las active por defecto (se detecta Railway por la variable `RAILWAY_ENVIRONMENT`, que Railway define sola).
 
    Riesgo aceptado (proyecto académico): Railway documenta `X-Real-IP` como la IP del cliente, pero no aclara si reemplaza un valor enviado por el visitante. Si no lo hiciera, alguien podría cambiar esa cabecera para esquivar el bloqueo de intentos. Con `PASO_DEMO=true` las contraseñas de prueba son públicas; en una publicación real se apagaría el modo demo y se crearía el administrador por variables secretas.
 
