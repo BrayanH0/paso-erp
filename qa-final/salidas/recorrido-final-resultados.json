@@ -1,0 +1,351 @@
+{
+  "total": 37,
+  "fallaron": 0,
+  "erroresDePagina": [],
+  "erroresDeConsola": [
+    "null: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "admin: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "admin: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "admin: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "seller: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "seller: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "warehouse: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "admin: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "null: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "pasos": [
+    {
+      "id": "R-01",
+      "perfil": "Todos",
+      "paso": "Abrir el inicio con PASO_DEMO=true",
+      "esperado": "Se ve el recuadro CUENTAS DE PRUEBA con Administrador, Vendedor y Almacén",
+      "obtenido": "CUENTAS DE PRUEBA Administrador Vendedor Almacén Selecciona un rol para completar sus datos de acceso.",
+      "resultado": "pasó",
+      "captura": "R-01_inicio-con-cuentas-de-prueba.png"
+    },
+    {
+      "id": "R-02",
+      "perfil": "Administrador",
+      "paso": "Entrar con el botón Administrador y ver el resumen",
+      "esperado": "Resumen con ventas, productos y alertas de stock",
+      "obtenido": "12 variantes, 32 ventas, 3 por reponer",
+      "resultado": "pasó",
+      "captura": "R-02_admin-resumen.png"
+    },
+    {
+      "id": "R-04",
+      "perfil": "Administrador",
+      "paso": "Producto con talla \"abc\"",
+      "esperado": "Se rechaza con un mensaje que diga qué talla es válida",
+      "obtenido": "Talla: De 15 a 50; se permiten medias tallas, ej. 40.5. | size: Haz coincidir el formato solicitado.",
+      "resultado": "pasó",
+      "captura": "R-04_admin-talla-abc-rechazada.png"
+    },
+    {
+      "id": "R-05",
+      "perfil": "Administrador",
+      "paso": "Producto con precio S/ 80 y costo S/ 100",
+      "esperado": "Se rechaza: el precio no puede ser menor que el costo",
+      "obtenido": "Precio: debe ser igual o mayor que el costo (S/ 100.00).",
+      "resultado": "pasó",
+      "captura": "R-05_admin-precio-bajo-el-costo-rechazado.png"
+    },
+    {
+      "id": "R-06",
+      "perfil": "Administrador",
+      "paso": "Producto con datos válidos",
+      "esperado": "Se crea con 10 pares y aparece en la lista",
+      "obtenido": "creado, stock 10, precio 180",
+      "resultado": "pasó",
+      "captura": "R-06_admin-producto-creado.png"
+    },
+    {
+      "id": "R-07",
+      "perfil": "Administrador",
+      "paso": "Cambiar el precio del producto a S/ 195",
+      "esperado": "El precio queda en S/ 195.00",
+      "obtenido": "precio 195",
+      "resultado": "pasó",
+      "captura": "R-07_admin-precio-cambiado.png"
+    },
+    {
+      "id": "R-08",
+      "perfil": "Administrador",
+      "paso": "Compra con costo unitario S/ 500 (mayor que el precio S/ 195)",
+      "esperado": "Se rechaza e indica qué precio subir",
+      "obtenido": "Costo unitario: S/ 500.00 es mayor que el precio de venta vigente de Gazelle Final, talla 41 (S/ 195.00). Sube primero el precio de venta de esa variante.",
+      "resultado": "pasó",
+      "captura": "R-08_admin-compra-con-costo-mayor-al-precio-rechazada.png"
+    },
+    {
+      "id": "R-09",
+      "perfil": "Administrador",
+      "paso": "Compra válida de 4 pares a S/ 90",
+      "esperado": "Queda pendiente de recepción y el inventario no cambia",
+      "obtenido": "compra #2 estado pending, stock 10",
+      "resultado": "pasó",
+      "captura": "R-09_admin-compra-pendiente.png"
+    },
+    {
+      "id": "R-10",
+      "perfil": "Administrador",
+      "paso": "Abrir Reportes (últimos 7 días) y descargar el CSV",
+      "esperado": "El reporte muestra ventas y el CSV se descarga con datos",
+      "obtenido": "ventas S/ 12148.00 en 32 ventas; paso-mas-vendidos-2026-11-19-2026-11-25.csv: 10 líneas; primera: ﻿\"Marca\";\"Modelo\";\"Talla\";\"Color\";\"Pares vendidos\";\"Ventas PEN\";\"Margen bruto PEN\"\r",
+      "resultado": "pasó",
+      "captura": "R-10_admin-reportes.png"
+    },
+    {
+      "id": "R-11",
+      "perfil": "Administrador",
+      "paso": "Usuario nuevo con contraseña \"corta\"",
+      "esperado": "Se rechaza: mínimo 8 caracteres con letra y número",
+      "obtenido": "Contraseña: Alarga el texto a 8 o más caracteres (actualmente, usas 5 caracteres). | password: Alarga el texto a 8 o más caracteres (actualmente, usas 5 caracteres).",
+      "resultado": "pasó",
+      "captura": "R-11_admin-contrasena-corta-rechazada.png"
+    },
+    {
+      "id": "R-12",
+      "perfil": "Administrador",
+      "paso": "Usuario nuevo con datos válidos",
+      "esperado": "Se crea y aparece en la lista de usuarios",
+      "obtenido": "creado: Marta Prueba Final, rol seller",
+      "resultado": "pasó",
+      "captura": "R-12_admin-usuario-creado.png"
+    },
+    {
+      "id": "R-13",
+      "perfil": "Vendedor",
+      "paso": "Entrar con el botón Vendedor",
+      "esperado": "Resumen del vendedor; la caja de demostración viene abierta",
+      "obtenido": "caja abierta (esperado S/ 988)",
+      "resultado": "pasó",
+      "captura": "R-13_vendedor-resumen.png"
+    },
+    {
+      "id": "R-15",
+      "perfil": "Vendedor",
+      "paso": "Cerrar la caja que viene abierta de fábrica contando lo esperado",
+      "esperado": "Cierre con diferencia S/ 0.00",
+      "obtenido": "Cierre de caja registrado El resultado quedó guardado en el historial. Tu caja está cuadrada. Esperado: S/ 988.00 Contado: S/ 988.00 Diferencia: S/ 0.00 Entendi",
+      "resultado": "pasó",
+      "captura": "R-15_vendedor-cierre-de-la-caja-inicial.png"
+    },
+    {
+      "id": "R-16",
+      "perfil": "Vendedor",
+      "paso": "Abrir caja con fondo S/ 150",
+      "esperado": "Caja abierta con fondo S/ 150.00",
+      "obtenido": "abierta, fondo S/ 150",
+      "resultado": "pasó",
+      "captura": "R-16_vendedor-caja-abierta-con-fondo-150.png"
+    },
+    {
+      "id": "R-17",
+      "perfil": "Vendedor",
+      "paso": "Venta de 2 pares en efectivo, sin cliente",
+      "esperado": "Constancia con total S/ 390.00 y sin nombre de cliente",
+      "obtenido": "P paso. GESTIÓN QUE AVANZA Paso Sneakers · Tienda principal, Lima CONSTANCIA INTERNA V-0033 Cliente Cliente general Fecha / hora 25-nov., 03:46 p. m. · Lima Atendido por Lucía Torres Medio de pago Efectivo Detalle Cant. ",
+      "resultado": "pasó",
+      "captura": "R-17_vendedor-venta-sin-cliente-constancia.png"
+    },
+    {
+      "id": "R-18",
+      "perfil": "Vendedor",
+      "paso": "Venta de 1 par con tarjeta al cliente Camila Vargas",
+      "esperado": "Constancia con el nombre del cliente y total S/ 195.00",
+      "obtenido": "P paso. GESTIÓN QUE AVANZA Paso Sneakers · Tienda principal, Lima CONSTANCIA INTERNA V-0034 Cliente Camila Vargas 74567890 Fecha / hora 25-nov., 03:46 p. m. · Lima Atendido por Lucía Torres Medio de pago Tarjeta Detalle ",
+      "resultado": "pasó",
+      "captura": "R-18_vendedor-venta-con-cliente-constancia.png"
+    },
+    {
+      "id": "R-19",
+      "perfil": "Vendedor",
+      "paso": "Ver el historial de ventas",
+      "esperado": "Las 2 ventas nuevas aparecen arriba",
+      "obtenido": "34 ventas; stock RF-001 = 7 (esperado 7)",
+      "resultado": "pasó",
+      "captura": "R-19_vendedor-historial-de-ventas.png"
+    },
+    {
+      "id": "R-20",
+      "perfil": "Vendedor",
+      "paso": "Cliente con DNI \"1234\"",
+      "esperado": "Se rechaza e indica el formato (DNI de 8 dígitos, RUC de 11 o carné)",
+      "obtenido": "Documento: DNI de 8 dígitos, RUC de 11 dígitos (empieza con 10, 15, 17 o 20) o carné de extranjería de 9 a 12 caracteres.",
+      "resultado": "pasó",
+      "captura": "R-20_vendedor-dni-invalido-rechazado.png"
+    },
+    {
+      "id": "R-21",
+      "perfil": "Vendedor",
+      "paso": "Cliente con DNI de 8 dígitos válido",
+      "esperado": "Se crea",
+      "obtenido": "creado",
+      "resultado": "pasó",
+      "captura": "R-21_vendedor-cliente-creado.png"
+    },
+    {
+      "id": "R-22",
+      "perfil": "Vendedor",
+      "paso": "Cerrar caja contando lo esperado (S/ 540)",
+      "esperado": "Cierre con diferencia S/ 0.00",
+      "obtenido": "Cierre de caja registrado El resultado quedó guardado en el historial. Tu caja está cuadrada. Esperado: S/ 540.00 Contado: S/ 540.00 Diferencia: S/ 0.00 Entendi",
+      "resultado": "pasó",
+      "captura": "R-22_vendedor-cierre-de-caja.png"
+    },
+    {
+      "id": "R-25",
+      "perfil": "Almacén",
+      "paso": "Recibir la compra de 4 pares",
+      "esperado": "El stock sube de 7 a 11",
+      "obtenido": "stock RF-001 = 11",
+      "resultado": "pasó",
+      "captura": "R-25_almacen-compra-recibida.png"
+    },
+    {
+      "id": "R-26",
+      "perfil": "Almacén",
+      "paso": "Ajuste de +500 pares",
+      "esperado": "Se rechaza: el límite del almacén es 200 pares",
+      "obtenido": "Cantidad a sumar o restar: El valor debe ser menor de o igual a 200 | quantity: El valor debe ser menor de o igual a 200",
+      "resultado": "pasó",
+      "captura": "R-26_almacen-ajuste-de-500-rechazado.png"
+    },
+    {
+      "id": "R-27",
+      "perfil": "Almacén",
+      "paso": "Ajuste de -2 pares con motivo claro",
+      "esperado": "El stock baja de 11 a 9 y queda el movimiento",
+      "obtenido": "stock RF-001 = 9",
+      "resultado": "pasó",
+      "captura": "R-27_almacen-ajuste-valido.png"
+    },
+    {
+      "id": "R-28",
+      "perfil": "Seguridad",
+      "paso": "TRUST_PROXY activo: 8 intentos fallidos desde la IP 203.0.113.9",
+      "esperado": "Esa IP queda bloqueada (429) aun con la clave correcta; otra IP entra con 200",
+      "obtenido": "8 intentos: 401,401,401,401,401,401,401,401; 9.º desde la misma IP con clave correcta: 429; desde otra IP: 200 y 200",
+      "resultado": "pasó",
+      "captura": ""
+    },
+    {
+      "id": "R-29",
+      "perfil": "Celular 390 px",
+      "paso": "Pantalla resumen",
+      "esperado": "Sin desplazamiento horizontal de la página ni elementos fuera de la pantalla",
+      "obtenido": "exceso de ancho de la página: 0px",
+      "resultado": "pasó",
+      "captura": "M-01_celular-resumen.png"
+    },
+    {
+      "id": "R-30",
+      "perfil": "Celular 390 px",
+      "paso": "Pantalla productos",
+      "esperado": "Sin desplazamiento horizontal de la página ni elementos fuera de la pantalla",
+      "obtenido": "exceso de ancho de la página: 0px",
+      "resultado": "pasó",
+      "captura": "M-02_celular-productos.png"
+    },
+    {
+      "id": "R-31",
+      "perfil": "Celular 390 px",
+      "paso": "Pantalla inventario",
+      "esperado": "Sin desplazamiento horizontal de la página ni elementos fuera de la pantalla",
+      "obtenido": "exceso de ancho de la página: 0px",
+      "resultado": "pasó",
+      "captura": "M-03_celular-inventario.png"
+    },
+    {
+      "id": "R-32",
+      "perfil": "Celular 390 px",
+      "paso": "Pantalla ventas",
+      "esperado": "Sin desplazamiento horizontal de la página ni elementos fuera de la pantalla",
+      "obtenido": "exceso de ancho de la página: 0px",
+      "resultado": "pasó",
+      "captura": "M-04_celular-ventas.png"
+    },
+    {
+      "id": "R-33",
+      "perfil": "Celular 390 px",
+      "paso": "Pantalla clientes",
+      "esperado": "Sin desplazamiento horizontal de la página ni elementos fuera de la pantalla",
+      "obtenido": "exceso de ancho de la página: 0px",
+      "resultado": "pasó",
+      "captura": "M-05_celular-clientes.png"
+    },
+    {
+      "id": "R-34",
+      "perfil": "Celular 390 px",
+      "paso": "Pantalla compras",
+      "esperado": "Sin desplazamiento horizontal de la página ni elementos fuera de la pantalla",
+      "obtenido": "exceso de ancho de la página: 0px",
+      "resultado": "pasó",
+      "captura": "M-06_celular-compras.png"
+    },
+    {
+      "id": "R-35",
+      "perfil": "Celular 390 px",
+      "paso": "Pantalla proveedores",
+      "esperado": "Sin desplazamiento horizontal de la página ni elementos fuera de la pantalla",
+      "obtenido": "exceso de ancho de la página: 0px",
+      "resultado": "pasó",
+      "captura": "M-07_celular-proveedores.png"
+    },
+    {
+      "id": "R-36",
+      "perfil": "Celular 390 px",
+      "paso": "Pantalla caja",
+      "esperado": "Sin desplazamiento horizontal de la página ni elementos fuera de la pantalla",
+      "obtenido": "exceso de ancho de la página: 0px",
+      "resultado": "pasó",
+      "captura": "M-08_celular-caja.png"
+    },
+    {
+      "id": "R-37",
+      "perfil": "Celular 390 px",
+      "paso": "Pantalla reportes",
+      "esperado": "Sin desplazamiento horizontal de la página ni elementos fuera de la pantalla",
+      "obtenido": "exceso de ancho de la página: 0px",
+      "resultado": "pasó",
+      "captura": "M-09_celular-reportes.png"
+    },
+    {
+      "id": "R-38",
+      "perfil": "Celular 390 px",
+      "paso": "Pantalla usuarios",
+      "esperado": "Sin desplazamiento horizontal de la página ni elementos fuera de la pantalla",
+      "obtenido": "exceso de ancho de la página: 0px",
+      "resultado": "pasó",
+      "captura": "M-10_celular-usuarios.png"
+    },
+    {
+      "id": "R-39",
+      "perfil": "Celular 390 px",
+      "paso": "Abrir el menú con el botón de tres rayas",
+      "esperado": "El menú se despliega y se puede tocar",
+      "obtenido": "menú visible",
+      "resultado": "pasó",
+      "captura": "M-11_celular-menu-abierto.png"
+    },
+    {
+      "id": "R-40",
+      "perfil": "Celular 390 px",
+      "paso": "Nueva venta con un producto en el carrito",
+      "esperado": "Se ve el carrito y el botón de confirmar",
+      "obtenido": "confirmar visible: true; exceso de ancho: 0px",
+      "resultado": "pasó",
+      "captura": "M-12_celular-nueva-venta.png"
+    },
+    {
+      "id": "R-41",
+      "perfil": "Celular 390 px",
+      "paso": "Inicio de sesión con cuentas de prueba",
+      "esperado": "Se ve el formulario y el recuadro de cuentas",
+      "obtenido": "exceso de ancho: 0px",
+      "resultado": "pasó",
+      "captura": "M-13_celular-inicio-de-sesion.png"
+    }
+  ]
+}

@@ -156,6 +156,8 @@ Versión 1.3.1 en modo web, con datos de demostración. Archivos en `qa-final/ev
 | `F-15_usuarios-y-roles.png` | Usuarios y roles | No |
 | `F-16_resumen-almacen.png` | Resumen del perfil almacén | ⚠ Posible |
 
+Vigencia de las capturas (recorrido final del 25/11/2026, `qa-final/RECORRIDO_FINAL.md`): se volvieron a generar las 16 con el mismo script (`qa-final/salidas/funcionamiento.mjs`) sobre una base nueva y se compararon con las que están en la carpeta, punto por punto. Las 16 son iguales salvo por horas y números de registro (menos de 0,6 % de los puntos en F-06, F-11, F-12 y F-13; las demás, 0 %). La interfaz de esas pantallas no cambió con las rondas 3 y 4 (cambiaron los avisos de los formularios, que no aparecen en F-01 a F-16), por eso **no se reemplazaron** y siguen vigentes para la sección 22.3. Las capturas del recorrido final (avisos de los formularios y pantalla de celular) están en `qa-final/evidencias/recorrido-final/`.
+
 ---
 
 ## Parte C · Qué corregir en el informe

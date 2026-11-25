@@ -25,6 +25,7 @@ Revisión de calidad de la versión 1.3.0 (15/11/2026), ejecutada el **17/11/202
 | --- | --- |
 | [PARA_EL_INFORME.md](PARA_EL_INFORME.md) | **Material para el informe final:** sección XVII lista para pasar, capturas para 22.3 y lo que hay que corregir en el informe |
 | [RONDA2.md](RONDA2.md) | Ronda 2: verificación de las correcciones (versión 1.3.1) y DEF-06 |
+| [RECORRIDO_FINAL.md](RECORRIDO_FINAL.md) | Recorrido final antes de desplegar en Railway: simulación de Railway, guion de la demo con los 3 perfiles, bloqueo de login, celular y veredicto |
 | [evidencias/funcionamiento/](evidencias/funcionamiento/) | 16 capturas de funcionamiento por módulo y perfil (versión 1.3.1) |
 | [CASOS_PRUEBA.md](CASOS_PRUEBA.md) | 85 casos con requisito, precondición, pasos, datos, resultado esperado y obtenido, estado y captura |
 | [DEFECTOS.md](DEFECTOS.md) | 5 defectos y 5 observaciones, con severidad, pasos, captura y tratamiento propuesto |

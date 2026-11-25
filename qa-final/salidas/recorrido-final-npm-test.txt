@@ -1,0 +1,131 @@
+
+> paso-erp@1.3.1 test
+> node --test tests/*.test.mjs
+
+▶ ERP académico: integración HTTP, permisos y operaciones
+  ✔ exige sesión y rechaza credenciales incorrectas (350.5648ms)
+  ✔ crea cookie HttpOnly y revoca la sesión al salir (243.0293ms)
+  ✔ rechaza sesiones vencidas y peticiones de otro origen (212.6635ms)
+  ✔ aplica permisos en servidor y oculta costos y datos de administración (251.3968ms)
+  ✔ asigna y retira el permiso de caja sin impedir las ventas del vendedor (403.242ms)
+  ✔ registra venta en efectivo, descuenta stock y evita reintentos duplicados (170.8246ms)
+  ✔ con tarjeta registra la venta sin aumentar el efectivo (150.2265ms)
+  ✔ conserva los datos de la constancia al editar cliente, vendedor y variante (229.3186ms)
+  ✔ revierte toda una venta si una línea no tiene existencias (159.8922ms)
+  ✔ evita sobreventa cuando se confirman dos ventas a la vez (158.1501ms)
+  ✔ recibe una compra una sola vez y conserva stock hasta recibirla (223.9036ms)
+  ✔ permite ajustes de almacén con motivo y prohíbe stock negativo (174.0137ms)
+  ✔ calcula ingresos, egresos y diferencia de cierre; exige caja para vender (178.9518ms)
+  ✔ impide vender con una caja que quedó abierta otro día (171.5674ms)
+  ✔ crea usuarios, desactiva su sesión y protege al administrador actual (248.4962ms)
+  ✔ mantiene coherentes reportes y existencias y valida las fechas (177.7607ms)
+  ✔ presenta el historial anterior con conceptos de tienda y conserva los registros originales (163.7028ms)
+  ✔ registra productos y contactos y rechaza valores manipulados (169.4174ms)
+  ✔ limita los intentos de acceso fallidos (480.709ms)
+  ✔ conserva exactamente los caracteres de las contraseñas (371.4837ms)
+  ✔ filtra el día de Lima con límites de UTC inclusivo y exclusivo (248.9586ms)
+✔ ERP académico: integración HTTP, permisos y operaciones (4941.4731ms)
+✔ persiste los datos y no vuelve a sembrarlos al abrir SQLite (228.6725ms)
+✔ migra una base anterior y conserva los permisos de caja y las constancias al volver a abrirla (230.2054ms)
+▶ Remediación QA: DEF-01 y DEF-04
+  ✔ DEF-01: rechaza la venta si el precio cambió desde que se armó el carrito (298.6933ms)
+  ✔ DEF-01: registra la venta cuando el total mostrado coincide (238.068ms)
+  ✔ DEF-01: un total mostrado inválido se rechaza sin registrar nada (206.4889ms)
+  ✔ DEF-04: no recibe mercadería de una variante desactivada después de comprarla (249.6742ms)
+✔ Remediación QA: DEF-01 y DEF-04 (994.5715ms)
+▶ Remediación QA: DEF-06 cuentas de prueba
+  ✔ DEF-06: sin modo demo, /api/config no entrega cuentas y app.js no contiene contraseñas (134.1498ms)
+  ✔ DEF-06: con modo demo, /api/config entrega las tres cuentas y cada una inicia sesión (252.8299ms)
+✔ Remediación QA: DEF-06 cuentas de prueba (387.3401ms)
+▶ Revisión de código del PR #4
+  ▶ B y C: PASO_DEMO y bloqueo de login detrás del proxy
+    ✔ B: PASO_DEMO acepta 1 y true sin distinguir mayúsculas (0.9553ms)
+    ✔ C: clientAddress usa X-Real-IP solo con TRUST_PROXY y si es una IP válida (8.0927ms)
+    ✔ C: con TRUST_PROXY, 8 fallos de una IP no bloquean a otra IP (715.4107ms)
+    ✔ C: sin TRUST_PROXY la cabecera se ignora (todo sigue como hoy) (498.0041ms)
+  ✔ B y C: PASO_DEMO y bloqueo de login detrás del proxy (1223.7372ms)
+  ▶ E: aviso al recibir una compra según el rol
+    ✔ el bloqueo se mantiene; el almacén no ve el costo y el administrador sí (217.457ms)
+  ✔ E: aviso al recibir una compra según el rol (217.6922ms)
+  ▶ F: código estable PRICE_CHANGED
+    ✔ el 409 de precio cambiado trae code y la pantalla ya no busca texto en el error (151.0964ms)
+  ✔ F: código estable PRICE_CHANGED (151.2907ms)
+  ▶ I y J: pantalla
+    ✔ I: el patrón de talla de la pantalla acepta exactamente lo que acepta el servidor (2.6382ms)
+    ✔ J: el aviso usa el title solo si el problema es el formato (0.1788ms)
+  ✔ I y J: pantalla (2.9741ms)
+  ▶ K: límites tomados de LIMITS
+    ✔ el servidor no repite topes escritos a mano (1.9358ms)
+    ✔ la pantalla arma sus textos de ayuda con los límites del servidor (0.4666ms)
+  ✔ K: límites tomados de LIMITS (2.5183ms)
+  ▶ H: versión en la documentación
+    ✔ los documentos de la entrega actual indican la versión de package.json (0.9282ms)
+  ✔ H: versión en la documentación (0.9993ms)
+  ▶ G: duplicados sin distinguir mayúsculas ni tildes
+    ✔ variante con otra mayúscula o tilde se rechaza (171.7536ms)
+    ✔ documento guardado en minúsculas se detecta como repetido (157.331ms)
+  ✔ G: duplicados sin distinguir mayúsculas ni tildes (329.2683ms)
+✔ Revisión de código del PR #4 (1929.5234ms)
+▶ Valores por defecto en Railway
+  ✔ con RAILWAY_ENVIRONMENT, TRUST_PROXY y COOKIE_SECURE quedan activos (0.8379ms)
+  ✔ en Railway una variable explícita false o 0 los apaga; true o 1 los mantiene (0.3968ms)
+  ✔ fuera de Railway todo sigue igual: apagados salvo que se activen (1.2042ms)
+  ✔ el modo demo conserva su regla: encendido fuera de Railway, apagado en Railway salvo PASO_DEMO (0.2955ms)
+✔ Valores por defecto en Railway (4.2883ms)
+▶ Comprobación de Origin
+  ✔ un Origin que no es una dirección ("null", texto suelto) responde 403, no 500 (591.9961ms)
+  ✔ un Origin de otro sitio sigue respondiendo 403 (152.0801ms)
+✔ Comprobación de Origin (744.559ms)
+▶ Reglas de negocio por la API (ronda 3)
+  ▶ Productos (H-06 a H-09)
+    ✔ H-06: la talla debe ser de 15 a 50 con medias tallas (353.0101ms)
+    ✔ H-07: SKU sin espacios y color con letras (222.8018ms)
+    ✔ H-08: no se repite marca, modelo, talla y color con otro SKU (221.6139ms)
+    ✔ H-09: precio igual o mayor que el costo y topes de S/ 20 000 (195.9083ms)
+    ✔ D3: el stock inicial tiene tope de 2 000 pares (169.6033ms)
+    ✔ D1: una compra no puede tener costo mayor que el precio de venta; tampoco al recibirla (232.8544ms)
+  ✔ Productos (H-06 a H-09) (1397.5981ms)
+  ▶ Inventario y caja (H-10, H-13)
+    ✔ H-10: el almacén ajusta hasta 200 pares, el administrador hasta 2 000, y el motivo pide 5 caracteres (214.9184ms)
+    ✔ H-13: fondo de apertura hasta S/ 10 000 (171.0607ms)
+    ✔ H-13: ingreso o egreso manual hasta S/ 2 000 el vendedor y S/ 20 000 el administrador, con motivo de 5 caracteres (216.7076ms)
+  ✔ Inventario y caja (H-10, H-13) (603.0959ms)
+  ▶ Clientes, proveedores y usuarios (H-11, H-12)
+    ✔ H-11: cliente con nombre con letras, documento válido y no repetido, teléfono de 7 a 15 dígitos (187.4296ms)
+    ✔ H-11: proveedor acepta DNI, RUC o carné; no repite documento entre proveedores; el contacto tiene 100 como máximo (211.2636ms)
+    ✔ H-12: contraseña de 8 o más con letra y número; nombre de usuario no solo números (223.4128ms)
+  ✔ Clientes, proveedores y usuarios (H-11, H-12) (622.4446ms)
+  ▶ Reportes (H-14)
+    ✔ H-14: el rango máximo es de 3 años (201.1347ms)
+  ✔ Reportes (H-14) (201.3271ms)
+  ▶ Mensajes (H-04, H-05)
+    ✔ H-04: un SKU o correo repetido dice qué campo falla (260.7593ms)
+    ✔ H-05: vender una variante inactiva dice que está inactiva, no que falta stock (170.1322ms)
+  ✔ Mensajes (H-04, H-05) (431.1499ms)
+✔ Reglas de negocio por la API (ronda 3) (3256.525ms)
+▶ Pantalla con los mismos límites que el servidor (H-15)
+  ✔ el servidor entrega sus límites sin iniciar sesión y son los que valida (251.9401ms)
+  ✔ /api/config sigue sin cuentas ni límites (DEF-06 intacto) (155.7754ms)
+  ✔ app.js lee los límites del servidor y ya no trae topes propios que contradigan las reglas (141.6302ms)
+  ✔ los formularios avisan qué campo falla en lugar del globo genérico del navegador (145.4303ms)
+✔ Pantalla con los mismos límites que el servidor (H-15) (696.526ms)
+▶ Validadores (unitarias)
+  ✔ talla: de 15 a 50, con medias tallas (3.0102ms)
+  ✔ SKU: sin espacios (0.5054ms)
+  ✔ color: con letras (1.4674ms)
+  ✔ nombre: no solo números (0.6455ms)
+  ✔ documento: DNI, RUC o carné, igual para clientes y proveedores (0.7335ms)
+  ✔ teléfono: de 7 a 15 dígitos (0.7264ms)
+  ✔ contraseña: 8 o más, con letra y número (0.5229ms)
+  ✔ motivo: al menos 5 caracteres (1.3348ms)
+  ✔ importe: con tope (0.5103ms)
+  ✔ reportes: rango máximo de 3 años (32.8409ms)
+✔ Validadores (unitarias) (44.4772ms)
+ℹ tests 77
+ℹ suites 21
+ℹ pass 77
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5611.5718
