@@ -129,7 +129,7 @@ await test('Ajuste', 'Cantidad', '+2000 pares (administrador, tope exacto)', 'PO
 await test('Producto', 'Talla', '"14.5" (menor que 15)', 'POST', '/products', P({ size: '14.5' }), 'rechazar');
 await test('Producto', 'Talla', '"50.5" (mayor que 50)', 'POST', '/products', P({ size: '50.5' }), 'rechazar');
 await test('Producto', 'Precio', 'menor que el costo (costo 100, precio 50)', 'POST', '/products', P({ cost: 100, price: 50 }), 'rechazar');
-await test('Producto', 'Precio', 'igual al costo (permitido)', 'POST', '/products', P({ cost: 100, price: 100 }), 'aceptar');
+await test('Producto', 'Precio', 'igual al costo (permitido)', 'POST', '/products', P({ cost: 100, price: 100, model: 'Precio igual al costo' }), 'aceptar');
 await test('Producto', 'Precio', 'S/ 20 000,01 (tope 20 000)', 'POST', '/products', P({ price: 20000.01, cost: 0 }), 'rechazar');
 await test('Producto', 'Costo', 'S/ 20 000,01 (tope 20 000)', 'POST', '/products', P({ cost: 20000.01, price: 20000 }), 'rechazar');
 await test('Producto', 'Stock inicial', '2001 pares (tope 2000)', 'POST', '/products', P({ initial_stock: 2001 }), 'rechazar');
