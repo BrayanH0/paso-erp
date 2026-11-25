@@ -19,7 +19,7 @@ Dos límites de lo que se comprobó, para no prometer de más:
 | 2. Guion de la demo con los 3 perfiles (23 pasos en el navegador) | **Pasó** (23 de 23) |
 | 3. Bloqueo de login con `TRUST_PROXY` (8 intentos desde una IP no bloquean a otra) | **Pasó** |
 | 4. Pantalla de celular de 390 px (13 comprobaciones) | **Pasó**, con la observación H-F1 |
-| 5. `npm run check`, `npm test` (77 de 77), `npm run test:entrega`, matriz 96 de 96, regresión 83 de 83 | **Pasó** (CI: ver al final) |
+| 5. `npm run check`, `npm test` (77 de 77), `npm run test:entrega`, matriz 96 de 96, regresión 83 de 83 | **Pasó** (el CI de GitHub, que repite check, test y test:entrega, también quedó verde en el PR) |
 | 6. Capturas F-01 a F-16 | **Siguen vigentes**; no se regeneraron porque la interfaz de esas pantallas no cambió |
 
 En total el recorrido tiene **37 comprobaciones** (1 del inicio, 22 de los tres perfiles, 1 de seguridad y 13 de celular); las 37 pasaron y no hubo errores de programación en ninguna pantalla. La consola del navegador solo mostró los avisos esperados: 401 al abrir el inicio sin sesión y 400 cuando el sistema rechaza un dato.
