@@ -59,7 +59,7 @@ export function createApp(db, {secureCookie=false, demo=false, trustProxy=false}
       }
       if (req.method === 'POST' && path === '/api/auth/login') {
         const body = await readBody(req);
-        const email = textValue(body.email,'Correo',{max:120}).toLowerCase();
+        const email = textValue(body.email,'Correo',{max:LIMITS.text.email}).toLowerCase();
         if (typeof body.password !== 'string' || !body.password.length || body.password.length > 128) throw new AppError('Ingresa una contraseña de hasta 128 caracteres.');
         const password = body.password;
         const address = clientAddress(req,trustProxy);

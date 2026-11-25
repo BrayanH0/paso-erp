@@ -10,12 +10,12 @@ export function intValue(value, label, min = 0, max = 1000000) {
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < min || value > max) throw new AppError(`${label}: debe ser un entero entre ${min} y ${max}.`);
   return value;
 }
-// Topes de negocio aprobados por el equipo (CC-10). Importes en soles. El servidor los entrega a la pantalla en /api/config.
+// Topes de negocio aprobados por el equipo (CC-10). Importes en soles. El servidor los entrega a la pantalla en /api/limits.
 export const LIMITS = Object.freeze({
   priceMax: 20000, costMax: 20000, purchaseUnitCostMax: 20000, cashCountedMax: 10000000,
   cashOpeningMax: 10000, cashMoveMax: Object.freeze({ seller: 2000, admin: 20000 }),
   adjustMax: Object.freeze({ warehouse: 200, admin: 2000 }), initialStockMax: 2000,
-  reasonMin: 5, sizeMin: 15, sizeMax: 50, phoneMin: 7, phoneMax: 15, passwordMin: 8, reportYears: 3,
+  reportMaxDays: 1096, reasonMin: 5, sizeMin: 15, sizeMax: 50, phoneMin: 7, phoneMax: 15, passwordMin: 8, reportYears: 3,
   text: Object.freeze({ sku: 40, brand: 60, model: 100, color: 40, name: 120, userName: 100, contact: 100, email: 120, reason: 250, note: 250, document: 20, phone: 30 }),
 });
 export function moneyValue(value, label = 'Importe', allowZero = false, max = LIMITS.priceMax) {
@@ -27,7 +27,7 @@ export function enumValue(value, allowed, label) {
   return value;
 }
 export function emailValue(value, optional = false) {
-  const email = textValue(value, 'Correo', { max: 120, optional }).toLowerCase();
+  const email = textValue(value, 'Correo', { max: LIMITS.text.email, optional }).toLowerCase();
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AppError('Ingresa un correo electrónico válido.');
   return email;
 }
@@ -37,7 +37,7 @@ export function dateRange(search) {
   const from = search.get('from') || new Date(Date.parse(`${today}T17:00:00Z`) - 29 * 86400000).toISOString().slice(0, 10);
   for (const value of [from,to]) if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(value)) || new Date(`${value}T00:00:00Z`).toISOString().slice(0,10) !== value) throw new AppError('El rango de fechas no es válido.');
   if (from > to) throw new AppError('La fecha inicial debe ser anterior o igual a la final.');
-  if ((Date.parse(to) - Date.parse(from)) / 86400000 > 1096) throw new AppError(`El rango de fechas no puede superar ${LIMITS.reportYears} años.`);
+  if ((Date.parse(to) - Date.parse(from)) / 86400000 > LIMITS.reportMaxDays) throw new AppError(`El rango de fechas no puede superar ${LIMITS.reportYears} años.`);
   return { from, to, start: `${from}T05:00:00.000Z`, end: new Date(Date.parse(`${to}T05:00:00Z`) + 86400000).toISOString() };
 }
 

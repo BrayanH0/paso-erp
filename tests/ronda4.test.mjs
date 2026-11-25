@@ -2,7 +2,7 @@
 import { describe, it, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { openDatabase } from '../server/database.mjs';
 import { createApp } from '../server/app.mjs';
 import { envFlag, clientAddress } from '../server/env.mjs';
@@ -12,7 +12,7 @@ const appJs = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8')
 describe('Revisión de código del PR #4', () => {
   let db, server, base;
   async function start(options) { db = openDatabase(':memory:'); server = createApp(db, options); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); base = `http://127.0.0.1:${server.address().port}`; }
-  afterEach(async () => { if (server) await new Promise(resolve => server.close(resolve)); db?.close(); server = null; });
+  afterEach(async () => { if (server) await new Promise(resolve => server.close(resolve)); db?.close(); server = null; db = null; });
   async function request(path, { body, cookie, method, headers = {} } = {}) {
     const response = await fetch(`${base}/api${path}`, { method: method || (body === undefined ? 'GET' : 'POST'), headers: { ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(cookie ? { Cookie: cookie } : {}), ...headers }, body: body === undefined ? undefined : JSON.stringify(body) });
     return { status: response.status, body: await response.json(), cookie: response.headers.get('set-cookie')?.split(';')[0] };
@@ -84,6 +84,46 @@ describe('Revisión de código del PR #4', () => {
       assert.equal(r.body.code, 'PRICE_CHANGED');
       assert.ok(!appJs.includes('/precio/.test'), 'app.js todavía busca texto en el error');
       assert.match(appJs, /error\.code==='PRICE_CHANGED'/);
+    });
+  });
+
+  describe('I y J: pantalla', () => {
+    it('I: el patrón de talla de la pantalla acepta exactamente lo que acepta el servidor', async () => {
+      const { sizeValue } = await import('../server/validation.mjs');
+      const pattern = /field\('Talla','size'[^\n]*?pattern:'([^']+)'/.exec(appJs)?.[1];
+      assert.ok(pattern, 'no se encontró el patrón de talla en app.js');
+      const regex = new RegExp(`^(?:${pattern})$`);
+      for (let n = 0; n <= 99; n++) for (const text of [String(n), `${n}.5`, String(n).padStart(2, '0')]) {
+        let server = true;
+        try { sizeValue(text); } catch { server = false; }
+        assert.equal(regex.test(text), server, `talla ${text}: pantalla ${regex.test(text)} / servidor ${server}`);
+      }
+    });
+    it('J: el aviso usa el title solo si el problema es el formato', () => {
+      assert.match(appJs, /validity\.patternMismatch\?input\.title:input\.validationMessage/);
+    });
+  });
+
+  describe('K: límites tomados de LIMITS', () => {
+    it('el servidor no repite topes escritos a mano', () => {
+      const files = readdirSync('server').filter(f => f.endsWith('.mjs'));
+      let all = '';
+      for (const f of files) all += readFileSync(`server/${f}`, 'utf8') + '\n';
+      for (const prohibido of ['max: 120', 'max:120', 'max:250', 'max: 250']) assert.ok(!all.includes(prohibido), `server contiene ${prohibido}`);
+      assert.equal(all.split('1096').length - 1, 1, 'el valor 1096 debe aparecer una sola vez, en LIMITS');
+      assert.match(readFileSync('server/validation.mjs', 'utf8'), /reportMaxDays: 1096/);
+      assert.doesNotMatch(readFileSync('server/validation.mjs', 'utf8'), /\/api\/config/);
+    });
+    it('la pantalla arma sus textos de ayuda con los límites del servidor', () => {
+      for (const fijo of ['Al menos 5 caracteres', 'De 15 a 50']) assert.ok(!appJs.includes(fijo), `app.js contiene el texto fijo "${fijo}"`);
+    });
+  });
+
+  describe('H: versión en la documentación', () => {
+    it('los documentos de la entrega actual indican la versión de package.json', () => {
+      const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
+      for (const f of ['README.md', 'docs/DESARROLLO.md', 'docs/ENTREGA.md', 'docs/INSTALACION_OTRA_PC.md']) assert.ok(readFileSync(f, 'utf8').includes(version), `${f} no menciona ${version}`);
+      assert.match(readFileSync('docs/AVANCE.md', 'utf8'), new RegExp(`Versión ${version.replaceAll('.', '\\.')}`));
     });
   });
 

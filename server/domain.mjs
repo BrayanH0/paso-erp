@@ -99,7 +99,7 @@ export function createPurchase(db,user,body) {
   requireRole(user,'admin');
   const supplierId = intValue(body.supplier_id,'Proveedor',1);
   const items = parseItems(body,'purchase');
-  const note = textValue(body.note,'Observación',{max:250,optional:true});
+  const note = textValue(body.note,'Observación',{max:LIMITS.text.note,optional:true});
   return transaction(db,() => {
     row(db,'suppliers',supplierId);
     for (const item of items) {
