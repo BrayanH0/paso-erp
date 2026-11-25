@@ -248,7 +248,7 @@ describe('ERP académico: integración HTTP, permisos y operaciones',()=>{
   });
   it('conserva exactamente los caracteres de las contraseñas',async()=>{
     const cookie=await login();
-    const password=' Prueba con espacios! ';
+    const password=' Prueba con espacios 1! ';
     assert.equal((await request('/users',{cookie,body:{name:'Cuenta Espacios',email:'espacios@paso.pe',password,role:'seller',active:1}})).status,201);
     assert.equal((await request('/auth/login',{body:{email:'espacios@paso.pe',password}})).status,200);
     assert.equal((await request('/auth/login',{body:{email:'espacios@paso.pe',password:password.trim()}})).status,401);

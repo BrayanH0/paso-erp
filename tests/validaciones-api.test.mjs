@@ -123,4 +123,78 @@ describe('Reglas de negocio por la API (ronda 3)', () => {
       err(await move(seller, 2000.01, 'Pago de flete', 'expense'), 400, /Importe/);
     });
   });
+
+  describe('Clientes, proveedores y usuarios (H-11, H-12)', () => {
+    const customer = (over = {}) => ({ name: 'Cliente Prueba', document: '', phone: '', email: '', ...over });
+    it('H-11: cliente con nombre con letras, documento válido y no repetido, teléfono de 7 a 15 dígitos', async () => {
+      const cookie = await login();
+      err(await request('/customers', { cookie, body: customer({ name: '12345' }) }), 400, /Nombre/);
+      for (const document of ['ABCDEFGH', '12345', '30123456789']) err(await request('/customers', { cookie, body: customer({ document }) }), 400, /Documento/);
+      for (const phone of ['abc', '123', '1234567890123456']) err(await request('/customers', { cookie, body: customer({ phone }) }), 400, /Teléfono/);
+      err(await request('/customers', { cookie, body: customer({ name: 'Solo nombre' }) }), 201);
+      const first = await request('/customers', { cookie, body: customer({ document: '41234567', phone: '999 888 777' }) });
+      err(first, 201);
+      err(await request('/customers', { cookie, body: customer({ name: 'Otra persona', document: '41234567' }) }), 409, /Documento.*Cliente Prueba/);
+      // Editar al mismo cliente con su propio documento está permitido.
+      err(await request(`/customers/${first.body.id}`, { cookie, method: 'PUT', body: customer({ name: 'Cliente Editado', document: '41234567' }) }), 200);
+      // Un cliente puede tener RUC.
+      err(await request('/customers', { cookie, body: customer({ name: 'Empresa SAC', document: '20123456789' }) }), 201);
+    });
+    it('H-11: proveedor acepta DNI, RUC o carné; no repite documento entre proveedores; el contacto tiene 100 como máximo', async () => {
+      const cookie = await login();
+      const supplier = (over = {}) => ({ name: 'Proveedor Nuevo', document: '', contact: '', phone: '', email: '', ...over });
+      for (const document of ['12345', '30123456789', 'ABCDEFGH']) err(await request('/suppliers', { cookie, body: supplier({ document }) }), 400, /Documento/);
+      err(await request('/suppliers', { cookie, body: supplier({ document: '45678912' }) }), 201);
+      err(await request('/suppliers', { cookie, body: supplier({ name: 'Otro', document: '45678912' }) }), 409, /Documento.*Proveedor Nuevo/);
+      err(await request('/suppliers', { cookie, body: supplier({ name: 'Con RUC', document: '20999999991' }) }), 201);
+      err(await request('/suppliers', { cookie, body: supplier({ name: 'Con carné', document: 'CE1234567' }) }), 201);
+      err(await request('/suppliers', { cookie, body: supplier({ name: 'Largo', contact: 'C'.repeat(101) }) }), 400, /Contacto/);
+      err(await request('/suppliers', { cookie, body: supplier({ name: '98765' }) }), 400, /Nombre/);
+      // El mismo número en un cliente no cuenta como repetido: son listas separadas.
+      err(await request('/customers', { cookie, body: customer({ document: '45678912' }) }), 201);
+    });
+    it('H-12: contraseña de 8 o más con letra y número; nombre de usuario no solo números', async () => {
+      const cookie = await login();
+      const user = (over = {}) => ({ name: 'Usuario Prueba', email: `u${++n}@paso.pe`, password: 'Clave1234', role: 'seller', active: 1, ...over });
+      for (const password of ['12345678', '        ', 'abcdefgh', 'Clave12']) err(await request('/users', { cookie, body: user({ password }) }), 400, /contraseña/);
+      err(await request('/users', { cookie, body: user({ name: '123456' }) }), 400, /Nombre/);
+      const made = await request('/users', { cookie, body: user() });
+      err(made, 201);
+      // Al editar, la contraseña vacía conserva la anterior; una débil se rechaza.
+      err(await request(`/users/${made.body.id}`, { cookie, method: 'PUT', body: user({ email: db.prepare('SELECT email FROM users WHERE id=?').get(made.body.id).email, password: '12345678' }) }), 400, /contraseña/);
+    });
+  });
+
+  describe('Reportes (H-14)', () => {
+    it('H-14: el rango máximo es de 3 años', async () => {
+      const cookie = await login();
+      for (const path of ['/reports', '/dashboard', '/bootstrap']) {
+        err(await request(`${path}?from=2000-01-01&to=2050-12-31`, { cookie }), 400, /3 años/);
+        err(await request(`${path}?from=2023-11-24&to=2026-11-25`, { cookie }), 400, /3 años/);
+        err(await request(`${path}?from=2023-11-25&to=2026-11-25`, { cookie }), 200);
+      }
+    });
+  });
+
+  describe('Mensajes (H-04, H-05)', () => {
+    it('H-04: un SKU o correo repetido dice qué campo falla', async () => {
+      const cookie = await login();
+      const sku = db.prepare('SELECT sku FROM products WHERE id=1').get().sku;
+      err(await request('/products', { cookie, body: product({ sku }) }), 409, /^SKU: ya existe en otra variante \(NK-AF1-38-W\)/);
+      err(await request('/users', { cookie, body: { name: 'Otro Admin', email: 'ADMIN@paso.pe', password: 'Clave1234', role: 'seller', active: 1 } }), 409, /^Correo: ya está registrado por otro usuario/);
+      // Al editar otro usuario con ese correo también.
+      const made = await request('/users', { cookie, body: { name: 'Otro Vendedor', email: 'nuevo@paso.pe', password: 'Clave1234', role: 'seller', active: 1 } });
+      err(await request(`/users/${made.body.id}`, { cookie, method: 'PUT', body: { name: 'Otro Vendedor', email: 'admin@paso.pe', role: 'seller', active: 1 } }), 409, /^Correo: ya está registrado/);
+    });
+    it('H-05: vender una variante inactiva dice que está inactiva, no que falta stock', async () => {
+      const seller = await login('seller');
+      const sale = id => request('/sales', { cookie: seller, body: { items: [{ product_id: id, quantity: 1 }], payment_method: 'cash', request_id: randomUUID() } });
+      db.prepare('UPDATE products SET active=0 WHERE id=1').run();
+      const inactive = await sale(1);
+      err(inactive, 400, /inactiva/);
+      assert.doesNotMatch(inactive.body.error, /Stock insuficiente/);
+      db.prepare('UPDATE products SET stock=0 WHERE id=2').run();
+      err(await sale(2), 400, /Stock insuficiente.*Disponible: 0/);
+    });
+  });
 });

@@ -31,6 +31,7 @@ export function saveProduct(db,user,body,id) {
   if (price < cost) throw new AppError(`Precio: debe ser igual o mayor que el costo (S/ ${(cost/100).toFixed(2)}).`);
   const initial = id ? 0 : intValue(body.initial_stock ?? 0,'Stock inicial',0,LIMITS.initialStockMax);
   return transaction(db,() => {
+    if (db.prepare('SELECT id FROM products WHERE sku=? COLLATE NOCASE AND id IS NOT ?').get(values[0],id ? Number(id) : null)) throw new AppError(`SKU: ya existe en otra variante (${values[0]}). Usa un SKU distinto.`,409);
     // H-08: una misma marca, modelo, talla y color no puede repartirse en dos SKU.
     const twin = db.prepare('SELECT sku FROM products WHERE lower(trim(brand))=lower(?) AND lower(trim(model))=lower(?) AND lower(trim(size))=lower(?) AND lower(trim(color))=lower(?) AND id IS NOT ?').get(brand,model,size,color,id ? Number(id) : null);
     if (twin) throw new AppError(`Ya existe esa variante (marca, modelo, talla y color) con el SKU ${twin.sku}. Usa esa variante o cambia la talla o el color.`,409);
@@ -63,8 +64,13 @@ export function adjustStock(db,user,body) {
 }
 export function saveContact(db,user,kind,body,id) {
   if (kind === 'suppliers') requireRole(user,'admin'); else requireRole(user,'admin','seller');
-  const values = [textValue(body.name,'Nombre',{max:120}),textValue(body.document,'Documento',{max:20,optional:true}),textValue(body.phone,'Teléfono',{max:30,optional:true}),emailValue(body.email,true)];
-  if (kind === 'suppliers') values.push(textValue(body.contact,'Contacto',{max:100,optional:true}));
+  const values = [personNameValue(body.name,'Nombre',LIMITS.text.name),documentValue(body.document),phoneValue(body.phone),emailValue(body.email,true)];
+  if (kind === 'suppliers') values.push(textValue(body.contact,'Contacto',{max:LIMITS.text.contact,optional:true}));
+  // H-11: el documento, si se ingresa, no se repite dentro de la misma lista (clientes o proveedores).
+  if (values[1]) {
+    const twin = db.prepare(`SELECT name FROM ${kind} WHERE document=? AND id IS NOT ?`).get(values[1],id ? Number(id) : null);
+    if (twin) throw new AppError(`Documento: ya está registrado en ${kind === 'suppliers' ? 'el proveedor' : 'el cliente'} «${twin.name}».`,409);
+  }
   const fields = kind === 'suppliers' ? 'name,document,phone,email,contact' : 'name,document,phone,email';
   if (id) { row(db,kind,id); db.prepare(`UPDATE ${kind} SET ${fields.split(',').map(f=>`${f}=?`).join(',')} WHERE id=?`).run(...values,Number(id)); return {id:Number(id)}; }
   return { id:Number(db.prepare(`INSERT INTO ${kind}(${fields},created_at) VALUES(${values.map(()=>'?').join(',')},?)`).run(...values,now()).lastInsertRowid) };
@@ -163,7 +169,9 @@ export function createSale(db,user,body) {
     let total = 0;
     const lines = items.map(item => {
       const p = row(db,'products',item.product_id);
-      if (!p.active || p.stock < item.quantity) throw new AppError(`Stock insuficiente para ${p.model}, talla ${p.size}. Disponible: ${p.active ? p.stock : 0}.`);
+      // H-05: una variante inactiva no se vende; el mensaje dice el motivo real.
+      if (!p.active) throw new AppError(`${p.model}, talla ${p.size}, ${p.color}: la variante está inactiva y no se puede vender.`);
+      if (p.stock < item.quantity) throw new AppError(`Stock insuficiente para ${p.model}, talla ${p.size}. Disponible: ${p.stock}.`);
       total += p.price * item.quantity;
       return {...item,product:p};
     });
@@ -230,7 +238,7 @@ export function closeCash(db,user,body) {
 }
 export function saveUser(db,user,body,id) {
   requireRole(user,'admin');
-  const name = textValue(body.name,'Nombre',{max:100});
+  const name = personNameValue(body.name,'Nombre',LIMITS.text.userName);
   const email = emailValue(body.email);
   const role = enumValue(body.role,Object.keys(roles),'Rol');
   const active = intValue(body.active ?? 1,'Estado',0,1);
@@ -238,10 +246,11 @@ export function saveUser(db,user,body,id) {
   if (requestedCashAccess === 1 && role !== 'seller') throw new AppError('El permiso individual de caja se asigna al rol Vendedor.');
   let passwordHash;
   if (!id || body.password) {
-    if (typeof body.password !== 'string' || body.password.length < 8 || body.password.length > 128) throw new AppError('La contraseña debe tener entre 8 y 128 caracteres.');
-    passwordHash = hashPassword(body.password);
+    passwordHash = hashPassword(passwordValue(body.password));
   }
   return transaction(db,() => {
+    // H-04: el mensaje dice qué campo está repetido.
+    if (db.prepare('SELECT id FROM users WHERE email=? AND id IS NOT ?').get(email,id ? Number(id) : null)) throw new AppError('Correo: ya está registrado por otro usuario.',409);
     if (id) {
       const old = row(db,'users',id);
       if (old.id === user.id && (!active || role !== 'admin')) throw new AppError('No puedes desactivar tu cuenta ni quitarte el rol de administrador.');
