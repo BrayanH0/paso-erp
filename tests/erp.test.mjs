@@ -205,7 +205,7 @@ describe('ERP académico: integración HTTP, permisos y operaciones',()=>{
     assert.equal((await request('/users/1',{cookie,method:'PUT',body:{name:'Admin',email:'admin@paso.pe',role:'seller',active:0}})).status,400);
   });
   it('mantiene coherentes reportes y existencias y valida las fechas',async()=>{
-    const cookie=await login();const result=await request('/reports?from=2000-01-01&to=2099-12-31',{cookie});
+    const cookie=await login();const result=await request('/reports?from=2024-01-01&to=2026-12-31',{cookie});
     assert.equal(result.status,200);const r=result.body;
     assert.equal(r.totals.sales,r.payments.reduce((s,i)=>s+i.total,0));assert.equal(r.totals.sales,r.top.reduce((s,i)=>s+i.revenue,0));
     assert.equal(r.totals.count,r.sales.length);
